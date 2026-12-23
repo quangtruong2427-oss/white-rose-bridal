@@ -1,106 +1,203 @@
 const DRESSES = [
   {
-    id: 'sparkling-dream',
+    id: 'ballgown-1',
+    group: 'ballgown',
+    name: 'Ballgown Crystal Off-Shoulder',
+    categoryLabel: 'Ballgown • Công chúa',
+    silhouette: 'Tùng bồng đính đá lấp lánh trễ vai',
+    image: 'images/styles/ballgown-1.jpg',
+    description: 'Váy cưới công chúa tùng bồng đính đá pha lê lấp lánh trễ vai, tôn lên bờ vai thanh mảnh và vòng eo thon gọn.',
+    specs: ['Phom dáng: Dáng Công Chúa (Ballgown)', 'Chất liệu: Voan tulle cao cấp & pha lê đính tay', 'Dịch vụ: Thuê váy hoặc may đo theo số đo'],
+  },
+  {
+    id: 'ballgown-2',
+    group: 'ballgown',
+    name: 'Ballgown 3D Floral Lace',
+    categoryLabel: 'Ballgown • Công chúa',
+    silhouette: 'Tùng bồng họa tiết hoa ren 3D',
+    image: 'images/styles/ballgown-2.jpg',
+    description: 'Thiết kế tùng bồng cổ tích với họa tiết hoa ren nổi 3D tinh xảo, mang lại vẻ đẹp ngọt ngào và lãng mạn.',
+    specs: ['Phom dáng: Dáng Công Chúa (Ballgown)', 'Chất liệu: Ren hoa 3D & lưới mềm nhập khẩu', 'Dịch vụ: Private 1:1 Fitting tại 398 Xã Đàn'],
+  },
+  {
+    id: 'ballgown-3',
+    group: 'ballgown',
+    name: 'Signature Pastel Ballgown',
+    categoryLabel: 'Signature Dress • Ballgown',
+    silhouette: 'Tùng bồng lộng lẫy sân khấu tiệc cưới',
+    image: 'images/styles/ballgown-3.jpg',
+    description: 'Thiết kế tùng bồng bắt sáng rực rỡ trên sân khấu tiệc cưới, được các cô dâu White Rose yêu thích.',
+    specs: ['Phom dáng: Dáng Công Chúa (Ballgown)', 'Kỹ thuật: Đính kết thủ công tỉ mỉ nơi thân váy', 'Dịch vụ: Thuê váy cao cấp & may đo riêng'],
+  },
+  {
+    id: 'aline-1',
+    group: 'aline',
+    name: 'A-Line Floral Camisole',
+    categoryLabel: 'A-Line • Chữ A',
+    silhouette: 'Dây mảnh cúp ngực xếp ly hoa nổi',
+    image: 'images/styles/aline-1.jpg',
+    description: 'Váy cưới chữ A dây mảnh cúp ngực xếp ly hoa nổi nhẹ nhàng, thanh thoát và dễ di chuyển.',
+    specs: ['Phom dáng: Dáng Chữ A (A-Line)', 'Phong cách: Nhẹ nhàng, bay bổng', 'Phù hợp: Tiệc ngoài trời & tiệc tối'],
+  },
+  {
+    id: 'aline-2',
+    group: 'aline',
+    name: 'A-Line Lace Sweetheart',
+    categoryLabel: 'A-Line • Chữ A',
+    silhouette: 'Cúp ngực họa tiết hoa ren nhẹ nhàng',
+    image: 'images/styles/aline-2.jpg',
+    description: 'Váy cưới dáng chữ A cúp ngực phủ ren hoa tinh tế, giúp tôn chiều cao và che khuyết điểm tự nhiên.',
+    specs: ['Phom dáng: Dáng Chữ A (A-Line)', 'Chất liệu: Ren hoa mềm & voan tơ', 'Dịch vụ: Chỉnh sửa vừa vặn theo số đo'],
+  },
+  {
+    id: 'aline-3',
+    group: 'aline',
+    name: 'A-Line Classic Satin',
+    categoryLabel: 'A-Line • Chữ A',
+    silhouette: 'Lụa satin cổ điển đính đá nhẹ nhàng',
+    image: 'images/styles/aline-3.jpg',
+    description: 'Váy cưới lụa satin dáng chữ A cổ điển điểm xuyết đá pha lê nhẹ nhàng nơi eo, thanh lịch vượt thời gian.',
+    specs: ['Phom dáng: Dáng Chữ A (A-Line)', 'Chất liệu: Lụa satin cao cấp có độ đứng phom', 'Dịch vụ: Cho thuê & may đo theo số đo'],
+  },
+  {
+    id: 'mermaid-1',
+    group: 'mermaid',
+    name: 'White Rose Elegant Satin',
+    categoryLabel: 'White Rose Elegant • Mermaid',
+    silhouette: 'Lụa satin ôm dáng xếp ly cúp ngực',
+    image: 'images/styles/mermaid-1.jpg',
+    description: 'Thiết kế thuộc dòng White Rose Elegant với chất liệu lụa satin ôm dáng xếp ly cúp ngực tôn đường cong quyến rũ.',
+    specs: ['Phom dáng: Ôm Dáng / Đuôi Cá', 'Kỹ thuật: Xếp ly corset thủ công', 'Dịch vụ: Private 1:1 Fitting'],
+  },
+  {
+    id: 'mermaid-2',
+    group: 'mermaid',
+    name: 'Sheath Satin Bow Split',
+    categoryLabel: 'Mermaid & Sheath',
+    silhouette: 'Lụa ôm dáng xẻ tà cúp ngực đính nơ',
+    image: 'images/styles/mermaid-2.jpg',
+    description: 'Váy cưới lụa ôm dáng xẻ tà tinh tế kết hợp cúp ngực đính nơ hiện đại, vừa quyến rũ vừa thanh lịch.',
+    specs: ['Phom dáng: Ôm Dáng / Xẻ tà', 'Chất liệu: Lụa mềm cao cấp', 'Phù hợp: Tiệc chính & chụp ảnh cưới'],
+  },
+  {
+    id: 'strapless-1',
+    group: 'strapless',
+    name: 'Off-Shoulder Lace Dream',
+    categoryLabel: 'Strapless & Off-Shoulder',
+    silhouette: 'Trễ vai công chúa đính ren bồng bềnh',
+    image: 'images/styles/strapless-1.jpg',
+    description: 'Thiết kế trễ vai công chúa đính ren bồng bềnh trong bộ ảnh Có hẹn với Thanh Xuân của White Rose Bridal.',
+    specs: ['Phom dáng: Trễ vai bồng bềnh', 'Chất liệu: Ren Pháp & tulle mềm', 'Dịch vụ: Thuê váy & may đo'],
+  },
+  {
+    id: 'strapless-2',
+    group: 'strapless',
+    name: 'Off-Shoulder Tiered Satin',
+    categoryLabel: 'Strapless & Off-Shoulder',
+    silhouette: 'Lụa satin trễ vai xếp tầng bồng bềnh',
+    image: 'images/styles/strapless-2.jpg',
+    description: 'Váy cưới lụa satin trễ vai với phần chân váy xếp tầng bồng bềnh tạo chuyển động mềm mại theo từng bước đi.',
+    specs: ['Phom dáng: Trễ vai xếp tầng', 'Chất liệu: Satin nhập khẩu cao cấp', 'Dịch vụ: Private 1:1 Fitting'],
+  },
+  {
+    id: 'strapless-3',
+    group: 'strapless',
     name: 'Sparkling Dream Couture',
-    category: 'sparkling',
-    categoryLabel: 'Sparkling Dream',
-    silhouette: 'Dáng Ballgown bồng bềnh • SS2027',
-    image: 'images/sparkling-dream.jpg',
-    description:
-      'Thiết kế nằm trong bộ sưu tập mới Sparkling Dream với phần thân đính kết pha lê thủ công bắt sáng rực rỡ dưới ánh đèn tiệc cưới.',
-    specs: [
-      'Chất liệu: Tulle nhập khẩu cao cấp & pha lê đính tay',
-      'Phom dáng: Công chúa bồng bềnh tôn vòng eo',
-      'Dịch vụ: Thuê váy cao cấp hoặc may đo theo số đo',
-    ],
-    tier: 'Private Fitting • $$',
+    categoryLabel: 'Sparkling Dream • SS2027',
+    silhouette: 'Cúp ngực đính kết pha lê lấp lánh',
+    image: 'images/styles/strapless-3.jpg',
+    description: 'Thiết kế nổi bật trong bộ sưu tập Sparkling Dream với thân corset đính kết pha lê bắt sáng lộng lẫy.',
+    specs: ['Phom dáng: Cúp ngực dáng bồng', 'Bộ sưu tập: Sparkling Dream SS2027', 'Dịch vụ: Thuê váy cao cấp & may đo'],
   },
   {
-    id: 'signature-pastel',
-    name: 'Signature Pastel Rose',
-    category: 'signature',
-    categoryLabel: 'Signature Dress',
-    silhouette: 'Dáng Bồng A Công Chúa • Hồng Pastel',
-    image: 'images/signature-pastel.jpg',
-    description:
-      'Mang vẻ đẹp ngọt ngào và đầy chất thơ với sắc hồng pastel dịu nhẹ, thân váy đính kết thủ công tỉ mỉ tôn lên nét thanh thoát, lãng mạn.',
-    specs: [
-      'Chất liệu: Vải cao cấp nhập khẩu ánh hồng pastel',
-      'Phom dáng: Bồng chữ A nhẹ nhàng, dễ di chuyển',
-      'Cô dâu thực tế: Thiết kế được cô dâu Việt Hà lựa chọn',
-    ],
-    tier: 'Signature • $$',
-  },
-  {
-    id: 'limited-royal-lace',
-    name: 'Limited Royal Lace',
-    category: 'limited',
+    id: 'highneck-1',
+    group: 'highneck',
+    name: 'White Rose Limited High-Neck',
     categoryLabel: 'White Rose Limited',
-    silhouette: 'Dáng Cổ Cao Tay Dài • Ren Pháp',
-    image: 'images/limited-1.jpg',
-    description:
-      'Vẻ đẹp cổ điển quyền quý với thiết kế cổ cao tay dài phủ ren tinh xảo, phù hợp cho lễ gia tiên trang trọng hoặc tiệc cưới nhà thờ.',
-    specs: [
-      'Bộ sưu tập: White Rose Limited (Số lượng giới hạn)',
-      'Chất liệu: Ren hoa nổi thủ công & lưới tàng hình',
-      'Dịch vụ: Private 1:1 Fitting tại 398 Xã Đàn',
-    ],
-    tier: 'Limited Edition • $$',
+    silhouette: 'Cổ cao tay dài ren phối chân váy lụa',
+    image: 'images/styles/highneck-1.jpg',
+    description: 'Thiết kế cổ cao tay dài phủ ren tinh xảo phối chân váy lụa thuộc dòng White Rose Limited quyền quý.',
+    specs: ['Phom dáng: Cổ cao tay dài', 'Bộ sưu tập: White Rose Limited', 'Phù hợp: Lễ gia tiên & lễ đường trang trọng'],
   },
   {
-    id: 'limited-strapless-pearl',
-    name: 'Limited Strapless Pearl',
-    category: 'limited',
-    categoryLabel: 'White Rose Limited',
-    silhouette: 'Cúp Ngực Đính Kết • Dáng Bồng',
-    image: 'images/limited-2.jpg',
-    description:
-      'Thiết kế cúp ngực quyến rũ khoe trọn bờ vai thanh mảnh, phần corset dựng gọng chuẩn xác kết hợp đính kết ngọc trai và đá pha lê.',
-    specs: [
-      'Bộ sưu tập: White Rose Limited',
-      'Kỹ thuật: Dựng corset siết eo tôn dáng chuẩn châu Á',
-      'Phù hợp: Tiệc chính buổi tối & lễ đường sang trọng',
-    ],
-    tier: 'Limited Edition • $$',
+    id: 'highneck-2',
+    group: 'highneck',
+    name: 'Illusion Sleeve A-Line',
+    categoryLabel: 'High-Neck & Lace Sleeves',
+    silhouette: 'Tay dài lưới xuyên thấu dáng chữ A',
+    image: 'images/styles/highneck-2.jpg',
+    description: 'Váy cưới tay dài lưới xuyên thấu kết hợp dáng chữ A thanh lịch, kín đáo nhưng vẫn nhẹ nhàng bay bổng.',
+    specs: ['Phom dáng: Tay dài chữ A', 'Chất liệu: Lưới tàng hình & ren thêu', 'Dịch vụ: Cho thuê & may đo'],
   },
   {
-    id: 'elegant-blush-dream',
-    name: 'Elegant Blush Ruffle',
-    category: 'elegant',
-    categoryLabel: 'White Rose Elegant',
-    silhouette: 'Cúp Ngực Xếp Tầng • Lãng Mạn',
-    image: 'images/collection-2.jpg',
-    description:
-      'Sự kết hợp mềm mại giữa tầng vải organza xếp nếp bồng bềnh và sắc trắng kem dịu dàng, mang đến cảm giác bay bổng như mây.',
-    specs: [
-      'Bộ sưu tập: White Rose Elegant',
-      'Chất liệu: Organza & Voan tơ mềm mại',
-      'Dịch vụ: Có sẵn tại showroom & nhận đặt may theo số đo',
-    ],
-    tier: 'Elegant • $$',
+    id: 'highneck-3',
+    group: 'highneck',
+    name: 'Royal Lace Pleated Skirt',
+    categoryLabel: 'High-Neck & Lace Sleeves',
+    silhouette: 'Cổ cao tay dài ren phối tùng lụa xếp ly',
+    image: 'images/styles/highneck-3.jpg',
+    description: 'Sự kết hợp sang trọng giữa phần thân ren cổ cao tay dài và tùng lụa xếp ly bồng bềnh cổ điển.',
+    specs: ['Phom dáng: Cổ cao tay dài', 'Chất liệu: Ren cao cấp & lụa xếp ly', 'Dịch vụ: Private 1:1 Fitting'],
   },
   {
-    id: 'elegant-ivory-grace',
-    name: 'Elegant Ivory Grace',
-    category: 'elegant',
-    categoryLabel: 'White Rose Elegant',
-    silhouette: 'Dáng Chữ A Thanh Lịch • Tối Giản',
-    image: 'images/elegant-1.jpg',
-    description:
-      'Thiết kế tôn vinh nét đẹp tinh giản nhưng vẫn đầy cuốn hút với đường cắt may chuẩn mực và chất liệu rủ nhẹ tự nhiên.',
-    specs: [
-      'Bộ sưu tập: White Rose Elegant',
-      'Phong cách: Thanh lịch, hiện đại, chụp ảnh cưới & đãi tiệc',
-      'Hỗ trợ: Chỉnh sửa vừa vặn hoàn toàn theo số đo cô dâu',
-    ],
-    tier: 'Elegant • $$',
+    id: 'minimalist-1',
+    group: 'minimalist',
+    name: 'Áo Dài Cưới Truyền Thống',
+    categoryLabel: 'Minimalist & Áo Dài',
+    silhouette: 'Áo dài cưới màu đỏ lễ gia tiên',
+    image: 'images/styles/minimalist-1.jpg',
+    description: 'Thiết kế áo dài cưới truyền thống sắc đỏ rực rỡ, tôn nét duyên dáng cho lễ ăn hỏi và nghi thức gia tiên.',
+    specs: ['Dòng thiết kế: Áo dài cưới White Rose', 'Chất liệu: Lụa cao cấp phom chuẩn', 'Dịch vụ: Cho thuê & may đo'],
+  },
+  {
+    id: 'minimalist-2',
+    group: 'minimalist',
+    name: 'Minimalist Silk Slip Gown',
+    categoryLabel: 'Minimalist & Áo Dài',
+    silhouette: 'Lụa tối giản hai dây dáng chữ A',
+    image: 'images/styles/minimalist-2.jpg',
+    description: 'Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.',
+    specs: ['Phom dáng: Tối giản chữ A', 'Chất liệu: Lụa rủ mềm cao cấp', 'Dịch vụ: Thuê váy & may đo theo số đo'],
+  },
+];
+
+const STYLE_GROUPS = [
+  {
+    id: 'ballgown',
+    title: 'Dáng Công Chúa (Ballgown)',
+    subtitle: 'Thiết kế thân corset ôm sát kết hợp tùng váy xòe bồng bềnh lộng lẫy, tôn vòng eo và che khuyết điểm hông đùi.',
+  },
+  {
+    id: 'aline',
+    title: 'Dáng Chữ A (A-Line)',
+    subtitle: 'Phom dáng xòe nhẹ tự nhiên từ eo xuống chân, tôn chiều cao và mang lại sự thanh thoát, dễ di chuyển.',
+  },
+  {
+    id: 'mermaid',
+    title: 'Dáng Đuôi Cá / Ôm Dáng (Mermaid & Sheath)',
+    subtitle: 'Ôm sát đường cong cơ thể quyến rũ với chất liệu lụa satin cao cấp và kỹ thuật xếp ly tinh xảo.',
+  },
+  {
+    id: 'strapless',
+    title: 'Cúp Ngực & Trễ Vai (Strapless & Off-Shoulder)',
+    subtitle: 'Khoe trọn bờ vai thanh mảnh và xương quai xanh gợi cảm với phần corset dựng gọng chuẩn xác.',
+  },
+  {
+    id: 'highneck',
+    title: 'Cổ Cao & Tay Dài Ren (Royal High-Neck)',
+    subtitle: 'Vẻ đẹp kín đáo, quyền quý với ren hoa nổi trên nền lưới tàng hình, phù hợp lễ gia tiên và tiệc sang trọng.',
+  },
+  {
+    id: 'minimalist',
+    title: 'Tối Giản & Áo Dài Cưới (Minimalist & Áo Dài)',
+    subtitle: 'Nét đẹp tinh giản hiện đại cùng thiết kế áo dài cưới truyền thống chỉn chu cho lễ ăn hỏi và rước dâu.',
   },
 ];
 
 let currentFilter = 'all';
 let wishlist = JSON.parse(localStorage.getItem('whiterose_wishlist') || '[]');
 let activeModalDressId = null;
-const VALID_TABS = ['home', 'story', 'collection', 'services', 'brides', 'video', 'booking'];
+const VALID_TABS = ['home', 'collection', 'services', 'brides', 'video', 'booking'];
 
 const VIDEOS = [
   {
@@ -140,6 +237,54 @@ const VIDEOS = [
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
 ];
+
+let currentStyleGroup = 'all';
+
+function renderStyleGroups() {
+  const container = document.getElementById('styleGroupsContainer');
+  if (!container) return;
+
+  const groupsToShow =
+    currentStyleGroup === 'all'
+      ? STYLE_GROUPS
+      : STYLE_GROUPS.filter((g) => g.id === currentStyleGroup);
+
+  container.innerHTML = groupsToShow
+    .map(
+      (g) => `
+      <div class="style-group-block" id="group-${g.id}">
+        <div class="style-group-header">
+          <div>
+            <h3>${g.title}</h3>
+            <p>${g.subtitle}</p>
+          </div>
+          <span class="style-group-count">${g.items.length} mẫu</span>
+        </div>
+        <div class="style-photos-grid">
+          ${g.items
+            .map(
+              (item) => `
+            <article class="style-photo-card">
+              <div class="style-photo-thumb" data-style-zoom="${item.image}" data-style-caption="${item.title}">
+                <img src="${item.image}" alt="${item.title}" loading="lazy" />
+              </div>
+              <div class="style-photo-meta">
+                <h4>${item.title}</h4>
+                <div class="style-photo-actions">
+                  <button type="button" class="btn btn-outline-dark btn-sm" data-style-zoom="${item.image}" data-style-caption="${item.title}">Xem lớn</button>
+                  <button type="button" class="btn btn-dark btn-sm" data-style-book="${item.title}">Đặt lịch thử</button>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
 
 let activeVideoId = null;
 
@@ -201,47 +346,68 @@ function switchTab(tabName, updateHash = true) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-const collectionGrid = document.getElementById('collectionGrid');
+const collectionGrid = document.getElementById('styleGroupsContainer');
 const wishlistCount = document.getElementById('wishlistCount');
 const wishlistDrawer = document.getElementById('wishlistDrawer');
 const wishlistItems = document.getElementById('wishlistItems');
 const dressModal = document.getElementById('dressModal');
 
 function renderDresses() {
-  const filtered =
-    currentFilter === 'all'
-      ? DRESSES
-      : DRESSES.filter((item) => item.category === currentFilter);
+  const container = document.getElementById('styleGroupsContainer');
+  if (!container) return;
 
-  collectionGrid.innerHTML = filtered
-    .map((dress) => {
-      const isSaved = wishlist.includes(dress.id);
+  const groupsToShow =
+    currentStyleGroup === 'all'
+      ? STYLE_GROUPS
+      : STYLE_GROUPS.filter((g) => g.id === currentStyleGroup);
+
+  container.innerHTML = groupsToShow
+    .map((g) => {
+      const items = DRESSES.filter((d) => d.group === g.id);
       return `
-        <article class="dress-card">
-          <div class="dress-thumb">
-            <img src="${dress.image}" alt="${dress.name}" loading="lazy" />
-            <span class="dress-tag">${dress.categoryLabel}</span>
-            <button
-              class="card-wish-btn ${isSaved ? 'active' : ''}"
-              data-wish="${dress.id}"
-              aria-label="Lưu ${dress.name} vào yêu thích"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </button>
+      <div class="style-group-block" id="group-${g.id}">
+        <div class="style-group-header">
+          <div>
+            <h3>${g.title}</h3>
+            <p>${g.subtitle}</p>
           </div>
-          <div class="dress-body">
-            <h3>${dress.name}</h3>
-            <div class="dress-silhouette">${dress.silhouette}</div>
-            <p class="dress-desc">${dress.description}</p>
-            <div class="dress-footer">
-              <span class="dress-tier">${dress.tier}</span>
-              <button class="btn btn-outline btn-sm" data-detail="${dress.id}">Xem chi tiết</button>
-            </div>
-          </div>
-        </article>
-      `;
+          <span class="style-group-count">${items.length} mẫu</span>
+        </div>
+        <div class="collection-grid">
+          ${items
+            .map((dress) => {
+              const isSaved = wishlist.includes(dress.id);
+              return `
+              <article class="dress-card">
+                <div class="dress-thumb">
+                  <img src="${dress.image}" alt="${dress.name}" loading="lazy" data-detail="${dress.id}" style="cursor:pointer;" />
+                  <span class="dress-tag">${dress.categoryLabel}</span>
+                  <button
+                    class="card-wish-btn ${isSaved ? 'active' : ''}"
+                    data-wish="${dress.id}"
+                    aria-label="Lưu ${dress.name} vào yêu thích"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="dress-body">
+                  <h3>${dress.name}</h3>
+                  <div class="dress-silhouette">${dress.silhouette}</div>
+                  <p class="dress-desc">${dress.description}</p>
+                  <div class="dress-footer">
+                    <button class="btn btn-outline-dark btn-sm" data-detail="${dress.id}">Xem chi tiết</button>
+                    <button class="btn btn-dark btn-sm" data-style-book="${dress.name}">Đặt lịch thử</button>
+                  </div>
+                </div>
+              </article>
+            `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
     })
     .join('');
 }
@@ -309,16 +475,7 @@ function closeDressModal() {
 }
 
 // Event Listeners
-document.querySelectorAll('.filter-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = btn.dataset.filter;
-    renderDresses();
-  });
-});
-
-collectionGrid.addEventListener('click', (e) => {
+document.getElementById('styleGroupsContainer')?.addEventListener('click', (e) => {
   const wishBtn = e.target.closest('[data-wish]');
   if (wishBtn) {
     toggleWishlist(wishBtn.dataset.wish);
@@ -327,6 +484,13 @@ collectionGrid.addEventListener('click', (e) => {
   const detailBtn = e.target.closest('[data-detail]');
   if (detailBtn) {
     openDressModal(detailBtn.dataset.detail);
+    return;
+  }
+  const bookTarget = e.target.closest('[data-style-book]');
+  if (bookTarget) {
+    const notes = document.getElementById('notes');
+    if (notes) notes.value = `Tôi muốn đặt lịch thử mẫu: ${bookTarget.dataset.styleBook}.`;
+    switchTab('booking');
   }
 });
 
@@ -415,21 +579,43 @@ window.addEventListener('hashchange', () => {
 // Dán URL Web App từ Google Apps Script của trang Google Sheet vào đây để tự động lưu lịch hẹn
 const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyf1L2xfbg1av5MY9S9XGK66Oz2MAdFpME_2jpIw8ZkdS--ZRUe_A1ciNOVOzAlIf6z/exec';
 
-// Booking Form
+// Booking Form (Calla-style rich fields synced to Google Sheets)
+function getCheckedValues(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+}
+
 document.getElementById('bookingForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   const feedback = document.getElementById('formFeedback');
   const submitBtn = form.querySelector('button[type="submit"]');
 
+  const rawName = document.getElementById('brideName').value.trim();
+  const fbName = document.getElementById('facebookName')?.value.trim();
+  const visitDateVal = document.getElementById('visitDate').value;
+  const visitTimes = getCheckedValues('visitTimes');
+  const serviceNeeds = getCheckedValues('serviceNeeds');
+  const dressLines = getCheckedValues('dressLines');
+  const silhouettes = getCheckedValues('silhouettes');
+  const styleMoods = getCheckedValues('styleMoods');
+  const extraNote = document.getElementById('notes').value.trim();
+  const files = Array.from(document.getElementById('dressFile')?.files || []).map((f) => f.name);
+
+  const noteParts = [];
+  if (dressLines.length) noteParts.push(`Dòng váy: ${dressLines.join(', ')}`);
+  if (silhouettes.length) noteParts.push(`Phom dáng: ${silhouettes.join(', ')}`);
+  if (styleMoods.length) noteParts.push(`Phong cách: ${styleMoods.join(', ')}`);
+  if (files.length) noteParts.push(`Ảnh mẫu đính kèm: ${files.join(', ')}`);
+  if (extraNote) noteParts.push(`Ghi chú: ${extraNote}`);
+
   const payload = {
     submittedAt: new Date().toLocaleString('vi-VN'),
-    brideName: document.getElementById('brideName').value.trim(),
+    brideName: fbName ? `${rawName} (FB: ${fbName})` : rawName,
     phone: document.getElementById('phone').value.trim(),
-    visitDate: document.getElementById('visitDate').value,
-    serviceType: document.getElementById('serviceType').value,
+    visitDate: visitTimes.length ? `${visitDateVal} (${visitTimes.join(', ')})` : visitDateVal,
+    serviceType: serviceNeeds.length ? serviceNeeds.join(', ') : 'Private 1:1 Fitting',
     weddingDate: document.getElementById('weddingDate').value || 'Chưa xác định',
-    notes: document.getElementById('notes').value.trim(),
+    notes: noteParts.join(' | '),
     status: 'Chờ xác nhận',
   };
 
@@ -457,28 +643,51 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
       localStorage.setItem('whiterose_bookings', JSON.stringify(localBookings));
     }
 
-    feedback.textContent = `Cảm ơn nàng dâu ${payload.brideName}! Yêu cầu đặt lịch Private 1:1 Fitting ngày ${payload.visitDate} đã được ghi nhận. White Rose Bridal sẽ liên hệ xác nhận qua SĐT/Zalo trong thời gian sớm nhất (Hotline: 0989 684 077).`;
+    feedback.textContent = `Cảm ơn nàng dâu ${payload.brideName}! Yêu cầu đặt lịch Private 1:1 Fitting ngày ${payload.visitDate} đã được ghi nhận. White Rose Bridal sẽ liên hệ xác nhận qua SĐT/Zalo trong thời gian sớm nhất (Hotline: 094 151 86 88).`;
     form.reset();
   } catch (err) {
-    feedback.textContent = 'Có lỗi khi gửi yêu cầu, nàng vui lòng gọi trực tiếp Hotline 0989 684 077 nhé!';
+    feedback.textContent = 'Có lỗi khi gửi yêu cầu, nàng vui lòng gọi trực tiếp Hotline 094 151 86 88 nhé!';
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Gửi yêu cầu đặt lịch';
   }
 });
 
-// Real Bride Lightbox
+// Real Bride & Style Lightbox with Prev/Next navigation
 const photoLightbox = document.getElementById('photoLightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
+let lightboxGallery = [];
+let lightboxIndex = 0;
+
+function openLightboxAt(items, index) {
+  if (!items.length) return;
+  lightboxGallery = items;
+  lightboxIndex = (index + items.length) % items.length;
+  const current = lightboxGallery[lightboxIndex];
+  lightboxImg.src = current.src;
+  lightboxCaption.textContent = current.caption || '';
+  const showArrows = lightboxGallery.length > 1;
+  document.getElementById('lightboxPrevBtn').style.display = showArrows ? 'flex' : 'none';
+  document.getElementById('lightboxNextBtn').style.display = showArrows ? 'flex' : 'none';
+  photoLightbox.classList.add('open');
+  photoLightbox.setAttribute('aria-hidden', 'false');
+}
 
 document.getElementById('bridePhotosGrid')?.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-lightbox]');
   if (!btn) return;
-  lightboxImg.src = btn.dataset.lightbox;
-  lightboxCaption.textContent = btn.dataset.caption || '';
-  photoLightbox.classList.add('open');
-  photoLightbox.setAttribute('aria-hidden', 'false');
+  const allBtns = Array.from(document.querySelectorAll('#bridePhotosGrid [data-lightbox]'));
+  const items = allBtns.map((b) => ({ src: b.dataset.lightbox, caption: b.dataset.caption || '' }));
+  openLightboxAt(items, allBtns.indexOf(btn));
+});
+
+document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => {
+  openLightboxAt(lightboxGallery, lightboxIndex - 1);
+});
+
+document.getElementById('lightboxNextBtn')?.addEventListener('click', () => {
+  openLightboxAt(lightboxGallery, lightboxIndex + 1);
 });
 
 document.getElementById('closeLightboxBtn')?.addEventListener('click', () => {
@@ -525,7 +734,39 @@ function renderHomeLookbook() {
   ).join('');
 }
 
+// Drag-to-scroll for Home Lookbook Slider
+const homeTrack = document.getElementById('homeCollectionTrack');
+let isDraggingSlider = false;
+let dragStartX = 0;
+let dragStartScroll = 0;
+let dragMoved = false;
+
+homeTrack?.addEventListener('mousedown', (e) => {
+  isDraggingSlider = true;
+  dragMoved = false;
+  dragStartX = e.pageX;
+  dragStartScroll = homeTrack.scrollLeft;
+  homeTrack.classList.add('dragging');
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDraggingSlider || !homeTrack) return;
+  const dx = e.pageX - dragStartX;
+  if (Math.abs(dx) > 5) dragMoved = true;
+  homeTrack.scrollLeft = dragStartScroll - dx;
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDraggingSlider || !homeTrack) return;
+  isDraggingSlider = false;
+  homeTrack.classList.remove('dragging');
+});
+
 document.getElementById('homeCollectionTrack')?.addEventListener('click', (e) => {
+  if (dragMoved) {
+    dragMoved = false;
+    return;
+  }
   const slide = e.target.closest('[data-home-detail]');
   if (slide) openDressModal(slide.dataset.homeDetail);
 });
@@ -542,9 +783,39 @@ document.getElementById('homeSliderNext')?.addEventListener('click', () => {
 
 document.querySelectorAll('[data-service-preset]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const select = document.getElementById('serviceType');
-    if (select) select.value = btn.dataset.servicePreset;
+    const targetVal = btn.dataset.servicePreset;
+    document.querySelectorAll('input[name="serviceNeeds"]').forEach((cb) => {
+      cb.checked = targetVal.includes('May đo') ? cb.value.includes('May đo') : cb.value === targetVal;
+    });
     switchTab('booking');
+  });
+});
+
+function selectStyleGroup(groupId) {
+  currentStyleGroup = groupId || 'all';
+  document.querySelectorAll('.dropdown-item[data-style-link]').forEach((item) => {
+    item.classList.toggle('active', item.dataset.styleLink === currentStyleGroup);
+  });
+  renderDresses();
+}
+
+const collectionDropdown = document.getElementById('collectionDropdown');
+collectionDropdown?.querySelector('.has-dropdown')?.addEventListener('click', (e) => {
+  if (window.innerWidth <= 1060) {
+    e.stopPropagation();
+    const isOpen = collectionDropdown.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  } else {
+    selectStyleGroup('all');
+  }
+});
+
+document.querySelectorAll('.dropdown-item[data-style-link]').forEach((item) => {
+  item.addEventListener('click', () => {
+    selectStyleGroup(item.dataset.styleLink);
+    switchTab('collection');
+    collectionDropdown?.classList.remove('open');
+    mainNav.classList.remove('open');
   });
 });
 
