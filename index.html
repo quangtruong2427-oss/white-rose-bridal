@@ -24,12 +24,12 @@
 
       <nav class="main-nav" id="mainNav" role="tablist" aria-label="Main navigation">
         <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="home">Home</button>
-        <div class="nav-dropdown" id="collectionDropdown">
-          <button type="button" class="nav-tab has-dropdown" role="tab" aria-selected="false" data-tab="collection" aria-expanded="false">
-            All Collection <span class="caret" aria-hidden="true">▾</span>
+        <div class="nav-dropdown" id="stylesDropdown">
+          <button type="button" class="nav-tab has-dropdown" role="tab" aria-selected="false" data-tab="styles" aria-expanded="false">
+            Styles <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="dropdown-menu" role="menu" aria-label="Wedding dress collections and styles">
-            <button type="button" class="dropdown-item" data-style-link="all">ALL COLLECTION</button>
+          <div class="dropdown-menu" role="menu" aria-label="Wedding dress styles">
+            <button type="button" class="dropdown-item" data-style-link="all">ALL STYLES</button>
             <button type="button" class="dropdown-item" data-style-link="ballgown">BALLGOWN</button>
             <button type="button" class="dropdown-item" data-style-link="aline">A-LINE</button>
             <button type="button" class="dropdown-item" data-style-link="mermaid">MERMAID &amp; SHEATH</button>
@@ -38,6 +38,7 @@
             <button type="button" class="dropdown-item" data-style-link="minimalist">MINIMALIST &amp; ÁO DÀI</button>
           </div>
         </div>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="collection">All Collection</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="services">Service</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="brides">Real Brides</button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="video">Video</button>
@@ -170,7 +171,7 @@
             <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>
           <h4>WORLDWIDE SHIPPING</h4>
-          <p>Tư vấn &amp; đặt may qua Zalo / WhatsApp 0989 115 711</p>
+          <p>Tư vấn &amp; vận chuyển quốc tế qua Zalo / WhatsApp 094 151 86 88</p>
         </div>
         <div class="value-item">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -196,7 +197,7 @@
           </p>
           <p class="showroom-meta">
             <strong>Hotline thử váy:</strong> 094 151 86 88<br />
-            <strong>May đo / Zalo / WhatsApp:</strong> 0989 115 711<br />
+            <strong>May đo / Zalo / WhatsApp:</strong> 094 151 86 88<br />
             <strong>Email:</strong> afatuyetnhung@gmail.com
           </p>
           <div class="showroom-actions">
@@ -208,17 +209,41 @@
     </section>
   </div>
 
-  <!-- Merged All Collection & Silhouettes Tab -->
-  <section class="section collection-section tab-panel" id="collection" data-tab-panel="collection" role="tabpanel">
+  <!-- Silhouettes & Styles Tab (Grouped by Dress Silhouette) -->
+  <section class="section styles-section tab-panel" id="styles" data-tab-panel="styles" role="tabpanel">
     <div class="container">
       <div class="calla-heading">
-        <span class="section-tag">BỘ SƯU TẬP &amp; KIỂU DÁNG WHITE ROSE</span>
-        <h2>ALL COLLECTION</h2>
+        <span class="section-tag">PHOM DÁNG &amp; THIẾT KẾ TẠI WHITE ROSE</span>
+        <h2>MẪU &amp; KIỂU DÁNG VÁY CƯỚI</h2>
         <div class="calla-rule"></div>
-        <p>Tổng hợp các thiết kế váy cưới từ White Rose Bridal được sắp xếp theo từng nhóm kiểu dáng — bấm vào từng mẫu để xem chi tiết hoặc lưu vào danh sách thử váy.</p>
+        <p>Tổng hợp các mẫu váy cưới thực tế từ White Rose Bridal được sắp xếp theo từng nhóm kiểu dáng giúp nàng dễ dàng tìm kiếm phom váy ưng ý.</p>
       </div>
 
       <div id="styleGroupsContainer" class="style-groups-container">
+        <!-- Rendered by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Showcase Tab -->
+  <section class="section collection-section tab-panel" id="collection" data-tab-panel="collection" role="tabpanel">
+    <div class="container">
+      <div class="calla-heading">
+        <span class="section-tag">BỘ SƯU TẬP TUYỂN CHỌN</span>
+        <h2>ALL COLLECTION</h2>
+        <div class="calla-rule"></div>
+        <p>Khám phá các dòng thiết kế nổi bật: White Rose Limited, White Rose Elegant, Sparkling Dream &amp; Signature Dress.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Lọc bộ sưu tập">
+        <button class="filter-btn active" data-filter="all">Tất cả thiết kế</button>
+        <button class="filter-btn" data-filter="limited">White Rose Limited</button>
+        <button class="filter-btn" data-filter="elegant">White Rose Elegant</button>
+        <button class="filter-btn" data-filter="sparkling">Sparkling Dream</button>
+        <button class="filter-btn" data-filter="signature">Signature &amp; Minimalist</button>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid">
         <!-- Rendered by script.js -->
       </div>
     </div>
@@ -248,7 +273,7 @@
         <article class="service-card">
           <div class="service-num">03</div>
           <h3>May Đo &amp; Ship Toàn Cầu</h3>
-          <p>Thiết kế riêng theo số đo cá nhân và vận chuyển quốc tế. Các cô dâu ở nước ngoài chỉ cần gửi ngày cưới và mẫu yêu thích qua Zalo/WhatsApp 0989 115 711.</p>
+          <p>Thiết kế riêng theo số đo cá nhân và vận chuyển quốc tế. Các cô dâu ở nước ngoài chỉ cần gửi ngày cưới và mẫu yêu thích qua Zalo/WhatsApp 094 151 86 88.</p>
         </article>
         <article class="service-card">
           <div class="service-num">04</div>
@@ -368,8 +393,8 @@
             <a href="tel:0941518688"><strong>094 151 86 88</strong></a>
           </li>
           <li>
-            <span class="contact-label">May Đo • Zalo / WhatsApp</span>
-            <a href="tel:0989115711"><strong>0989 115 711</strong></a>
+            <span class="contact-label">May Đo &amp; (Zalo / WhatsApp)</span>
+            <a href="tel:0941518688"><strong>094 151 86 88</strong></a>
           </li>
           <li>
             <span class="contact-label">Email</span>
@@ -504,6 +529,7 @@
           <h5>SITE MAP</h5>
           <div class="footer-sitemap">
             <a href="#home" data-tab-target="home">Home</a>
+            <a href="#styles" data-tab-target="styles">Styles</a>
             <a href="#collection" data-tab-target="collection">All Collection</a>
             <a href="#services" data-tab-target="services">Service</a>
             <a href="#brides" data-tab-target="brides">Real Brides</a>
@@ -515,7 +541,7 @@
           <h5>CONTACT INFO</h5>
           <p>Showroom: Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội</p>
           <p>Hotline: <a href="tel:0941518688">094 151 86 88</a></p>
-          <p>Zalo / WhatsApp: <a href="tel:0989115711">0989 115 711</a></p>
+          <p>Zalo / WhatsApp: <a href="tel:0941518688">09</a></p>
           <p>Email: <a href="mailto:afatuyetnhung@gmail.com">afatuyetnhung@gmail.com</a></p>
         </div>
       </div>
