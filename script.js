@@ -413,7 +413,7 @@ window.addEventListener('hashchange', () => {
 });
 
 // Dán URL Web App từ Google Apps Script của trang Google Sheet vào đây để tự động lưu lịch hẹn
-const GOOGLE_SHEETS_WEBAPP_URL = '';
+const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyf1L2xfbg1av5MY9S9XGK66Oz2MAdFpME_2jpIw8ZkdS--ZRUe_A1ciNOVOzAlIf6z/exec';
 
 // Booking Form
 document.getElementById('bookingForm').addEventListener('submit', async (e) => {
@@ -441,10 +441,10 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
       await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
       });
-    } else if (window.location.protocol.startsWith('http')) {
+    } else if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.startsWith('192.168.')) {
       const res = await fetch('/api/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
