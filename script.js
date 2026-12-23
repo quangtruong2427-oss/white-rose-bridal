@@ -508,8 +508,49 @@ document.getElementById('videoGrid')?.addEventListener('click', (e) => {
   }
 });
 
+// Render Home Calla-style Lookbook Slider
+function renderHomeLookbook() {
+  const track = document.getElementById('homeCollectionTrack');
+  if (!track) return;
+  track.innerHTML = DRESSES.map(
+    (d) => `
+    <div class="lookbook-slide" data-home-detail="${d.id}" role="button" tabindex="0">
+      <img src="${d.image}" alt="${d.name}" loading="lazy" />
+      <div class="lookbook-caption">
+        ${d.name}
+        <span>${d.categoryLabel}</span>
+      </div>
+    </div>
+  `
+  ).join('');
+}
+
+document.getElementById('homeCollectionTrack')?.addEventListener('click', (e) => {
+  const slide = e.target.closest('[data-home-detail]');
+  if (slide) openDressModal(slide.dataset.homeDetail);
+});
+
+document.getElementById('homeSliderPrev')?.addEventListener('click', () => {
+  const track = document.getElementById('homeCollectionTrack');
+  if (track) track.scrollBy({ left: -320, behavior: 'smooth' });
+});
+
+document.getElementById('homeSliderNext')?.addEventListener('click', () => {
+  const track = document.getElementById('homeCollectionTrack');
+  if (track) track.scrollBy({ left: 320, behavior: 'smooth' });
+});
+
+document.querySelectorAll('[data-service-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const select = document.getElementById('serviceType');
+    if (select) select.value = btn.dataset.servicePreset;
+    switchTab('booking');
+  });
+});
+
 // Init
 const initialHash = window.location.hash.replace('#', '');
 switchTab(initialHash || 'home', false);
+renderHomeLookbook();
 renderVideos();
 updateWishlistUI();
