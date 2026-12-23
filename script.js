@@ -610,7 +610,8 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
 
   const payload = {
     submittedAt: new Date().toLocaleString('vi-VN'),
-    brideName: fbName ? `${rawName} (FB: ${fbName})` : rawName,
+    brideName: rawName,
+    facebookLink: fbName || '',
     phone: document.getElementById('phone').value.trim(),
     visitDate: visitTimes.length ? `${visitDateVal} (${visitTimes.join(', ')})` : visitDateVal,
     serviceType: serviceNeeds.length ? serviceNeeds.join(', ') : 'Private 1:1 Fitting',
