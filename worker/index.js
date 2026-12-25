@@ -19,15 +19,23 @@ function renderErrorHtml(title, detail) {
 function renderSuccessHtml(token) {
   const content = JSON.stringify({ token, provider: 'github' });
   const message = `authorization:github:success:${content}`;
+  const userRecord = JSON.stringify({ backendName: 'github', token });
 
   return `<!DOCTYPE html>
 <html lang="vi">
 <head><meta charset="utf-8" /><title>Đăng nhập thành công</title></head>
-<body style="font-family:sans-serif;padding:24px;">
+<body style="font-family:sans-serif;padding:24px;line-height:1.6;">
 <script>
 (function() {
   var targetOrigin = window.location.origin;
   var sent = false;
+
+  // Lưu dự phòng trực tiếp vào localStorage (cùng domain với /admin/)
+  // giúp đăng nhập được ngay cả khi trình duyệt/webview chặn window.opener
+  try {
+    localStorage.setItem("decap-cms-user", ${JSON.stringify(userRecord)});
+    localStorage.setItem("netlify-cms-user", ${JSON.stringify(userRecord)});
+  } catch (e) {}
 
   function sendToken() {
     if (sent || !window.opener) return;
@@ -45,10 +53,19 @@ function renderSuccessHtml(token) {
 
   if (window.opener) {
     window.opener.postMessage("authorizing:github", targetOrigin);
+    setTimeout(function() {
+      if (!sent) {
+        try { window.opener.location.href = targetOrigin + "/admin/#/"; } catch (e) {}
+        window.close();
+      }
+    }, 1500);
+  } else {
+    window.location.replace(targetOrigin + "/admin/#/");
   }
 })();
 </script>
 <p>Đăng nhập GitHub thành công! Đang chuyển về trang quản trị...</p>
+<p><a href="/admin/#/">Bấm vào đây nếu trình duyệt không tự chuyển</a></p>
 </body>
 </html>`;
 }
