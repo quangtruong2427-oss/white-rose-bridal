@@ -1,6 +1,8 @@
-// Cloudflare Pages Function: /api/callback
-// Đổi mã code từ GitHub sang access_token và gửi lại cho cửa sổ Decap CMS.
-// Cần cấu hình 2 biến môi trường GITHUB_CLIENT_ID và GITHUB_CLIENT_SECRET trên Cloudflare Pages.
+// Cloudflare Worker xử lý đăng nhập GitHub OAuth cho Decap CMS (/api/auth, /api/callback)
+// và phục vụ toàn bộ website tĩnh từ Static Assets (env.ASSETS).
+// Cần cấu hình 2 biến trên Cloudflare Dashboard (Settings -> Variables and Secrets):
+//   - GITHUB_CLIENT_ID
+//   - GITHUB_CLIENT_SECRET (chọn Secret)
 
 function renderPostMessageHtml(status, content) {
   const payload = JSON.stringify(content);
@@ -27,14 +29,34 @@ function renderPostMessageHtml(status, content) {
 </html>`;
 }
 
-export async function onRequestGet(context) {
-  const { request, env } = context;
+async function handleAuth(request, env) {
+  const clientId = env.GITHUB_CLIENT_ID;
+  if (!clientId) {
+    return new Response(
+      'Thiếu biến môi trường GITHUB_CLIENT_ID trên Cloudflare (Settings -> Variables and Secrets).',
+      { status: 500, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+    );
+  }
+
+  const url = new URL(request.url);
+  const scope = url.searchParams.get('scope') || 'repo,user';
+  const redirectUri = `${url.origin}/api/callback`;
+
+  const githubAuthUrl = new URL('https://github.com/login/oauth/authorize');
+  githubAuthUrl.searchParams.set('client_id', clientId);
+  githubAuthUrl.searchParams.set('redirect_uri', redirectUri);
+  githubAuthUrl.searchParams.set('scope', scope);
+
+  return Response.redirect(githubAuthUrl.toString(), 302);
+}
+
+async function handleCallback(request, env) {
   const clientId = env.GITHUB_CLIENT_ID;
   const clientSecret = env.GITHUB_CLIENT_SECRET;
 
   if (!clientId || !clientSecret) {
     return new Response(
-      renderPostMessageHtml('error', { error: 'Thiếu GITHUB_CLIENT_ID hoặc GITHUB_CLIENT_SECRET trên Cloudflare Pages.' }),
+      renderPostMessageHtml('error', { error: 'Thiếu GITHUB_CLIENT_ID hoặc GITHUB_CLIENT_SECRET trên Cloudflare.' }),
       { status: 500, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   }
@@ -65,7 +87,6 @@ export async function onRequestGet(context) {
     });
 
     const data = await tokenRes.json();
-
     if (data.error || !data.access_token) {
       return new Response(
         renderPostMessageHtml('error', { error: data.error_description || data.error || 'Lỗi lấy token GitHub.' }),
@@ -84,3 +105,19 @@ export async function onRequestGet(context) {
     );
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/api/auth') {
+      return handleAuth(request, env);
+    }
+
+    if (url.pathname === '/api/callback') {
+      return handleCallback(request, env);
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};

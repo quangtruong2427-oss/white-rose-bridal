@@ -1,0 +1,7 @@
+worker/
+apps-script/
+wrangler.jsonc
+.assetsignore
+README.md
+server.ps1
+.gitignore

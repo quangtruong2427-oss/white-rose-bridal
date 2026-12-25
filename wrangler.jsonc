@@ -1,0 +1,9 @@
+{
+  "name": "white-rose-bridal",
+  "compatibility_date": "2026-12-25",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}
