@@ -591,7 +591,7 @@ window.addEventListener('hashchange', () => {
 
 // Dán URL Web App từ Google Apps Script của trang Google Sheet vào đây để tự động lưu lịch hẹn
 // Xem mã nguồn Apps Script nâng cấp (hỗ trợ lưu ảnh Drive + báo Email) tại: apps-script/Code.gs
-const GOOGLE_SHEETS_WEBAPP_URL = https://script.google.com/macros/s/AKfycbxdeK9Wr4eleVgc5ySBzDn7mFH3e_UJyzOjMuZRxGvXstkPk2QIKyHTnty7kuNZ_YP6/exec;
+const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxdeK9Wr4eleVgc5ySBzDn7mFH3e_UJyzOjMuZRxGvXstkPk2QIKyHTnty7kuNZ_YP6/exec';
 const MAX_UPLOAD_IMAGES = 3;
 const SUBMIT_COOLDOWN_MS = 30000;
 
