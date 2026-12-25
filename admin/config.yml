@@ -5,10 +5,8 @@ backend:
   name: github
   repo: quangtruong2427-oss/white-rose-bridal
   branch: main
-  # base_url & auth_endpoint (/api/auth) được admin/index.html tự gán theo domain Cloudflare Pages hiện tại
-
-# Cho phép chỉnh sửa trực tiếp khi chạy local (npx decap-server)
-local_backend: true
+  base_url: https://white-rose-bridal.quangtruong2427.workers.dev
+  auth_endpoint: api/auth
 
 # Nơi lưu ảnh nhân viên tải lên từ trang quản trị
 media_folder: "images/styles"
