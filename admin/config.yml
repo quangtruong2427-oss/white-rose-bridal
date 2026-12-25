@@ -1,0 +1,84 @@
+# Cấu hình Decap CMS kết nối trực tiếp tới kho mã nguồn GitHub của White Rose Bridal
+# Hướng dẫn kích hoạt đăng nhập GitHub (OAuth) xem tại README.md
+
+backend:
+  name: github
+  repo: quangtruong2427-oss/white-rose-bridal
+  branch: main
+  # base_url & auth_endpoint (/api/auth) được admin/index.html tự gán theo domain Cloudflare Pages hiện tại
+
+# Cho phép chỉnh sửa trực tiếp khi chạy local (npx decap-server)
+local_backend: true
+
+# Nơi lưu ảnh nhân viên tải lên từ trang quản trị
+media_folder: "images/styles"
+public_folder: "images/styles"
+
+locale: "vi"
+
+collections:
+  - name: "catalog"
+    label: "Quản Lý Nội Dung Website"
+    files:
+      - name: "catalog_data"
+        label: "Danh Mục Váy Cưới, Kiểu Dáng & Video"
+        file: "data/catalog.json"
+        format: "json"
+        fields:
+          - label: "Danh Sách Mẫu Váy Cưới"
+            name: "dresses"
+            widget: "list"
+            summary: "{{fields.name}} ({{fields.group}})"
+            fields:
+              - { label: "Mã váy (URL không dấu, vd: ballgown-4)", name: "id", widget: "string" }
+              - label: "Nhóm kiểu dáng"
+                name: "group"
+                widget: "select"
+                options:
+                  - { label: "Dáng Công Chúa (Ballgown)", value: "ballgown" }
+                  - { label: "Dáng Chữ A (A-Line)", value: "aline" }
+                  - { label: "Đuôi Cá / Ôm Dáng (Mermaid & Sheath)", value: "mermaid" }
+                  - { label: "Cúp Ngực & Trễ Vai (Strapless & Off-Shoulder)", value: "strapless" }
+                  - { label: "Cổ Cao & Tay Dài Ren (Royal High-Neck)", value: "highneck" }
+                  - { label: "Tối Giản & Áo Dài Cưới (Minimalist & Áo Dài)", value: "minimalist" }
+              - { label: "Tên mẫu váy", name: "name", widget: "string" }
+              - { label: "Ảnh đại diện (nên dùng WebP/JPG)", name: "image", widget: "image" }
+              - { label: "Nhãn dòng váy (Tiếng Việt)", name: "categoryLabel", widget: "string", default: "White Rose Collection" }
+              - { label: "Nhãn dòng váy (Tiếng Anh)", name: "categoryLabel_en", widget: "string", required: false }
+              - { label: "Tóm tắt phom dáng (Tiếng Việt)", name: "silhouette", widget: "string" }
+              - { label: "Tóm tắt phom dáng (Tiếng Anh)", name: "silhouette_en", widget: "string", required: false }
+              - { label: "Mô tả chi tiết (Tiếng Việt)", name: "description", widget: "text" }
+              - { label: "Mô tả chi tiết (Tiếng Anh)", name: "description_en", widget: "text", required: false }
+              - label: "Thông số nổi bật (Tiếng Việt)"
+                name: "specs"
+                widget: "list"
+                field: { label: "Dòng thông số", name: "item", widget: "string" }
+              - label: "Thông số nổi bật (Tiếng Anh)"
+                name: "specs_en"
+                widget: "list"
+                required: false
+                field: { label: "Spec line", name: "item", widget: "string" }
+              - { label: "Hiển thị trên web", name: "active", widget: "boolean", default: true }
+
+          - label: "Nhóm Kiểu Dáng (Style Groups)"
+            name: "styleGroups"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Mã nhóm", name: "id", widget: "string" }
+              - { label: "Tiêu đề (Tiếng Việt)", name: "title", widget: "string" }
+              - { label: "Tiêu đề (Tiếng Anh)", name: "title_en", widget: "string", required: false }
+              - { label: "Mô tả (Tiếng Việt)", name: "subtitle", widget: "text" }
+              - { label: "Mô tả (Tiếng Anh)", name: "subtitle_en", widget: "text", required: false }
+
+          - label: "Video Lookbook & Real Bride Reels"
+            name: "videos"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Mã video", name: "id", widget: "string" }
+              - { label: "Tiêu đề (Tiếng Việt)", name: "title", widget: "string" }
+              - { label: "Tiêu đề (Tiếng Anh)", name: "title_en", widget: "string", required: false }
+              - { label: "Ảnh bìa (Poster)", name: "poster", widget: "image" }
+              - { label: "Link Facebook Reel gốc", name: "reelUrl", widget: "string" }
+              - { label: "Link nhúng YouTube/Vimeo (tùy chọn)", name: "embedUrl", widget: "string", required: false }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>White Rose Bridal — Trang Quản Trị Nội Dung (CMS)</title>
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+</head>
+<body>
+  <script>
+    // Tự động trỏ OAuth về chính domain Cloudflare Pages hiện tại (/api/auth)
+    window.CMS_MANUAL_INIT = true;
+  </script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    window.CMS.init({
+      config: {
+        load_config_file: true,
+        backend: {
+          base_url: window.location.origin,
+          auth_endpoint: 'api/auth',
+        },
+      },
+    });
+  </script>
+</body>
+</html>

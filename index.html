@@ -8,26 +8,24 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#ffffff" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <link rel="apple-touch-icon" href="images/logo.jpg" />
 
   <!-- Open Graph / Facebook / Zalo Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:site_name" content="White Rose Bridal" />
   <meta property="og:title" content="White Rose Bridal | Váy Cưới Thiết Kế Cao Cấp — Hà Nội" />
   <meta property="og:description" content="Cho thuê, may đo váy cưới cao cấp, áo dài cưới & Private 1:1 Fitting tại Tầng 3 – 398 Xã Đàn, Đống Đa, Hà Nội. Hỗ trợ ship toàn cầu." />
   <meta property="og:image" content="images/cover-hero.jpg" />
   <meta property="og:image:alt" content="White Rose Bridal Couture Hà Nội" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="White Rose Bridal | Váy Cưới Thiết Kế Cao Cấp — Hà Nội" />
   <meta name="twitter:description" content="Cho thuê, may đo váy cưới cao cấp & Private 1:1 Fitting tại 398 Xã Đàn, Hà Nội." />
   <meta name="twitter:image" content="images/cover-hero.jpg" />
 
-  <!-- Structured Data (LocalBusiness / Bridal Shop) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,13 +53,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
-<body>
-  <!-- Header (Calla-inspired crisp white bar) -->
+<body data-page="home">
+  <!-- Header -->
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="#home" class="brand" data-tab-target="home">
+      <a href="index.html" class="brand">
         <img src="images/logo.webp" alt="White Rose Bridal Logo" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-name">WHITE ROSE</span>
@@ -69,36 +67,41 @@
         </div>
       </a>
 
-      <nav class="main-nav" id="mainNav" role="tablist" aria-label="Main navigation">
-        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="home">Home</button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" class="nav-tab active" data-i18n="nav.home">Home</a>
         <div class="nav-dropdown" id="collectionDropdown">
-          <button type="button" class="nav-tab has-dropdown" role="tab" aria-selected="false" data-tab="collection" aria-expanded="false">
-            All Collection <span class="caret" aria-hidden="true">▾</span>
-          </button>
+          <a href="collection.html" class="nav-tab has-dropdown" aria-expanded="false">
+            <span data-i18n="nav.collection">All Collection</span> <span class="caret" aria-hidden="true">▾</span>
+          </a>
           <div class="dropdown-menu" role="menu" aria-label="Wedding dress collections and styles">
-            <button type="button" class="dropdown-item" data-style-link="all">ALL COLLECTION</button>
-            <button type="button" class="dropdown-item" data-style-link="ballgown">BALLGOWN</button>
-            <button type="button" class="dropdown-item" data-style-link="aline">A-LINE</button>
-            <button type="button" class="dropdown-item" data-style-link="mermaid">MERMAID &amp; SHEATH</button>
-            <button type="button" class="dropdown-item" data-style-link="strapless">STRAPLESS &amp; OFF-SHOULDER</button>
-            <button type="button" class="dropdown-item" data-style-link="highneck">HIGH-NECK &amp; LACE SLEEVES</button>
-            <button type="button" class="dropdown-item" data-style-link="minimalist">MINIMALIST &amp; ÁO DÀI</button>
+            <a href="collection.html" class="dropdown-item" data-i18n="dropdown.all">TẤT CẢ BỘ SƯU TẬP</a>
+            <a href="collection.html?style=ballgown" class="dropdown-item" data-i18n="dropdown.ballgown">DÁNG CÔNG CHÚA (BALLGOWN)</a>
+            <a href="collection.html?style=aline" class="dropdown-item" data-i18n="dropdown.aline">DÁNG CHỮ A (A-LINE)</a>
+            <a href="collection.html?style=mermaid" class="dropdown-item" data-i18n="dropdown.mermaid">ĐUÔI CÁ &amp; ÔM DÁNG</a>
+            <a href="collection.html?style=strapless" class="dropdown-item" data-i18n="dropdown.strapless">CÚP NGỰC &amp; TRỄ VAI</a>
+            <a href="collection.html?style=highneck" class="dropdown-item" data-i18n="dropdown.highneck">CỔ CAO &amp; TAY DÀI REN</a>
+            <a href="collection.html?style=minimalist" class="dropdown-item" data-i18n="dropdown.minimalist">TỐI GIẢN &amp; ÁO DÀI CƯỚI</a>
           </div>
         </div>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="services">Service</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="brides">Real Brides</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="video">Video</button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="booking">Contact</button>
+        <a href="services.html" class="nav-tab" data-i18n="nav.services">Service</a>
+        <a href="brides.html" class="nav-tab" data-i18n="nav.brides">Real Brides</a>
+        <a href="video.html" class="nav-tab" data-i18n="nav.video">Video</a>
+        <a href="booking.html" class="nav-tab" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <span class="lang-sep">|</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
         <button class="wishlist-btn" id="openWishlistBtn" aria-label="Wishlist">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
           <span class="wishlist-count" id="wishlistCount">0</span>
         </button>
-        <button type="button" class="btn btn-dark btn-sm hide-mobile" data-tab-target="booking">Book Now</button>
+        <a href="booking.html" class="btn btn-dark btn-sm hide-mobile" data-i18n="nav.bookNow">Book Now</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -106,8 +109,7 @@
     </div>
   </header>
 
-  <!-- Home Panel (Calla-style Editorial Gallery) -->
-  <div class="tab-panel active" id="panel-home" data-tab-panel="home">
+  <main>
     <!-- 1. Full-bleed Hero Banner -->
     <section class="calla-hero" id="hero">
       <img src="images/cover-hero.webp" alt="White Rose Bridal Couture" class="calla-hero-img" fetchpriority="high" />
@@ -122,9 +124,9 @@
     <section class="calla-intro">
       <div class="container calla-intro-inner">
         <span class="calla-kicker">WHITE ROSE BRIDAL • SS2027</span>
-        <h1>NƠI NHỮNG GIẤC MƠ NGÀY CƯỚI ĐƯỢC NÂNG NIU</h1>
+        <h1 data-i18n="home.introTitle">NƠI NHỮNG GIẤC MƠ NGÀY CƯỚI ĐƯỢC NÂNG NIU</h1>
         <div class="calla-rule"></div>
-        <p>
+        <p data-i18n="home.introDesc">
           Chúng tôi mang đến những thiết kế váy cưới, áo dài cưới và phụ kiện được tuyển chọn kỹ lưỡng
           từ chất liệu cao cấp nhập khẩu và kỹ thuật đính kết thủ công tỉ mỉ, giúp mỗi cô dâu tỏa sáng
           theo cách riêng của mình.
@@ -138,22 +140,20 @@
         <div class="calla-heading">
           <h2>ALL COLLECTION</h2>
           <div class="calla-rule"></div>
-          <p>Tuyển tập các thiết kế White Rose Limited, White Rose Elegant, Sparkling Dream &amp; Signature Dress</p>
+          <p data-i18n="home.collectionSub">Tuyển tập các thiết kế White Rose Limited, White Rose Elegant, Sparkling Dream &amp; Signature Dress</p>
         </div>
 
         <div class="calla-split">
           <div class="calla-split-label">
             <span class="split-eyebrow">WHITE ROSE</span>
             <h3>COLLECTION<br />2027</h3>
-            <p>Khám phá phom dáng công chúa bồng bềnh, cổ cao ren Pháp và đường cắt tối giản hiện đại.</p>
-            <button type="button" class="btn btn-outline-dark btn-sm" data-tab-target="collection">XEM TẤT CẢ</button>
+            <p data-i18n="home.splitDesc">Khám phá phom dáng công chúa bồng bềnh, cổ cao ren Pháp và đường cắt tối giản hiện đại.</p>
+            <a href="collection.html" class="btn btn-outline-dark btn-sm" data-i18n="home.viewAll">XEM TẤT CẢ</a>
           </div>
 
           <div class="calla-slider-wrap">
             <button type="button" class="slider-arrow prev" id="homeSliderPrev" aria-label="Mẫu trước">&lsaquo;</button>
-            <div class="calla-slider-track" id="homeCollectionTrack">
-              <!-- Populated by script.js -->
-            </div>
+            <div class="calla-slider-track" id="homeCollectionTrack"></div>
             <button type="button" class="slider-arrow next" id="homeSliderNext" aria-label="Mẫu tiếp theo">&rsaquo;</button>
           </div>
         </div>
@@ -165,7 +165,7 @@
       <div class="container calla-heading">
         <h2>SERVICE</h2>
         <div class="calla-rule"></div>
-        <p>Trải nghiệm dịch vụ cưới chuẩn mực tại Tầng 3 – 398 Xã Đàn hoặc đặt may đo từ xa trên toàn thế giới.</p>
+        <p data-i18n="home.serviceSub">Trải nghiệm dịch vụ cưới chuẩn mực tại Tầng 3 – 398 Xã Đàn hoặc đặt may đo từ xa trên toàn thế giới.</p>
       </div>
 
       <div class="service-banners">
@@ -173,9 +173,9 @@
           <img src="images/limited-2.webp" alt="Cho thuê váy cưới có sẵn" loading="lazy" />
           <div class="service-banner-overlay"></div>
           <div class="service-banner-content">
-            <h3>CHO THUÊ VÁY CÓ SẴN</h3>
-            <p>Tuyển chọn từ các bộ sưu tập White Rose Limited, Elegant &amp; Sparkling Dream mới nhất</p>
-            <button type="button" class="btn-ghost-white" data-tab-target="collection">Bấm vào đây</button>
+            <h3 data-i18n="home.banner1Title">CHO THUÊ VÁY CÓ SẴN</h3>
+            <p data-i18n="home.banner1Desc">Tuyển chọn từ các bộ sưu tập White Rose Limited, Elegant &amp; Sparkling Dream mới nhất</p>
+            <a href="collection.html" class="btn-ghost-white" data-i18n="common.clickHere">Bấm vào đây</a>
           </div>
         </div>
 
@@ -183,9 +183,9 @@
           <img src="images/limited-1.webp" alt="May đo theo số đo" loading="lazy" />
           <div class="service-banner-overlay"></div>
           <div class="service-banner-content">
-            <h3>MAY ĐO</h3>
-            <p>Thiết kế và chỉnh sửa chuẩn theo số đo cá nhân của từng cô dâu — Hỗ trợ ship toàn thế giới</p>
-            <button type="button" class="btn-ghost-white" data-service-preset="May đo & Ship quốc tế">Bấm vào đây</button>
+            <h3 data-i18n="home.banner2Title">MAY ĐO</h3>
+            <p data-i18n="home.banner2Desc">Thiết kế và chỉnh sửa chuẩn theo số đo cá nhân của từng cô dâu — Hỗ trợ ship toàn thế giới</p>
+            <a href="booking.html?service=bespoke" class="btn-ghost-white" data-i18n="common.clickHere">Bấm vào đây</a>
           </div>
         </div>
 
@@ -194,8 +194,8 @@
           <div class="service-banner-overlay"></div>
           <div class="service-banner-content">
             <h3>PRIVATE 1:1 FITTING</h3>
-            <p>Không gian thử váy riêng tư tuyệt đối theo lịch hẹn cùng stylist của White Rose Bridal</p>
-            <button type="button" class="btn-ghost-white" data-tab-target="booking">Bấm vào đây</button>
+            <p data-i18n="home.banner3Desc">Không gian thử váy riêng tư tuyệt đối theo lịch hẹn cùng stylist của White Rose Bridal</p>
+            <a href="booking.html" class="btn-ghost-white" data-i18n="common.clickHere">Bấm vào đây</a>
           </div>
         </div>
       </div>
@@ -209,7 +209,7 @@
             <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" />
           </svg>
           <h4>CUSTOM-MADE DRESSES</h4>
-          <p>May đo tinh xảo từ chất liệu nhập khẩu &amp; đính kết thủ công</p>
+          <p data-i18n="home.val1">May đo tinh xảo từ chất liệu nhập khẩu &amp; đính kết thủ công</p>
         </div>
         <div class="value-item">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -217,7 +217,7 @@
             <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>
           <h4>WORLDWIDE SHIPPING</h4>
-          <p>Tư vấn &amp; vận chuyển quốc tế qua Zalo / WhatsApp 094 151 86 88</p>
+          <p data-i18n="home.val2">Tư vấn &amp; vận chuyển quốc tế qua Zalo / WhatsApp 094 151 86 88</p>
         </div>
         <div class="value-item">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -225,7 +225,7 @@
             <circle cx="12" cy="7" r="4" />
           </svg>
           <h4>PRIVATE CONSULTATION</h4>
-          <p>Thử váy 1:1 theo lịch hẹn • 94% cô dâu đề xuất trên Facebook</p>
+          <p data-i18n="home.val3">Thử váy 1:1 theo lịch hẹn • 94% cô dâu đề xuất trên Facebook</p>
         </div>
       </div>
     </section>
@@ -239,304 +239,23 @@
           <div class="calla-rule left"></div>
           <p class="showroom-address">
             <strong>HÀ NỘI ATELIER</strong><br />
-            Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội
+            <span data-i18n="common.address">Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội</span>
           </p>
           <p class="showroom-meta">
-            <strong>Hotline thử váy:</strong> 094 151 86 88<br />
-            <strong>May đo / Zalo / WhatsApp:</strong> 094 151 86 88<br />
+            <strong data-i18n="home.showroomHotline">Hotline thử váy:</strong> 094 151 86 88<br />
+            <strong data-i18n="home.showroomBespoke">May đo / Zalo / WhatsApp:</strong> 094 151 86 88<br />
             <strong>Email:</strong> afatuyetnhung@gmail.com
           </p>
           <div class="showroom-actions">
-            <button type="button" class="btn-rect-dark" data-tab-target="booking">ĐẶT LỊCH THỬ VÁY</button>
-            <a href="https://maps.google.com/?q=398+Xa+Dan,+Dong+Da,+Ha+Noi" target="_blank" rel="noopener noreferrer" class="btn-rect-outline">XEM ĐỊA CHỈ</a>
+            <a href="booking.html" class="btn-rect-dark" data-i18n="home.bookFitting">ĐẶT LỊCH THỬ VÁY</a>
+            <a href="https://maps.google.com/?q=398+Xa+Dan,+Dong+Da,+Ha+Noi" target="_blank" rel="noopener noreferrer" class="btn-rect-outline" data-i18n="home.viewMap">XEM ĐỊA CHỈ</a>
           </div>
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
-  <!-- Merged All Collection & Silhouettes Tab -->
-  <section class="section collection-section tab-panel" id="collection" data-tab-panel="collection" role="tabpanel">
-    <div class="container">
-      <div class="calla-heading">
-        <span class="section-tag">BỘ SƯU TẬP &amp; KIỂU DÁNG WHITE ROSE</span>
-        <h2>ALL COLLECTION</h2>
-        <div class="calla-rule"></div>
-        <p>Tổng hợp các thiết kế váy cưới từ White Rose Bridal được sắp xếp theo từng nhóm kiểu dáng — bấm vào từng mẫu để xem chi tiết hoặc lưu vào danh sách thử váy.</p>
-      </div>
-
-      <div id="styleGroupsContainer" class="style-groups-container">
-        <!-- Rendered by script.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Services & Private Fitting Process Tab -->
-  <section class="section services-section tab-panel" id="services" data-tab-panel="services" role="tabpanel">
-    <div class="container">
-      <div class="calla-heading">
-        <span class="section-tag">DỊCH VỤ &amp; TRẢI NGHIỆM</span>
-        <h2>PRIVATE 1:1 FITTING &amp; BESPOKE</h2>
-        <div class="calla-rule"></div>
-        <p>Không gian thử váy riêng tư tuyệt đối, đồng hành cùng stylist chuyên nghiệp tại Hà Nội hoặc đặt may từ xa.</p>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-num">01</div>
-          <h3>Cho Thuê Váy Cao Cấp</h3>
-          <p>Tuyển chọn từ các bộ sưu tập Limited, Elegant và Sparkling Dream SS2027 với phom dáng chuẩn chỉnh, được bảo quản và làm mới trước mỗi lễ cưới.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-num">02</div>
-          <h3>Private 1:1 Fitting</h3>
-          <p>Mỗi khung giờ chỉ phục vụ một cô dâu theo lịch hẹn trước (094 151 86 88), đảm bảo sự riêng tư, thoải mái và tư vấn phom dáng phù hợp nhất.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-num">03</div>
-          <h3>May Đo &amp; Ship Toàn Cầu</h3>
-          <p>Thiết kế riêng theo số đo cá nhân và vận chuyển quốc tế. Các cô dâu ở nước ngoài chỉ cần gửi ngày cưới và mẫu yêu thích qua Zalo/WhatsApp 094 151 86 88.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-num">04</div>
-          <h3>Áo Dài Cưới &amp; Phụ Kiện</h3>
-          <p>Hoàn thiện diện mạo ngày trọng đại với áo dài cưới truyền thống tinh xảo, khăn voan (veil), vương miện và phụ kiện đồng bộ.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real Brides & Testimonials Tab -->
-  <section class="section brides-section tab-panel" id="brides" data-tab-panel="brides" role="tabpanel">
-    <div class="container">
-      <div class="calla-heading">
-        <span class="section-tag">CÔ DÂU WHITE ROSE</span>
-        <h2>REAL BRIDES &amp; REVIEWS</h2>
-        <div class="calla-rule"></div>
-        <p>94% cô dâu đề xuất White Rose Bridal sau trải nghiệm thử váy và đồng hành trong ngày trọng đại.</p>
-      </div>
-
-      <div class="testimonials-grid">
-        <blockquote class="testimonial-card">
-          <p class="quote">“Các bạn nghe tui, thử váy ở đây không làm mọi người thất vọng đâu.”</p>
-          <footer>
-            <strong>Hoàng Thu Trang</strong>
-            <span>Đánh giá trên Facebook Page (94% Đề xuất)</span>
-          </footer>
-        </blockquote>
-        <blockquote class="testimonial-card">
-          <p class="quote">“Trong thiết kế Signature Dress sắc hồng pastel dịu nhẹ, phom dáng bồng A công chúa và thân váy đính kết thủ công giúp mình tự tin trong từng bước đi.”</p>
-          <footer class="testimonial-author">
-            <img src="images/signature-pastel.webp" alt="Cô dâu Việt Hà" class="author-avatar" loading="lazy" />
-            <div>
-              <strong>Cô dâu Việt Hà</strong>
-              <span>Thiết kế Signature Dress • Tháng 12</span>
-            </div>
-          </footer>
-        </blockquote>
-        <blockquote class="testimonial-card">
-          <p class="quote">“Nàng dâu đến từ Philippines cùng chú rể đã có buổi thử váy ưng ý tại White Rose với 2 mẫu váy cao cấp thiết kế riêng theo số đo.”</p>
-          <footer>
-            <strong>Khách hàng Quốc tế</strong>
-            <span>Custom Made-to-Measure • Worldwide Shipping</span>
-          </footer>
-        </blockquote>
-      </div>
-
-      <!-- Real Bride Photo Gallery -->
-      <div class="real-bride-gallery">
-        <div class="gallery-heading">
-          <div>
-            <span class="section-tag">KHOẢNH KHẮC NGÀY TRỌNG ĐẠI</span>
-            <h3>Cô dâu Việt Hà trong thiết kế Signature Dress</h3>
-          </div>
-          <a href="https://web.facebook.com/profile.php?id=100063606368907" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">Xem thêm trên Facebook ↗</a>
-        </div>
-        <div class="bride-photos-grid" id="bridePhotosGrid">
-          <button type="button" class="bride-photo-item featured" data-lightbox="images/signature-pastel.webp" data-caption="Cô dâu Việt Hà — Signature Dress hồng pastel">
-            <img src="images/signature-pastel.webp" alt="Cô dâu Việt Hà 1" loading="lazy" />
-          </button>
-          <button type="button" class="bride-photo-item" data-lightbox="images/vietha-1.webp" data-caption="Khoảnh khắc lễ đường của cô dâu Việt Hà">
-            <img src="images/vietha-1.webp" alt="Cô dâu Việt Hà 2" loading="lazy" />
-          </button>
-          <button type="button" class="bride-photo-item" data-lightbox="images/vietha-2.webp" data-caption="Chi tiết đính kết thủ công nơi thân váy Signature">
-            <img src="images/vietha-2.webp" alt="Cô dâu Việt Hà 3" loading="lazy" />
-          </button>
-          <button type="button" class="bride-photo-item" data-lightbox="images/vietha-3.webp" data-caption="Phom dáng bồng A công chúa thanh thoát, lãng mạn">
-            <img src="images/vietha-3.webp" alt="Cô dâu Việt Hà 4" loading="lazy" />
-          </button>
-          <button type="button" class="bride-photo-item" data-lightbox="images/vietha-4.webp" data-caption="Cô dâu Việt Hà rạng rỡ trong ngày trọng đại">
-            <img src="images/vietha-4.webp" alt="Cô dâu Việt Hà 5" loading="lazy" />
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Video Tab (Calla-style editorial 2-column 16:9 layout) -->
-  <section class="video-section tab-panel" id="video" data-tab-panel="video" role="tabpanel">
-    <div class="video-hero-banner">
-      <img src="images/cover-hero.webp" alt="White Rose Bridal Video Showcase" class="video-hero-media" loading="lazy" />
-      <div class="video-hero-overlay"></div>
-      <div class="video-hero-content">
-        <h1>WHITE ROSE BRIDAL</h1>
-        <p>LOOKBOOK &amp; REAL BRIDE REELS</p>
-      </div>
-    </div>
-
-    <div class="video-grid-wrap">
-      <div class="container">
-        <div class="video-grid" id="videoGrid">
-          <!-- Rendered by script.js -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Booking & Contact Section Tab -->
-  <section class="section booking-section tab-panel" id="booking" data-tab-panel="booking" role="tabpanel">
-    <div class="container booking-grid">
-      <div class="booking-info">
-        <span class="section-tag">ĐẶT LỊCH HẸN THỬ VÁY</span>
-        <h2>Bắt đầu hành trình tìm kiếm chiếc váy trong mơ</h2>
-        <div class="calla-rule left"></div>
-        <p>
-          Để được phục vụ chu đáo nhất trong không gian <strong>Private 1:1 Fitting</strong>,
-          nàng vui lòng đặt lịch hẹn trước qua biểu mẫu hoặc liên hệ trực tiếp các hotline của White Rose Bridal.
-        </p>
-
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">Showroom Hà Nội</span>
-            <strong>Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội</strong>
-          </li>
-          <li>
-            <span class="contact-label">Hotline Đặt Lịch Thử Váy</span>
-            <a href="tel:0941518688"><strong>094 151 86 88</strong></a>
-          </li>
-          <li>
-            <span class="contact-label">May Đo &amp; (Zalo / WhatsApp)</span>
-            <a href="tel:0941518688"><strong>094 151 86 88</strong></a>
-          </li>
-          <li>
-            <span class="contact-label">Email</span>
-            <a href="mailto:afatuyetnhung@gmail.com"><strong>afatuyetnhung@gmail.com</strong></a>
-          </li>
-          <li>
-            <span class="contact-label">Facebook Chính Thức</span>
-            <a href="https://web.facebook.com/profile.php?id=100063606368907" target="_blank" rel="noopener noreferrer"><strong>White Rose Bridal (11K+ Followers) ↗</strong></a>
-          </li>
-        </ul>
-      </div>
-
-      <form class="booking-form calla-booking-form" id="bookingForm" novalidate>
-        <h3>Thông tin đặt lịch Private Fitting</h3>
-
-        <!-- Honeypot chống spam bot (ẩn khỏi người dùng thật) -->
-        <div class="hp-field" aria-hidden="true">
-          <label for="websiteHp">Website</label>
-          <input type="text" id="websiteHp" name="websiteHp" tabindex="-1" autocomplete="off" />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="brideName">Họ&amp;Tên: *</label>
-            <input type="text" id="brideName" name="brideName" placeholder="Họ&Tên" autocomplete="name" required />
-          </div>
-          <div class="form-group">
-            <label for="phone">Số điện thoại (Zalo / WhatsApp): *</label>
-            <input type="tel" id="phone" name="phone" placeholder="Ví dụ: 094 151 86 88" inputmode="tel" autocomplete="tel" required />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="facebookName">Link Facebook của bạn</label>
-            <input type="text" id="facebookName" name="facebookName" placeholder="Link Facebook của bạn" />
-          </div>
-          <div class="form-group">
-            <label for="weddingDate">Ngày cưới:</label>
-            <input type="date" id="weddingDate" name="weddingDate" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>Các dòng váy muốn thử:</label>
-            <div class="checkbox-group" id="dressLinesGroup">
-              <label class="check-item"><input type="checkbox" name="dressLines" value="White Rose Limited" /> White Rose Limited</label>
-              <label class="check-item"><input type="checkbox" name="dressLines" value="White Rose Elegant" /> White Rose Elegant</label>
-              <label class="check-item"><input type="checkbox" name="dressLines" value="Sparkling Dream" /> Sparkling Dream</label>
-              <label class="check-item"><input type="checkbox" name="dressLines" value="Signature Dress" /> Signature Dress</label>
-              <label class="check-item"><input type="checkbox" name="dressLines" value="Minimalist & Áo dài cưới" /> Minimalist &amp; Áo dài cưới</label>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Nhu cầu về dịch vụ bạn muốn sử dụng</label>
-            <div class="checkbox-group" id="serviceNeedsGroup">
-              <label class="check-item"><input type="checkbox" name="serviceNeeds" value="Thiết kế riêng" /> Thiết kế riêng</label>
-              <label class="check-item"><input type="checkbox" name="serviceNeeds" value="May đo theo mẫu có sẵn" /> May đo theo mẫu có sẵn</label>
-              <label class="check-item"><input type="checkbox" name="serviceNeeds" value="Thuê váy có sẵn" /> Thuê váy có sẵn</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>Bạn thích phom dáng váy nào?</label>
-            <div class="checkbox-group" id="silhouetteGroup">
-              <label class="check-item"><input type="checkbox" name="silhouettes" value="Đuôi cá" /> Đuôi cá</label>
-              <label class="check-item"><input type="checkbox" name="silhouettes" value="Xuông mềm" /> Xuông mềm</label>
-              <label class="check-item"><input type="checkbox" name="silhouettes" value="Dáng chữ A" /> Dáng chữ A</label>
-              <label class="check-item"><input type="checkbox" name="silhouettes" value="Xoè to" /> Xoè to</label>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Bạn thích phong cách váy nào</label>
-            <div class="checkbox-group" id="styleMoodGroup">
-              <label class="check-item"><input type="checkbox" name="styleMoods" value="Trơn đơn giản" /> Trơn đơn giản</label>
-              <label class="check-item"><input type="checkbox" name="styleMoods" value="Ren tinh tế" /> Ren tinh tế</label>
-              <label class="check-item"><input type="checkbox" name="styleMoods" value="Lấp lánh lộng lẫy" /> Lấp lánh lộng lẫy</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="visitDate">Lựa chọn ngày bạn muốn thử váy *</label>
-            <input type="date" id="visitDate" name="visitDate" required />
-          </div>
-          <div class="form-group">
-            <label>Thời gian bạn muốn thử váy</label>
-            <div class="checkbox-group inline-checks" id="visitTimeGroup">
-              <label class="check-item"><input type="checkbox" name="visitTimes" value="Sáng" /> Sáng</label>
-              <label class="check-item"><input type="checkbox" name="visitTimes" value="Trưa" /> Trưa</label>
-              <label class="check-item"><input type="checkbox" name="visitTimes" value="Chiều" /> Chiều</label>
-              <label class="check-item"><input type="checkbox" name="visitTimes" value="Tối" /> Tối</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="dressFile">Bạn có thể gửi White Rose những mẫu váy mà bạn thích, White Rose sẽ chuẩn bị trước những mẫu váy đó hoặc tương tự vào ngày bạn đến thử để buổi thử váy được hiệu quả nhất</label>
-          <input type="file" id="dressFile" name="dressFile" accept="image/*" multiple class="file-input" />
-          <small class="form-hint">Hỗ trợ tối đa 3 ảnh (tự động nén nhẹ khi gửi lên hệ thống).</small>
-          <div class="file-preview-list" id="dressFilePreview"></div>
-        </div>
-
-        <div class="form-group">
-          <input type="text" id="notes" name="notes" placeholder="Ghi chú thêm hoặc tên mẫu váy bạn đã chọn..." />
-        </div>
-
-        <button type="submit" class="btn btn-dark btn-full">Gửi yêu cầu đặt lịch</button>
-        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer (Calla-style light gray #EEEEEE) -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -544,7 +263,7 @@
           <img src="images/logo.webp" alt="White Rose Bridal" class="footer-logo" loading="lazy" />
           <span class="footer-brand-title">WHITE ROSE BRIDAL</span>
         </div>
-        <p class="footer-tagline">Nơi những giấc mơ ngày cưới được nâng niu bằng sự tinh tế và đẳng cấp.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Nơi những giấc mơ ngày cưới được nâng niu bằng sự tinh tế và đẳng cấp.</p>
         <div class="footer-socials">
           <a href="https://web.facebook.com/profile.php?id=100063606368907" target="_blank" rel="noopener noreferrer" aria-label="Facebook White Rose Bridal" class="social-circle">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -558,34 +277,34 @@
         <div>
           <h5>SITE MAP</h5>
           <div class="footer-sitemap">
-            <a href="#home" data-tab-target="home">Home</a>
-            <a href="#collection" data-tab-target="collection">All Collection</a>
-            <a href="#services" data-tab-target="services">Service</a>
-            <a href="#brides" data-tab-target="brides">Real Brides</a>
-            <a href="#video" data-tab-target="video">Video</a>
-            <a href="#booking" data-tab-target="booking">Contact</a>
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <a href="collection.html" data-i18n="nav.collection">All Collection</a>
+            <a href="services.html" data-i18n="nav.services">Service</a>
+            <a href="brides.html" data-i18n="nav.brides">Real Brides</a>
+            <a href="video.html" data-i18n="nav.video">Video</a>
+            <a href="booking.html" data-i18n="nav.contact">Contact</a>
           </div>
         </div>
         <div>
           <h5>CONTACT INFO</h5>
-          <p>Showroom: Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội</p>
+          <p><span data-i18n="footer.showroomLabel">Showroom:</span> <span data-i18n="common.address">Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội</span></p>
           <p>Hotline: <a href="tel:0941518688">094 151 86 88</a></p>
-          <p>Zalo / WhatsApp: <a href="tel:0941518688">094 151 86 88</a></p>
+          <p>Zalo / WhatsApp: <a href="https://zalo.me/0941518688" target="_blank" rel="noopener noreferrer">094 151 86 88</a></p>
           <p>Email: <a href="mailto:afatuyetnhung@gmail.com">afatuyetnhung@gmail.com</a></p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 White Rose Bridal. Thiết kế cho ngày trọng đại.</p>
+        <p data-i18n="footer.copyright">© 2026 White Rose Bridal. Thiết kế cho ngày trọng đại.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Quick Contact Buttons (Zalo, Messenger, Hotline) -->
+  <!-- Floating Quick Contact Buttons -->
   <div class="floating-contacts" aria-label="Liên hệ nhanh">
     <a href="https://zalo.me/0941518688" target="_blank" rel="noopener noreferrer" class="floating-btn floating-zalo" data-track-contact="zalo" aria-label="Nhắn tin Zalo 094 151 86 88">
       <span class="floating-zalo-text">Zalo</span>
-      <span class="floating-tooltip">Chat Zalo</span>
+      <span class="floating-tooltip" data-i18n="float.zalo">Chat Zalo</span>
     </a>
     <a href="https://m.me/100063606368907" target="_blank" rel="noopener noreferrer" class="floating-btn floating-messenger" data-track-contact="messenger" aria-label="Nhắn tin Facebook Messenger">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -615,8 +334,8 @@
           <p class="modal-desc" id="modalDesc"></p>
           <ul class="modal-specs" id="modalSpecs"></ul>
           <div class="modal-actions">
-            <button class="btn btn-dark" id="modalBookBtn">Đặt lịch thử mẫu này</button>
-            <button class="btn btn-outline-dark" id="modalWishBtn">Lưu vào yêu thích</button>
+            <button class="btn btn-dark" id="modalBookBtn" data-i18n="modal.bookThis">Đặt lịch thử mẫu này</button>
+            <button class="btn btn-outline-dark" id="modalWishBtn" data-i18n="modal.saveWish">Lưu vào yêu thích</button>
           </div>
         </div>
       </div>
@@ -627,27 +346,16 @@
   <aside class="drawer-backdrop" id="wishlistDrawer" aria-hidden="true">
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Danh sách váy yêu thích">
       <div class="drawer-header">
-        <h3>Váy cưới yêu thích</h3>
+        <h3 data-i18n="wishlist.title">Váy cưới yêu thích</h3>
         <button class="modal-close" id="closeWishlistBtn" aria-label="Đóng danh sách">&times;</button>
       </div>
       <div class="drawer-content" id="wishlistItems"></div>
       <div class="drawer-footer">
-        <button class="btn btn-dark btn-full" id="bookWishlistBtn">Đặt lịch thử các mẫu đã chọn</button>
+        <button class="btn btn-dark btn-full" id="bookWishlistBtn" data-i18n="wishlist.bookSaved">Đặt lịch thử các mẫu đã chọn</button>
       </div>
     </div>
   </aside>
 
-  <!-- Photo Lightbox -->
-  <div class="modal-backdrop" id="photoLightbox" aria-hidden="true">
-    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Xem ảnh cô dâu thực tế">
-      <button class="modal-close" id="closeLightboxBtn" aria-label="Đóng ảnh">&times;</button>
-      <button type="button" class="lightbox-arrow prev" id="lightboxPrevBtn" aria-label="Ảnh trước">&lsaquo;</button>
-      <img id="lightboxImg" src="" alt="" />
-      <button type="button" class="lightbox-arrow next" id="lightboxNextBtn" aria-label="Ảnh tiếp theo">&rsaquo;</button>
-      <p id="lightboxCaption"></p>
-    </div>
-  </div>
-
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
