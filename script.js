@@ -1,3 +1,62 @@
+// =========================================================================
+// CẤU HÌNH ĐO LƯỜNG (GA4 & META PIXEL)
+// Khi có ID thật, chỉ cần điền vào 2 dòng dưới đây là tự động kích hoạt.
+// =========================================================================
+const ANALYTICS_CONFIG = {
+  ga4MeasurementId: '', // Ví dụ: 'G-XXXXXXXXXX'
+  metaPixelId: '',      // Ví dụ: '123456789012345'
+};
+
+function initAnalytics() {
+  if (ANALYTICS_CONFIG.ga4MeasurementId) {
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ANALYTICS_CONFIG.ga4MeasurementId)}`;
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', ANALYTICS_CONFIG.ga4MeasurementId);
+  }
+
+  if (ANALYTICS_CONFIG.metaPixelId) {
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', ANALYTICS_CONFIG.metaPixelId);
+    window.fbq('track', 'PageView');
+  }
+}
+
+function trackEvent(eventName, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
+  if (typeof window.fbq === 'function') {
+    const fbMap = {
+      generate_lead: 'Lead',
+      contact_click: 'Contact',
+      view_item: 'ViewContent',
+    };
+    window.fbq('track', fbMap[eventName] || 'CustomEvent', params);
+  }
+}
+
 const DRESSES = [
   {
     id: 'ballgown-1',
@@ -5,7 +64,7 @@ const DRESSES = [
     name: 'Ballgown Crystal Off-Shoulder',
     categoryLabel: 'Ballgown • Công chúa',
     silhouette: 'Tùng bồng đính đá lấp lánh trễ vai',
-    image: 'images/styles/ballgown-1.jpg',
+    image: 'images/styles/ballgown-1.webp',
     description: 'Váy cưới công chúa tùng bồng đính đá pha lê lấp lánh trễ vai, tôn lên bờ vai thanh mảnh và vòng eo thon gọn.',
     specs: ['Phom dáng: Dáng Công Chúa (Ballgown)', 'Chất liệu: Voan tulle cao cấp & pha lê đính tay', 'Dịch vụ: Thuê váy hoặc may đo theo số đo'],
   },
@@ -15,7 +74,7 @@ const DRESSES = [
     name: 'Ballgown 3D Floral Lace',
     categoryLabel: 'Ballgown • Công chúa',
     silhouette: 'Tùng bồng họa tiết hoa ren 3D',
-    image: 'images/styles/ballgown-2.jpg',
+    image: 'images/styles/ballgown-2.webp',
     description: 'Thiết kế tùng bồng cổ tích với họa tiết hoa ren nổi 3D tinh xảo, mang lại vẻ đẹp ngọt ngào và lãng mạn.',
     specs: ['Phom dáng: Dáng Công Chúa (Ballgown)', 'Chất liệu: Ren hoa 3D & lưới mềm nhập khẩu', 'Dịch vụ: Private 1:1 Fitting tại 398 Xã Đàn'],
   },
@@ -25,7 +84,7 @@ const DRESSES = [
     name: 'Signature Pastel Ballgown',
     categoryLabel: 'Signature Dress • Ballgown',
     silhouette: 'Tùng bồng lộng lẫy sân khấu tiệc cưới',
-    image: 'images/styles/ballgown-3.jpg',
+    image: 'images/styles/ballgown-3.webp',
     description: 'Thiết kế tùng bồng bắt sáng rực rỡ trên sân khấu tiệc cưới, được các cô dâu White Rose yêu thích.',
     specs: ['Phom dáng: Dáng Công Chúa (Ballgown)', 'Kỹ thuật: Đính kết thủ công tỉ mỉ nơi thân váy', 'Dịch vụ: Thuê váy cao cấp & may đo riêng'],
   },
@@ -35,7 +94,7 @@ const DRESSES = [
     name: 'A-Line Floral Camisole',
     categoryLabel: 'A-Line • Chữ A',
     silhouette: 'Dây mảnh cúp ngực xếp ly hoa nổi',
-    image: 'images/styles/aline-1.jpg',
+    image: 'images/styles/aline-1.webp',
     description: 'Váy cưới chữ A dây mảnh cúp ngực xếp ly hoa nổi nhẹ nhàng, thanh thoát và dễ di chuyển.',
     specs: ['Phom dáng: Dáng Chữ A (A-Line)', 'Phong cách: Nhẹ nhàng, bay bổng', 'Phù hợp: Tiệc ngoài trời & tiệc tối'],
   },
@@ -45,7 +104,7 @@ const DRESSES = [
     name: 'A-Line Lace Sweetheart',
     categoryLabel: 'A-Line • Chữ A',
     silhouette: 'Cúp ngực họa tiết hoa ren nhẹ nhàng',
-    image: 'images/styles/aline-2.jpg',
+    image: 'images/styles/aline-2.webp',
     description: 'Váy cưới dáng chữ A cúp ngực phủ ren hoa tinh tế, giúp tôn chiều cao và che khuyết điểm tự nhiên.',
     specs: ['Phom dáng: Dáng Chữ A (A-Line)', 'Chất liệu: Ren hoa mềm & voan tơ', 'Dịch vụ: Chỉnh sửa vừa vặn theo số đo'],
   },
@@ -55,7 +114,7 @@ const DRESSES = [
     name: 'A-Line Classic Satin',
     categoryLabel: 'A-Line • Chữ A',
     silhouette: 'Lụa satin cổ điển đính đá nhẹ nhàng',
-    image: 'images/styles/aline-3.jpg',
+    image: 'images/styles/aline-3.webp',
     description: 'Váy cưới lụa satin dáng chữ A cổ điển điểm xuyết đá pha lê nhẹ nhàng nơi eo, thanh lịch vượt thời gian.',
     specs: ['Phom dáng: Dáng Chữ A (A-Line)', 'Chất liệu: Lụa satin cao cấp có độ đứng phom', 'Dịch vụ: Cho thuê & may đo theo số đo'],
   },
@@ -65,7 +124,7 @@ const DRESSES = [
     name: 'White Rose Elegant Satin',
     categoryLabel: 'White Rose Elegant • Mermaid',
     silhouette: 'Lụa satin ôm dáng xếp ly cúp ngực',
-    image: 'images/styles/mermaid-1.jpg',
+    image: 'images/styles/mermaid-1.webp',
     description: 'Thiết kế thuộc dòng White Rose Elegant với chất liệu lụa satin ôm dáng xếp ly cúp ngực tôn đường cong quyến rũ.',
     specs: ['Phom dáng: Ôm Dáng / Đuôi Cá', 'Kỹ thuật: Xếp ly corset thủ công', 'Dịch vụ: Private 1:1 Fitting'],
   },
@@ -75,7 +134,7 @@ const DRESSES = [
     name: 'Sheath Satin Bow Split',
     categoryLabel: 'Mermaid & Sheath',
     silhouette: 'Lụa ôm dáng xẻ tà cúp ngực đính nơ',
-    image: 'images/styles/mermaid-2.jpg',
+    image: 'images/styles/mermaid-2.webp',
     description: 'Váy cưới lụa ôm dáng xẻ tà tinh tế kết hợp cúp ngực đính nơ hiện đại, vừa quyến rũ vừa thanh lịch.',
     specs: ['Phom dáng: Ôm Dáng / Xẻ tà', 'Chất liệu: Lụa mềm cao cấp', 'Phù hợp: Tiệc chính & chụp ảnh cưới'],
   },
@@ -85,7 +144,7 @@ const DRESSES = [
     name: 'Off-Shoulder Lace Dream',
     categoryLabel: 'Strapless & Off-Shoulder',
     silhouette: 'Trễ vai công chúa đính ren bồng bềnh',
-    image: 'images/styles/strapless-1.jpg',
+    image: 'images/styles/strapless-1.webp',
     description: 'Thiết kế trễ vai công chúa đính ren bồng bềnh trong bộ ảnh Có hẹn với Thanh Xuân của White Rose Bridal.',
     specs: ['Phom dáng: Trễ vai bồng bềnh', 'Chất liệu: Ren Pháp & tulle mềm', 'Dịch vụ: Thuê váy & may đo'],
   },
@@ -95,7 +154,7 @@ const DRESSES = [
     name: 'Off-Shoulder Tiered Satin',
     categoryLabel: 'Strapless & Off-Shoulder',
     silhouette: 'Lụa satin trễ vai xếp tầng bồng bềnh',
-    image: 'images/styles/strapless-2.jpg',
+    image: 'images/styles/strapless-2.webp',
     description: 'Váy cưới lụa satin trễ vai với phần chân váy xếp tầng bồng bềnh tạo chuyển động mềm mại theo từng bước đi.',
     specs: ['Phom dáng: Trễ vai xếp tầng', 'Chất liệu: Satin nhập khẩu cao cấp', 'Dịch vụ: Private 1:1 Fitting'],
   },
@@ -105,7 +164,7 @@ const DRESSES = [
     name: 'Sparkling Dream Couture',
     categoryLabel: 'Sparkling Dream • SS2027',
     silhouette: 'Cúp ngực đính kết pha lê lấp lánh',
-    image: 'images/styles/strapless-3.jpg',
+    image: 'images/styles/strapless-3.webp',
     description: 'Thiết kế nổi bật trong bộ sưu tập Sparkling Dream với thân corset đính kết pha lê bắt sáng lộng lẫy.',
     specs: ['Phom dáng: Cúp ngực dáng bồng', 'Bộ sưu tập: Sparkling Dream SS2027', 'Dịch vụ: Thuê váy cao cấp & may đo'],
   },
@@ -115,7 +174,7 @@ const DRESSES = [
     name: 'White Rose Limited High-Neck',
     categoryLabel: 'White Rose Limited',
     silhouette: 'Cổ cao tay dài ren phối chân váy lụa',
-    image: 'images/styles/highneck-1.jpg',
+    image: 'images/styles/highneck-1.webp',
     description: 'Thiết kế cổ cao tay dài phủ ren tinh xảo phối chân váy lụa thuộc dòng White Rose Limited quyền quý.',
     specs: ['Phom dáng: Cổ cao tay dài', 'Bộ sưu tập: White Rose Limited', 'Phù hợp: Lễ gia tiên & lễ đường trang trọng'],
   },
@@ -125,7 +184,7 @@ const DRESSES = [
     name: 'Illusion Sleeve A-Line',
     categoryLabel: 'High-Neck & Lace Sleeves',
     silhouette: 'Tay dài lưới xuyên thấu dáng chữ A',
-    image: 'images/styles/highneck-2.jpg',
+    image: 'images/styles/highneck-2.webp',
     description: 'Váy cưới tay dài lưới xuyên thấu kết hợp dáng chữ A thanh lịch, kín đáo nhưng vẫn nhẹ nhàng bay bổng.',
     specs: ['Phom dáng: Tay dài chữ A', 'Chất liệu: Lưới tàng hình & ren thêu', 'Dịch vụ: Cho thuê & may đo'],
   },
@@ -135,7 +194,7 @@ const DRESSES = [
     name: 'Royal Lace Pleated Skirt',
     categoryLabel: 'High-Neck & Lace Sleeves',
     silhouette: 'Cổ cao tay dài ren phối tùng lụa xếp ly',
-    image: 'images/styles/highneck-3.jpg',
+    image: 'images/styles/highneck-3.webp',
     description: 'Sự kết hợp sang trọng giữa phần thân ren cổ cao tay dài và tùng lụa xếp ly bồng bềnh cổ điển.',
     specs: ['Phom dáng: Cổ cao tay dài', 'Chất liệu: Ren cao cấp & lụa xếp ly', 'Dịch vụ: Private 1:1 Fitting'],
   },
@@ -145,7 +204,7 @@ const DRESSES = [
     name: 'Áo Dài Cưới Truyền Thống',
     categoryLabel: 'Minimalist & Áo Dài',
     silhouette: 'Áo dài cưới màu đỏ lễ gia tiên',
-    image: 'images/styles/minimalist-1.jpg',
+    image: 'images/styles/minimalist-1.webp',
     description: 'Thiết kế áo dài cưới truyền thống sắc đỏ rực rỡ, tôn nét duyên dáng cho lễ ăn hỏi và nghi thức gia tiên.',
     specs: ['Dòng thiết kế: Áo dài cưới White Rose', 'Chất liệu: Lụa cao cấp phom chuẩn', 'Dịch vụ: Cho thuê & may đo'],
   },
@@ -155,7 +214,7 @@ const DRESSES = [
     name: 'Minimalist Silk Slip Gown',
     categoryLabel: 'Minimalist & Áo Dài',
     silhouette: 'Lụa tối giản hai dây dáng chữ A',
-    image: 'images/styles/minimalist-2.jpg',
+    image: 'images/styles/minimalist-2.webp',
     description: 'Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.',
     specs: ['Phom dáng: Tối giản chữ A', 'Chất liệu: Lụa rủ mềm cao cấp', 'Dịch vụ: Thuê váy & may đo theo số đo'],
   },
@@ -194,7 +253,6 @@ const STYLE_GROUPS = [
   },
 ];
 
-let currentFilter = 'all';
 let wishlist = JSON.parse(localStorage.getItem('whiterose_wishlist') || '[]');
 let activeModalDressId = null;
 const VALID_TABS = ['home', 'collection', 'services', 'brides', 'video', 'booking'];
@@ -203,88 +261,42 @@ const VIDEOS = [
   {
     id: 'vid-forever-feeling',
     title: 'NOT JUST A WEDDING DRESS BUT A FOREVER KIND OF FEELING | SS2027',
-    poster: 'images/sparkling-dream.jpg',
+    poster: 'images/sparkling-dream.webp',
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
   {
     id: 'vid-sparkling-dream',
     title: 'SPARKLING DREAM | WHITE ROSE NEW COLLECTION',
-    poster: 'images/sparkling-detail.jpg',
+    poster: 'images/sparkling-detail.webp',
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
   {
     id: 'vid-ngoc-anh',
     title: 'CÔ DÂU NGỌC ÁNH TRONG THIẾT KẾ MINIMALIST | WHITE ROSE BRIDAL',
-    poster: 'images/collection-1.jpg',
+    poster: 'images/collection-1.webp',
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
   {
     id: 'vid-philippines',
     title: 'NÀNG DÂU ĐẾN TỪ PHILIPPINES & 2 THIẾT KẾ RIÊNG TẠI WHITE ROSE',
-    poster: 'images/limited-2.jpg',
+    poster: 'images/limited-2.webp',
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
   {
     id: 'vid-limited-lace',
     title: 'WHITE ROSE LIMITED | VẺ ĐẸP CỔ ĐIỂN & QUYỀN QUÝ',
-    poster: 'images/limited-1.jpg',
+    poster: 'images/limited-1.webp',
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
   {
     id: 'vid-viet-ha',
     title: 'SIGNATURE DRESS | CÔ DÂU VIỆT HÀ TRONG NGÀY TRỌNG ĐẠI',
-    poster: 'images/vietha-1.jpg',
+    poster: 'images/vietha-1.webp',
     reelUrl: 'https://web.facebook.com/profile.php?id=100063606368907&sk=reels_tab',
   },
 ];
 
 let currentStyleGroup = 'all';
-
-function renderStyleGroups() {
-  const container = document.getElementById('styleGroupsContainer');
-  if (!container) return;
-
-  const groupsToShow =
-    currentStyleGroup === 'all'
-      ? STYLE_GROUPS
-      : STYLE_GROUPS.filter((g) => g.id === currentStyleGroup);
-
-  container.innerHTML = groupsToShow
-    .map(
-      (g) => `
-      <div class="style-group-block" id="group-${g.id}">
-        <div class="style-group-header">
-          <div>
-            <h3>${g.title}</h3>
-            <p>${g.subtitle}</p>
-          </div>
-          <span class="style-group-count">${g.items.length} mẫu</span>
-        </div>
-        <div class="style-photos-grid">
-          ${g.items
-            .map(
-              (item) => `
-            <article class="style-photo-card">
-              <div class="style-photo-thumb" data-style-zoom="${item.image}" data-style-caption="${item.title}">
-                <img src="${item.image}" alt="${item.title}" loading="lazy" />
-              </div>
-              <div class="style-photo-meta">
-                <h4>${item.title}</h4>
-                <div class="style-photo-actions">
-                  <button type="button" class="btn btn-outline-dark btn-sm" data-style-zoom="${item.image}" data-style-caption="${item.title}">Xem lớn</button>
-                  <button type="button" class="btn btn-dark btn-sm" data-style-book="${item.title}">Đặt lịch thử</button>
-                </div>
-              </div>
-            </article>
-          `
-            )
-            .join('')}
-        </div>
-      </div>
-    `
-    )
-    .join('');
-}
 
 let activeVideoId = null;
 
@@ -467,6 +479,7 @@ function openDressModal(id) {
 
   dressModal.classList.add('open');
   dressModal.setAttribute('aria-hidden', 'false');
+  trackEvent('view_item', { item_id: dress.id, item_name: dress.name, item_category: dress.categoryLabel });
 }
 
 function closeDressModal() {
@@ -577,9 +590,106 @@ window.addEventListener('hashchange', () => {
 });
 
 // Dán URL Web App từ Google Apps Script của trang Google Sheet vào đây để tự động lưu lịch hẹn
-const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyf1L2xfbg1av5MY9S9XGK66Oz2MAdFpME_2jpIw8ZkdS--ZRUe_A1ciNOVOzAlIf6z/exec';
+// Xem mã nguồn Apps Script nâng cấp (hỗ trợ lưu ảnh Drive + báo Email) tại: apps-script/Code.gs
+const GOOGLE_SHEETS_WEBAPP_URL = https://script.google.com/macros/s/AKfycbxdeK9Wr4eleVgc5ySBzDn7mFH3e_UJyzOjMuZRxGvXstkPk2QIKyHTnty7kuNZ_YP6/exec;
+const MAX_UPLOAD_IMAGES = 3;
+const SUBMIT_COOLDOWN_MS = 30000;
 
-// Booking Form (Calla-style rich fields synced to Google Sheets)
+// Đặt ngày tối thiểu cho lịch thử váy là hôm nay
+function getTodayISO() {
+  const now = new Date();
+  const offsetMs = now.getTimezoneOffset() * 60000;
+  return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
+}
+
+function initBookingConstraints() {
+  const today = getTodayISO();
+  const visitInput = document.getElementById('visitDate');
+  const weddingInput = document.getElementById('weddingDate');
+  if (visitInput) visitInput.min = today;
+  if (weddingInput) weddingInput.min = today;
+}
+
+// Xem trước ảnh đã chọn ở form đặt lịch
+const dressFileInput = document.getElementById('dressFile');
+const dressFilePreview = document.getElementById('dressFilePreview');
+
+dressFileInput?.addEventListener('change', () => {
+  if (!dressFilePreview) return;
+  const files = Array.from(dressFileInput.files || []);
+  dressFilePreview.innerHTML = '';
+
+  if (files.length > MAX_UPLOAD_IMAGES) {
+    setFormFeedback(`Nàng chỉ nên chọn tối đa ${MAX_UPLOAD_IMAGES} ảnh mẫu váy để gửi nhanh nhất nhé!`, true);
+  } else {
+    setFormFeedback('', false);
+  }
+
+  files.slice(0, MAX_UPLOAD_IMAGES).forEach((file) => {
+    const chip = document.createElement('div');
+    chip.className = 'file-preview-chip';
+    const thumb = document.createElement('img');
+    thumb.alt = file.name;
+    const objectUrl = URL.createObjectURL(file);
+    thumb.src = objectUrl;
+    thumb.onload = () => URL.revokeObjectURL(objectUrl);
+    const label = document.createElement('span');
+    label.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+    chip.appendChild(thumb);
+    chip.appendChild(label);
+    dressFilePreview.appendChild(chip);
+  });
+});
+
+// Nén ảnh trên trình duyệt trước khi gửi lên Google Apps Script (tối đa 1000px, JPEG 0.78)
+function compressImageToBase64(file, maxDim = 1000, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Không thể đọc file ảnh'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('File ảnh không hợp lệ'));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const base64 = dataUrl.split(',')[1];
+        const safeName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        resolve({ name: safeName, mimeType: 'image/jpeg', base64 });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function setFormFeedback(message, isError = false) {
+  const feedback = document.getElementById('formFeedback');
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.classList.toggle('is-error', isError && Boolean(message));
+  feedback.classList.toggle('is-success', !isError && Boolean(message));
+}
+
+function isValidPhone(rawPhone) {
+  const cleaned = rawPhone.replace(/[\s().-]/g, '');
+  return /^\+?\d{9,15}$/.test(cleaned);
+}
+
+// Booking Form (Calla-style rich fields synced to Google Sheets + Drive Image Upload)
 function getCheckedValues(name) {
   return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
 }
@@ -587,50 +697,116 @@ function getCheckedValues(name) {
 document.getElementById('bookingForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
-  const feedback = document.getElementById('formFeedback');
   const submitBtn = form.querySelector('button[type="submit"]');
 
+  // 1. Chống spam bot bằng honeypot
+  const honeypot = document.getElementById('websiteHp')?.value.trim();
+  if (honeypot) {
+    setFormFeedback('Yêu cầu đặt lịch đã được ghi nhận.', false);
+    form.reset();
+    return;
+  }
+
+  // 2. Chống bấm gửi liên tục (cooldown 30s)
+  const lastSubmitAt = Number(localStorage.getItem('whiterose_last_booking_ts') || '0');
+  if (Date.now() - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+    setFormFeedback('Yêu cầu trước của bạn vừa được gửi. Vui lòng đợi khoảng 30 giây nếu muốn gửi thêm lịch mới nhé!', true);
+    return;
+  }
+
+  // 3. Kiểm tra dữ liệu đầu vào
   const rawName = document.getElementById('brideName').value.trim();
+  const rawPhone = document.getElementById('phone').value.trim();
   const fbName = document.getElementById('facebookName')?.value.trim();
   const visitDateVal = document.getElementById('visitDate').value;
+  const weddingDateVal = document.getElementById('weddingDate').value;
+  const todayISO = getTodayISO();
+
+  if (rawName.length < 2) {
+    setFormFeedback('Vui lòng nhập đầy đủ Họ & Tên của bạn.', true);
+    document.getElementById('brideName').focus();
+    return;
+  }
+  if (!isValidPhone(rawPhone)) {
+    setFormFeedback('Số điện thoại chưa đúng định dạng (cần 9–15 chữ số, ví dụ 094 151 86 88).', true);
+    document.getElementById('phone').focus();
+    return;
+  }
+  if (!visitDateVal) {
+    setFormFeedback('Vui lòng chọn ngày bạn muốn đến thử váy.', true);
+    document.getElementById('visitDate').focus();
+    return;
+  }
+  if (visitDateVal < todayISO) {
+    setFormFeedback('Ngày thử váy không thể ở trong quá khứ. Vui lòng chọn từ hôm nay trở đi nhé!', true);
+    document.getElementById('visitDate').focus();
+    return;
+  }
+
+  const rawFiles = Array.from(document.getElementById('dressFile')?.files || []);
+  if (rawFiles.length > MAX_UPLOAD_IMAGES) {
+    setFormFeedback(`Vui lòng chọn tối đa ${MAX_UPLOAD_IMAGES} ảnh mẫu váy thôi nhé!`, true);
+    return;
+  }
+
   const visitTimes = getCheckedValues('visitTimes');
   const serviceNeeds = getCheckedValues('serviceNeeds');
   const dressLines = getCheckedValues('dressLines');
   const silhouettes = getCheckedValues('silhouettes');
   const styleMoods = getCheckedValues('styleMoods');
   const extraNote = document.getElementById('notes').value.trim();
-  const files = Array.from(document.getElementById('dressFile')?.files || []).map((f) => f.name);
-
-  const noteParts = [];
-  if (dressLines.length) noteParts.push(`Dòng váy: ${dressLines.join(', ')}`);
-  if (silhouettes.length) noteParts.push(`Phom dáng: ${silhouettes.join(', ')}`);
-  if (styleMoods.length) noteParts.push(`Phong cách: ${styleMoods.join(', ')}`);
-  if (files.length) noteParts.push(`Ảnh mẫu đính kèm: ${files.join(', ')}`);
-  if (extraNote) noteParts.push(`Ghi chú: ${extraNote}`);
-
-  const payload = {
-    submittedAt: new Date().toLocaleString('vi-VN'),
-    brideName: rawName,
-    facebookLink: fbName || '',
-    phone: document.getElementById('phone').value.trim(),
-    visitDate: visitTimes.length ? `${visitDateVal} (${visitTimes.join(', ')})` : visitDateVal,
-    serviceType: serviceNeeds.length ? serviceNeeds.join(', ') : 'Private 1:1 Fitting',
-    weddingDate: document.getElementById('weddingDate').value || 'Chưa xác định',
-    notes: noteParts.join(' | '),
-    status: 'Chờ xác nhận',
-  };
 
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Đang gửi...';
+  submitBtn.textContent = rawFiles.length ? 'Đang nén ảnh & gửi...' : 'Đang gửi...';
+  setFormFeedback('', false);
 
   try {
+    const uploadedImages = [];
+    for (const file of rawFiles) {
+      if (!file.type.startsWith('image/')) continue;
+      const compressed = await compressImageToBase64(file);
+      uploadedImages.push(compressed);
+    }
+
+    const noteParts = [];
+    if (dressLines.length) noteParts.push(`Dòng váy: ${dressLines.join(', ')}`);
+    if (silhouettes.length) noteParts.push(`Phom dáng: ${silhouettes.join(', ')}`);
+    if (styleMoods.length) noteParts.push(`Phong cách: ${styleMoods.join(', ')}`);
+    if (uploadedImages.length) noteParts.push(`Ảnh mẫu đính kèm: ${uploadedImages.map((f) => f.name).join(', ')}`);
+    if (extraNote) noteParts.push(`Ghi chú: ${extraNote}`);
+
+    const payload = {
+      submittedAt: new Date().toLocaleString('vi-VN'),
+      brideName: rawName,
+      facebookLink: fbName || '',
+      phone: rawPhone,
+      visitDate: visitTimes.length ? `${visitDateVal} (${visitTimes.join(', ')})` : visitDateVal,
+      serviceType: serviceNeeds.length ? serviceNeeds.join(', ') : 'Private 1:1 Fitting',
+      weddingDate: weddingDateVal || 'Chưa xác định',
+      notes: noteParts.join(' | '),
+      status: 'Chờ xác nhận',
+      uploadedImages,
+      websiteHp: '',
+    };
+
     if (GOOGLE_SHEETS_WEBAPP_URL) {
-      await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-      });
+      try {
+        const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } catch (corsOrNetErr) {
+        // Fallback cho Apps Script chưa trả header CORS nhưng vẫn có kết nối mạng
+        if (!navigator.onLine) throw corsOrNetErr;
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+      }
     } else if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.startsWith('192.168.')) {
       const res = await fetch('/api/book', {
         method: 'POST',
@@ -640,14 +816,27 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
       if (!res.ok) throw new Error('Không thể ghi vào Google Sheets');
     } else {
       const localBookings = JSON.parse(localStorage.getItem('whiterose_bookings') || '[]');
-      localBookings.push(payload);
+      localBookings.push({ ...payload, uploadedImages: uploadedImages.map((i) => i.name) });
       localStorage.setItem('whiterose_bookings', JSON.stringify(localBookings));
     }
 
-    feedback.textContent = `Cảm ơn nàng dâu ${payload.brideName}! Yêu cầu đặt lịch Private 1:1 Fitting ngày ${payload.visitDate} đã được ghi nhận. White Rose Bridal sẽ liên hệ xác nhận qua SĐT/Zalo trong thời gian sớm nhất (Hotline: 094 151 86 88).`;
+    localStorage.setItem('whiterose_last_booking_ts', String(Date.now()));
+    trackEvent('generate_lead', {
+      service_type: payload.serviceType,
+      has_images: uploadedImages.length > 0,
+    });
+
+    setFormFeedback(
+      `Cảm ơn nàng dâu ${payload.brideName}! Yêu cầu đặt lịch Private 1:1 Fitting ngày ${payload.visitDate} đã được ghi nhận. White Rose Bridal sẽ liên hệ xác nhận qua SĐT/Zalo trong thời gian sớm nhất (Hotline: 094 151 86 88).`,
+      false
+    );
     form.reset();
+    if (dressFilePreview) dressFilePreview.innerHTML = '';
   } catch (err) {
-    feedback.textContent = 'Có lỗi khi gửi yêu cầu, nàng vui lòng gọi trực tiếp Hotline 094 151 86 88 nhé!';
+    setFormFeedback(
+      'Không thể gửi yêu cầu lúc này (vui lòng kiểm tra kết nối mạng) hoặc gọi/nhắn Zalo trực tiếp Hotline 094 151 86 88 để được hỗ trợ ngay nhé!',
+      true
+    );
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Gửi yêu cầu đặt lịch';
@@ -820,7 +1009,16 @@ document.querySelectorAll('.dropdown-item[data-style-link]').forEach((item) => {
   });
 });
 
+// Track clicks on quick contact buttons (Zalo, Messenger, Phone)
+document.querySelectorAll('[data-track-contact]').forEach((el) => {
+  el.addEventListener('click', () => {
+    trackEvent('contact_click', { channel: el.dataset.trackContact });
+  });
+});
+
 // Init
+initAnalytics();
+initBookingConstraints();
 const initialHash = window.location.hash.replace('#', '');
 switchTab(initialHash || 'home', false);
 renderHomeLookbook();

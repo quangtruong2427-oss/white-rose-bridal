@@ -1453,6 +1453,58 @@ section.tab-panel.active {
   font-size: 13.5px;
   color: #2f6f44;
   font-weight: 500;
+  line-height: 1.55;
+}
+
+.form-feedback.is-error {
+  color: #b42318;
+}
+
+.form-feedback.is-success {
+  color: #1f6b3b;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.file-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.file-preview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dark);
+  border-radius: 4px;
+}
+
+.file-preview-chip img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 2px;
 }
 
 .checkbox-group {
@@ -1587,26 +1639,100 @@ section.tab-panel.active {
   color: var(--text-muted);
 }
 
-/* Floating Phone Button (Calla bottom-left) */
-.floating-phone-btn {
+/* Floating Quick Contact Buttons (Zalo, Messenger, Phone) */
+.floating-contacts {
   position: fixed;
-  left: 22px;
+  left: 20px;
   bottom: 22px;
   z-index: 90;
-  width: 50px;
-  height: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.floating-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--text-dark);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  transition: transform 0.25s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-.floating-phone-btn:hover {
+.floating-btn:hover {
   transform: scale(1.08);
+}
+
+.floating-zalo {
+  background: #0068ff;
+}
+
+.floating-zalo:hover {
+  background: #0055d4;
+}
+
+.floating-zalo-text {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.floating-messenger {
+  background: #1877f2;
+}
+
+.floating-messenger:hover {
+  background: #125ec4;
+}
+
+.floating-phone {
+  background: var(--text-dark);
+}
+
+.floating-phone:hover {
+  background: #333333;
+}
+
+.floating-tooltip {
+  position: absolute;
+  left: 58px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: rgba(17, 17, 17, 0.92);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.floating-btn:hover .floating-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 768px) {
+  .floating-contacts {
+    left: 14px;
+    bottom: 16px;
+    gap: 8px;
+  }
+  .floating-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .floating-tooltip {
+    display: none;
+  }
 }
 
 /* Modals & Drawer */
