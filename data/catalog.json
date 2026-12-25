@@ -367,6 +367,16 @@
       "image": "images/styles/minimalist-2.webp",
       "description": "Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.",
       "group": "minimalist"
+    },
+    {
+      "categoryLabel": "White Rose Collection",
+      "active": true,
+      "id": "test",
+      "group": "thử xem",
+      "name": "qaaaaa",
+      "image": "images/styles/1.jpg",
+      "silhouette": "A",
+      "description": "assss"
     }
   ],
   "styleGroups": [
