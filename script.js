@@ -288,6 +288,7 @@ function applyLanguage(lang) {
     if (key) el.placeholder = t(key);
   });
 
+  renderStyleNavigation();
   renderHomeLookbook();
   renderDresses();
   renderVideos();
@@ -383,6 +384,34 @@ function renderHomeLookbook() {
   ).join('');
 }
 
+function renderStyleNavigation() {
+  if (!STYLE_GROUPS.length) return;
+
+  // 1. Tự động cập nhật Dropdown "Bộ Sưu Tập" trên Header ở mọi trang
+  const dropdownMenu = document.querySelector('#collectionDropdown .dropdown-menu');
+  if (dropdownMenu) {
+    dropdownMenu.innerHTML = [
+      `<a href="collection.html" class="dropdown-item ${currentStyleGroup === 'all' ? 'active' : ''}" data-style-link="all">${t('dropdown.all')}</a>`,
+      ...STYLE_GROUPS.map(
+        (g) =>
+          `<a href="collection.html?style=${encodeURIComponent(g.id)}" class="dropdown-item ${currentStyleGroup === g.id ? 'active' : ''}" data-style-link="${g.id}">${localized(g, 'title').toUpperCase()}</a>`
+      ),
+    ].join('');
+  }
+
+  // 2. Tự động cập nhật thanh lọc kiểu dáng trên trang collection.html
+  const filterBar = document.getElementById('styleFilterBar');
+  if (filterBar) {
+    filterBar.innerHTML = [
+      `<button type="button" class="filter-pill ${currentStyleGroup === 'all' ? 'active' : ''}" data-style-filter="all">${t('dropdown.all')}</button>`,
+      ...STYLE_GROUPS.map(
+        (g) =>
+          `<button type="button" class="filter-pill ${currentStyleGroup === g.id ? 'active' : ''}" data-style-filter="${g.id}">${localized(g, 'title').toUpperCase()}</button>`
+      ),
+    ].join('');
+  }
+}
+
 function renderDresses() {
   const container = document.getElementById('styleGroupsContainer');
   if (!container || !STYLE_GROUPS.length) return;
@@ -395,7 +424,10 @@ function renderDresses() {
   container.innerHTML = groupsToShow
     .map((g) => {
       const items = DRESSES.filter((d) => d.group === g.id);
-      if (!items.length) return '';
+      const emptyMsg =
+        currentLang === 'en'
+          ? 'New gowns for this collection are coming soon.'
+          : 'Các thiết kế mới trong bộ sưu tập này đang được cập nhật.';
       return `
       <div class="style-group-block" id="group-${g.id}">
         <div class="style-group-header">
@@ -405,7 +437,10 @@ function renderDresses() {
           </div>
           <span class="style-group-count">${items.length} ${t('collection.countSuffix')}</span>
         </div>
-        <div class="collection-grid">
+        ${
+          items.length === 0
+            ? `<p style="color:#666666;font-size:14px;padding:12px 0;">${emptyMsg}</p>`
+            : `<div class="collection-grid">
           ${items
             .map((dress) => {
               const isSaved = wishlist.includes(dress.id);
@@ -437,7 +472,8 @@ function renderDresses() {
             `;
             })
             .join('')}
-        </div>
+        </div>`
+        }
       </div>
     `;
     })

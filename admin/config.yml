@@ -29,16 +29,7 @@ collections:
             summary: "{{fields.name}} ({{fields.group}})"
             fields:
               - { label: "Mã váy (URL không dấu, vd: ballgown-4)", name: "id", widget: "string" }
-              - label: "Nhóm kiểu dáng"
-                name: "group"
-                widget: "select"
-                options:
-                  - { label: "Dáng Công Chúa (Ballgown)", value: "ballgown" }
-                  - { label: "Dáng Chữ A (A-Line)", value: "aline" }
-                  - { label: "Đuôi Cá / Ôm Dáng (Mermaid & Sheath)", value: "mermaid" }
-                  - { label: "Cúp Ngực & Trễ Vai (Strapless & Off-Shoulder)", value: "strapless" }
-                  - { label: "Cổ Cao & Tay Dài Ren (Royal High-Neck)", value: "highneck" }
-                  - { label: "Tối Giản & Áo Dài Cưới (Minimalist & Áo Dài)", value: "minimalist" }
+              - { label: "Mã nhóm kiểu dáng (vd: ballgown, aline, mermaid, strapless, highneck, minimalist, hoặc mã nhóm mới)", name: "group", widget: "string", default: "ballgown" }
               - { label: "Tên mẫu váy", name: "name", widget: "string" }
               - { label: "Ảnh đại diện (nên dùng WebP/JPG)", name: "image", widget: "image" }
               - { label: "Nhãn dòng váy (Tiếng Việt)", name: "categoryLabel", widget: "string", default: "White Rose Collection" }
