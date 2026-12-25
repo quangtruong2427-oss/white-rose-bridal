@@ -33,6 +33,8 @@ const TRANSLATIONS = {
     'dropdown.minimalist': 'TỐI GIẢN & ÁO DÀI CƯỚI',
     'common.clickHere': 'Bấm vào đây',
     'common.address': 'Tầng 3 - Tòa 398 Xã Đàn, Đống Đa, Hà Nội',
+    'common.hoursLabel': 'Giờ mở cửa:',
+    'common.hoursVal': '09:00 – 21:00 hàng ngày (theo lịch hẹn)',
     'home.introTitle': 'NƠI NHỮNG GIẤC MƠ NGÀY CƯỚI ĐƯỢC NÂNG NIU',
     'home.introDesc': 'Chúng tôi mang đến những thiết kế váy cưới, áo dài cưới và phụ kiện được tuyển chọn kỹ lưỡng từ chất liệu cao cấp nhập khẩu và kỹ thuật đính kết thủ công tỉ mỉ, giúp mỗi cô dâu tỏa sáng theo cách riêng của mình.',
     'home.collectionSub': 'Tuyển tập các thiết kế White Rose Limited, White Rose Elegant, Sparkling Dream & Signature Dress',
@@ -119,7 +121,46 @@ const TRANSLATIONS = {
     'booking.submit': 'Gửi yêu cầu đặt lịch',
     'footer.tagline': 'Nơi những giấc mơ ngày cưới được nâng niu bằng sự tinh tế và đẳng cấp.',
     'footer.showroomLabel': 'Showroom:',
+    'footer.privacy': 'Chính sách bảo mật',
+    'footer.terms': 'Điều khoản thuê & may đo',
     'footer.copyright': '© 2026 White Rose Bridal. Thiết kế cho ngày trọng đại.',
+    'faq.tag': 'GIẢI ĐÁP NHANH',
+    'faq.title': 'CÂU HỎI THƯỜNG GẶP',
+    'faq.sub': 'Những thông tin cô dâu thường quan tâm trước khi đến thử váy hoặc đặt may đo tại White Rose Bridal.',
+    'faq.q1': 'Thử váy Private 1:1 tại White Rose Bridal có mất phí không?',
+    'faq.a1': 'Không, buổi tư vấn và thử váy Private 1:1 theo lịch hẹn tại showroom Tầng 3 – 398 Xã Đàn hoàn toàn miễn phí. Nàng chỉ cần đặt lịch trước để showroom dành riêng khung giờ và chuẩn bị sẵn các mẫu váy nàng thích.',
+    'faq.q2': 'Nên đặt lịch thử váy hoặc đặt may đo trước ngày cưới bao lâu?',
+    'faq.a2': 'Với thuê váy có sẵn, nàng nên đến thử trước ngày cưới từ 1–3 tháng để giữ lịch mẫu váy đẹp nhất. Với váy may đo riêng (Bespoke), thời gian hoàn thiện thủ công từ 4–8 tuần tùy mức độ đính kết.',
+    'faq.q3': 'Thuê váy có được chỉnh sửa theo số đo cơ thể không?',
+    'faq.a3': 'Có. Trước ngày cưới 3–5 ngày, nàng sẽ có buổi fitting cuối để thợ may của White Rose chỉnh sửa ôm vừa vặn theo số đo thực tế và hấp mới hoàn chỉnh trước khi nhận váy.',
+    'faq.q4': 'Cô dâu ở nước ngoài đặt may đo & ship toàn cầu như thế nào?',
+    'faq.a4': 'Nàng chỉ cần nhắn ngày cưới và các mẫu yêu thích qua Zalo/WhatsApp +84 94 151 86 88. Stylist sẽ hướng dẫn lấy số đo qua video call, gửi ảnh và video kiểm tra váy hoàn thiện trước khi đóng hộp gửi chuyển phát nhanh quốc tế (DHL/FedEx).',
+    'faq.q5': 'Showroom mở cửa vào khung giờ nào?',
+    'faq.a5': 'Showroom White Rose Bridal mở cửa từ 09:00 – 21:00 tất cả các ngày trong tuần (kể cả Thứ 7, Chủ Nhật) theo lịch hẹn Private 1:1 để đảm bảo sự riêng tư tốt nhất cho mỗi cô dâu.',
+    'privacy.tag': 'PHÁP LÝ & QUYỀN RIÊNG TƯ',
+    'privacy.title': 'CHÍNH SÁCH BẢO MẬT',
+    'privacy.updated': 'Cập nhật lần cuối: 2026 • White Rose Bridal Hà Nội',
+    'privacy.s1Title': '1. Thông tin chúng tôi thu thập',
+    'privacy.s1Body': 'Khi nàng đặt lịch hẹn Private 1:1 Fitting hoặc liên hệ tư vấn trên website, White Rose Bridal chỉ thu thập các thông tin cần thiết do nàng chủ động cung cấp: Họ và tên, số điện thoại (Zalo/WhatsApp), đường dẫn Facebook/Instagram (không bắt buộc), ngày cưới dự kiến, ngày giờ thử váy, phong cách yêu thích và ảnh mẫu váy đính kèm.',
+    'privacy.s2Title': '2. Mục đích sử dụng thông tin',
+    'privacy.s2Body': 'Thông tin của nàng chỉ được sử dụng cho mục đích xác nhận lịch hẹn thử váy, chuẩn bị trước các mẫu váy phù hợp tại showroom 398 Xã Đàn, tư vấn may đo/giao nhận trong nước và quốc tế, và chăm sóc khách hàng trước – sau ngày cưới.',
+    'privacy.s3Title': '3. Cam kết bảo mật & chia sẻ dữ liệu',
+    'privacy.s3Body': 'White Rose Bridal cam kết không bán, cho thuê hoặc chia sẻ thông tin cá nhân của khách hàng cho bất kỳ bên thứ ba nào phục vụ mục đích thương mại. Dữ liệu đặt lịch và ảnh mẫu váy được lưu trữ bảo mật nội bộ và chỉ nhân sự tư vấn của showroom mới có quyền truy cập.',
+    'privacy.s4Title': '4. Cookie & công cụ đo lường',
+    'privacy.s4Body': 'Website sử dụng bộ nhớ trình duyệt (localStorage) để lưu danh sách váy yêu thích (Wishlist) và ngôn ngữ hiển thị (VI/EN) của nàng. Trong trường hợp bật công cụ phân tích (Google Analytics / Meta Pixel), dữ liệu chỉ dùng ở dạng tổng hợp ẩn danh nhằm cải thiện trải nghiệm trang web.',
+    'privacy.s5Title': '5. Quyền chỉnh sửa hoặc xóa thông tin',
+    'privacy.s5Body': 'Bất cứ lúc nào, nàng có quyền yêu cầu xem, cập nhật hoặc xóa bỏ thông tin đặt lịch và ảnh mẫu đã gửi bằng cách liên hệ trực tiếp Hotline/Zalo 094 151 86 88 hoặc email afatuyetnhung@gmail.com.',
+    'terms.tag': 'CHÍNH SÁCH DỊCH VỤ',
+    'terms.title': 'ĐIỀU KHOẢN THUÊ & MAY ĐO',
+    'terms.updated': 'Áp dụng cho dịch vụ thử váy tại Hà Nội & đặt may đo toàn cầu',
+    'terms.s1Title': '1. Đặt lịch Private 1:1 Fitting',
+    'terms.s1Body': 'Để đảm bảo mỗi khung giờ chỉ phục vụ riêng một cô dâu cùng stylist, nàng vui lòng đặt lịch trước qua website hoặc Zalo/Hotline 094 151 86 88. Nếu cần đổi giờ hẹn, nàng hãy nhắn trước ít nhất 4 tiếng để showroom sắp xếp lại lịch trống.',
+    'terms.s2Title': '2. Chính sách cho thuê váy cưới & chỉnh sửa số đo',
+    'terms.s2Body': 'Mỗi mẫu váy thuê được giữ lịch độc quyền cho ngày cưới của nàng ngay khi hoàn tất đặt cọc giữ váy. Trước lễ cưới 3–5 ngày, showroom tiến hành chỉnh sửa vừa vặn theo số đo thực tế và hấp mới hoàn chỉnh. Váy cần được hoàn trả đúng hạn theo thỏa thuận trên phiếu thuê.',
+    'terms.s3Title': '3. Chính sách đặt may đo riêng (Bespoke)',
+    'terms.s3Body': 'Thời gian hoàn thiện một thiết kế may đo thủ công từ 4 đến 8 tuần tùy mức độ đính kết. Quá trình may đo gồm tư vấn phom dáng & chất liệu, lấy số đo (trực tiếp tại Hà Nội hoặc hướng dẫn đo online cho khách ở xa), thử phom (fitting) và hoàn thiện chi tiết đính kết cuối cùng.',
+    'terms.s4Title': '4. Vận chuyển toàn cầu (Worldwide Shipping)',
+    'terms.s4Body': 'White Rose Bridal hỗ trợ đóng gói hộp bảo vệ cao cấp và gửi chuyển phát nhanh quốc tế (DHL/FedEx) tới Mỹ, Úc, Châu Âu, Nhật Bản, Philippines và nhiều quốc gia khác. Cô dâu ở nước ngoài được gửi ảnh & video kiểm tra chi tiết váy hoàn thiện trước khi xuất gửi.',
     'float.zalo': 'Chat Zalo',
     'modal.bookThis': 'Đặt lịch thử mẫu này',
     'modal.saveWish': 'Lưu vào yêu thích',
@@ -148,6 +189,8 @@ const TRANSLATIONS = {
     'dropdown.minimalist': 'MINIMALIST & ÁO DÀI',
     'common.clickHere': 'Explore',
     'common.address': '3rd Floor, 398 Xa Dan, Dong Da, Hanoi, Vietnam',
+    'common.hoursLabel': 'Opening Hours:',
+    'common.hoursVal': '09:00 – 21:00 daily (by appointment)',
     'home.introTitle': 'WHERE BRIDAL DREAMS ARE CHERISHED WITH COUTURE GRACE',
     'home.introDesc': 'We curate luxury wedding gowns, traditional bridal Áo Dài, and handcrafted accessories made from imported fabrics and intricate hand-beading so every bride shines uniquely on her wedding day.',
     'home.collectionSub': 'Curated designs from White Rose Limited, White Rose Elegant, Sparkling Dream & Signature Dress',
@@ -234,7 +277,46 @@ const TRANSLATIONS = {
     'booking.submit': 'Submit Appointment Request',
     'footer.tagline': 'Where bridal dreams are cherished with elegance and couture craftsmanship.',
     'footer.showroomLabel': 'Showroom:',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Rental & Bespoke Terms',
     'footer.copyright': '© 2026 White Rose Bridal. Crafted for your timeless day.',
+    'faq.tag': 'QUICK ANSWERS',
+    'faq.title': 'FREQUENTLY ASKED QUESTIONS',
+    'faq.sub': 'Helpful details brides often ask before booking a private fitting or bespoke gown at White Rose Bridal.',
+    'faq.q1': 'Is there a fee for a Private 1:1 Fitting at White Rose Bridal?',
+    'faq.a1': 'No, our Private 1:1 Fitting consultation at our Hanoi showroom (3rd Floor, 398 Xa Dan) is complimentary. Simply book in advance so our stylists can reserve the suite and prepare your favorite gowns.',
+    'faq.q2': 'How far in advance should I book a rental or bespoke gown?',
+    'faq.a2': 'For luxury rentals, we recommend visiting 1–3 months before your wedding to secure your preferred gown. For bespoke made-to-measure designs, couture crafting takes 4–8 weeks depending on hand-beading.',
+    'faq.q3': 'Are alterations included when renting a wedding dress?',
+    'faq.a3': 'Yes. 3–5 days before your wedding, our atelier tailors the gown to your exact measurements and steams it fresh before handover.',
+    'faq.q4': 'How does bespoke tailoring & worldwide shipping work for international brides?',
+    'faq.a4': 'Message us your wedding date and favorite silhouettes via WhatsApp/Zalo (+84 94 151 86 88). Our stylist guides you through remote measurements via video call and shares detailed photos & videos of your finished gown before international courier dispatch (DHL/FedEx).',
+    'faq.q5': 'What are your showroom opening hours?',
+    'faq.a5': 'Our Hanoi Atelier is open 09:00 – 21:00 daily (including weekends) by Private 1:1 appointment to guarantee an intimate experience.',
+    'privacy.tag': 'LEGAL & PRIVACY',
+    'privacy.title': 'PRIVACY POLICY',
+    'privacy.updated': 'Last updated: 2026 • White Rose Bridal Hanoi',
+    'privacy.s1Title': '1. Information We Collect',
+    'privacy.s1Body': 'When you request a Private 1:1 Fitting or contact us through our website, we only collect information you voluntarily provide: full name, phone number (WhatsApp/Zalo), optional social profile link, wedding date, preferred fitting time, style preferences, and reference dress photos.',
+    'privacy.s2Title': '2. How We Use Your Information',
+    'privacy.s2Body': 'Your details are used strictly to confirm appointments, prepare selected gowns at our Hanoi showroom, coordinate bespoke tailoring or international delivery, and provide bridal care before and after your wedding.',
+    'privacy.s3Title': '3. Data Protection & Confidentiality',
+    'privacy.s3Body': 'White Rose Bridal never sells, rents, or shares your personal data with third parties for marketing. Booking details and reference images are stored securely and accessed only by our bridal stylists.',
+    'privacy.s4Title': '4. Local Storage & Analytics',
+    'privacy.s4Body': 'We use browser localStorage to remember your saved Wishlist and language preference (VI/EN). If analytics tools (Google Analytics / Meta Pixel) are enabled, data is used solely in aggregated anonymous form to improve website experience.',
+    'privacy.s5Title': '5. Your Rights to Update or Delete Data',
+    'privacy.s5Body': 'You may request to review, update, or delete your booking details and uploaded photos at any time by contacting WhatsApp/Zalo +84 94 151 86 88 or emailing afatuyetnhung@gmail.com.',
+    'terms.tag': 'SERVICE POLICY',
+    'terms.title': 'RENTAL & BESPOKE TERMS',
+    'terms.updated': 'Applicable to Hanoi Showroom Fittings & Worldwide Shipping',
+    'terms.s1Title': '1. Private 1:1 Fitting Appointments',
+    'terms.s1Body': 'Each appointment slot is reserved exclusively for one bride with a dedicated stylist. Please book in advance via our website or WhatsApp/Zalo +84 94 151 86 88, and notify us at least 4 hours ahead if you need to reschedule.',
+    'terms.s2Title': '2. Luxury Rental & Alterations',
+    'terms.s2Body': 'Rental gowns are exclusively reserved for your wedding date upon deposit confirmation. 3–5 days before your ceremony, our tailors adjust the gown to fit your measurements and press it fresh. Gowns should be returned on the agreed return date.',
+    'terms.s3Title': '3. Bespoke Made-to-Measure Gowns',
+    'terms.s3Body': 'Handcrafted bespoke gowns require 4–8 weeks depending on lace and crystal work. The process includes design consultation, measurement session (in-studio or guided remote video call), fitting checks, and final couture finishing.',
+    'terms.s4Title': '4. Worldwide Shipping',
+    'terms.s4Body': 'We offer protective couture packaging and express international shipping (DHL/FedEx) to the US, Australia, Europe, Japan, the Philippines, and beyond. Detailed photos and videos of your completed gown are sent for approval prior to dispatch.',
     'float.zalo': 'Chat Zalo',
     'modal.bookThis': 'Book Fitting for This Gown',
     'modal.saveWish': 'Save to Wishlist',
@@ -412,6 +494,20 @@ function renderStyleNavigation() {
   }
 }
 
+function normalizeKey(str) {
+  return String(str || '').trim().toLowerCase();
+}
+
+function dressMatchesGroup(dress, group) {
+  const dressGroup = normalizeKey(dress.group);
+  if (!dressGroup) return false;
+  return (
+    dressGroup === normalizeKey(group.id) ||
+    dressGroup === normalizeKey(group.title) ||
+    (group.title_en && dressGroup === normalizeKey(group.title_en))
+  );
+}
+
 function renderDresses() {
   const container = document.getElementById('styleGroupsContainer');
   if (!container || !STYLE_GROUPS.length) return;
@@ -423,7 +519,7 @@ function renderDresses() {
 
   container.innerHTML = groupsToShow
     .map((g) => {
-      const items = DRESSES.filter((d) => d.group === g.id);
+      const items = DRESSES.filter((d) => dressMatchesGroup(d, g));
       const emptyMsg =
         currentLang === 'en'
           ? 'New gowns for this collection are coming soon.'

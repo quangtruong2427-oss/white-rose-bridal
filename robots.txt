@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /apps-script/
+Disallow: /worker/
 
-Sitemap: https://quangtruong2427-oss.github.io/white-rose-bridal/sitemap.xml
+Sitemap: https://white-rose-bridal.quangtruong2427.workers.dev/sitemap.xml

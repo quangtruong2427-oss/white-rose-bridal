@@ -1723,6 +1723,110 @@ section.tab-panel.active {
   color: var(--text-dark);
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-legal a:hover {
+  color: var(--text-dark);
+  text-decoration: underline;
+}
+
+/* Legal Documents (Privacy & Terms) */
+.legal-doc {
+  max-width: 820px;
+}
+
+.legal-section {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-section:last-of-type {
+  border-bottom: none;
+}
+
+.legal-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.legal-section p {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+/* FAQ Accordion Block */
+.faq-block {
+  margin-top: 84px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border);
+}
+
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  padding: 18px 22px;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--text-dark);
+}
+
+.faq-item summary {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+  color: var(--text-dark);
+}
+
+.faq-item p {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
 .footer-bottom {
   text-align: center;
   padding-top: 22px;
