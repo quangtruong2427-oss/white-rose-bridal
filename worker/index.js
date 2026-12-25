@@ -4,19 +4,32 @@
 //   - GITHUB_CLIENT_ID
 //   - GITHUB_CLIENT_SECRET (chọn Secret)
 
-function renderPostMessageHtml(status, content) {
-  const payload = JSON.stringify(content);
-  const message = `authorization:github:${status}:${payload}`;
+function renderErrorHtml(title, detail) {
+  return `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8" /><title>Lỗi đăng nhập GitHub</title></head>
+<body style="font-family:sans-serif;padding:24px;line-height:1.6;">
+  <h2 style="color:#b42318;">${title}</h2>
+  <pre style="background:#f5f5f5;padding:12px;border-radius:6px;white-space:pre-wrap;">${String(detail)}</pre>
+  <p>Hãy chụp màn hình này gửi lại để kiểm tra nhé.</p>
+</body>
+</html>`;
+}
+
+function renderSuccessHtml(token) {
+  const content = JSON.stringify({ token, provider: 'github' });
+  const message = `authorization:github:success:${content}`;
 
   return `<!DOCTYPE html>
 <html lang="vi">
-<head><meta charset="utf-8" /><title>Đang xác thực GitHub...</title></head>
-<body>
+<head><meta charset="utf-8" /><title>Đăng nhập thành công</title></head>
+<body style="font-family:sans-serif;padding:24px;">
 <script>
 (function() {
   function receiveMessage(e) {
     window.opener.postMessage(${JSON.stringify(message)}, e.origin);
     window.removeEventListener("message", receiveMessage, false);
+    setTimeout(function() { window.close(); }, 300);
   }
   window.addEventListener("message", receiveMessage, false);
   if (window.opener) {
@@ -24,7 +37,7 @@ function renderPostMessageHtml(status, content) {
   }
 })();
 </script>
-<p>Đang hoàn tất đăng nhập... Nếu cửa sổ không tự đóng, hãy đóng thủ công và quay lại trang quản trị.</p>
+<p>Đăng nhập GitHub thành công! Đang chuyển về trang quản trị...</p>
 </body>
 </html>`;
 }
@@ -56,17 +69,26 @@ async function handleCallback(request, env) {
 
   if (!clientId || !clientSecret) {
     return new Response(
-      renderPostMessageHtml('error', { error: 'Thiếu GITHUB_CLIENT_ID hoặc GITHUB_CLIENT_SECRET trên Cloudflare.' }),
+      renderErrorHtml('Thiếu cấu hình trên Cloudflare', 'Thiếu GITHUB_CLIENT_ID hoặc GITHUB_CLIENT_SECRET.'),
       { status: 500, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   }
 
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
+  const ghError = url.searchParams.get('error');
+  const ghErrorDesc = url.searchParams.get('error_description');
+
+  if (ghError) {
+    return new Response(
+      renderErrorHtml('GitHub từ chối xác thực', `${ghError}: ${ghErrorDesc || ''}`),
+      { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
 
   if (!code) {
     return new Response(
-      renderPostMessageHtml('error', { error: 'Không nhận được mã xác thực (code) từ GitHub.' }),
+      renderErrorHtml('Thiếu mã xác thực (code)', 'URL callback không có tham số ?code='),
       { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   }
@@ -83,24 +105,25 @@ async function handleCallback(request, env) {
         client_id: clientId,
         client_secret: clientSecret,
         code,
+        redirect_uri: `${url.origin}/api/callback`,
       }),
     });
 
     const data = await tokenRes.json();
     if (data.error || !data.access_token) {
       return new Response(
-        renderPostMessageHtml('error', { error: data.error_description || data.error || 'Lỗi lấy token GitHub.' }),
+        renderErrorHtml('Không lấy được token từ GitHub', JSON.stringify(data, null, 2)),
         { status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
       );
     }
 
     return new Response(
-      renderPostMessageHtml('success', { token: data.access_token, provider: 'github' }),
+      renderSuccessHtml(data.access_token),
       { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   } catch (err) {
     return new Response(
-      renderPostMessageHtml('error', { error: String(err) }),
+      renderErrorHtml('Lỗi kết nối GitHub', String(err)),
       { status: 500, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   }
