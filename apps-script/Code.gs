@@ -50,28 +50,31 @@ function doPost(e) {
       sheet.appendRow([
         'Thời gian gửi',
         'Họ & Tên',
-        'Số điện thoại',
         'Facebook',
+        'Số điện thoại',
         'Ngày thử váy',
-        'Dịch vụ',
+        'Dịch vụ quan tâm',
         'Ngày cưới',
-        'Ghi chú & Mong muốn',
-        'Ảnh mẫu (Drive)',
+        'Dòng váy / Phom dáng / Ghi chú',
         'Trạng thái',
+        'Ảnh mẫu (Drive)',
       ]);
+    } else if (!sheet.getRange(1, 10).getValue()) {
+      // Tự thêm tiêu đề cho cột J nếu sheet cũ mới chỉ có 9 cột (A -> I)
+      sheet.getRange(1, 10).setValue('Ảnh mẫu (Drive)');
     }
 
     sheet.appendRow([
       data.submittedAt || new Date().toLocaleString('vi-VN'),
       data.brideName,
-      "'" + data.phone, // Giữ số 0 ở đầu SĐT
       data.facebookLink || '',
+      "'" + data.phone, // Giữ số 0 ở đầu SĐT
       data.visitDate,
       data.serviceType || 'Private 1:1 Fitting',
       data.weddingDate || 'Chưa xác định',
       data.notes || '',
-      imageLinks.join('\n'),
       data.status || 'Chờ xác nhận',
+      imageLinks.join('\n'),
     ]);
 
     // 3. Gửi thông báo qua Email
