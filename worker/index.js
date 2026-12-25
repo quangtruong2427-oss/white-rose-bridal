@@ -16,10 +16,17 @@ function renderErrorHtml(title, detail) {
 </html>`;
 }
 
-function renderSuccessHtml(token) {
+function renderSuccessHtml(token, userInfo = {}) {
   const content = JSON.stringify({ token, provider: 'github' });
   const message = `authorization:github:success:${content}`;
-  const userRecord = JSON.stringify({ backendName: 'github', token });
+  const userRecord = JSON.stringify({
+    backendName: 'github',
+    token,
+    login: userInfo.login || '',
+    name: userInfo.name || userInfo.login || '',
+    avatar_url: userInfo.avatar_url || '',
+    useOpenAuthoring: false,
+  });
 
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -30,8 +37,6 @@ function renderSuccessHtml(token) {
   var targetOrigin = window.location.origin;
   var sent = false;
 
-  // Lưu dự phòng trực tiếp vào localStorage (cùng domain với /admin/)
-  // giúp đăng nhập được ngay cả khi trình duyệt/webview chặn window.opener
   try {
     localStorage.setItem("decap-cms-user", ${JSON.stringify(userRecord)});
     localStorage.setItem("netlify-cms-user", ${JSON.stringify(userRecord)});
@@ -145,8 +150,20 @@ async function handleCallback(request, env) {
       );
     }
 
+    let userInfo = {};
+    try {
+      const userRes = await fetch('https://api.github.com/user', {
+        headers: {
+          Authorization: `token ${data.access_token}`,
+          Accept: 'application/json',
+          'User-Agent': 'white-rose-bridal-cms',
+        },
+      });
+      if (userRes.ok) userInfo = await userRes.json();
+    } catch (_) {}
+
     return new Response(
-      renderSuccessHtml(data.access_token),
+      renderSuccessHtml(data.access_token, userInfo),
       { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   } catch (err) {
