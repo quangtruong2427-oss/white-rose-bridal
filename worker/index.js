@@ -26,14 +26,25 @@ function renderSuccessHtml(token) {
 <body style="font-family:sans-serif;padding:24px;">
 <script>
 (function() {
-  function receiveMessage(e) {
-    window.opener.postMessage(${JSON.stringify(message)}, e.origin);
-    window.removeEventListener("message", receiveMessage, false);
-    setTimeout(function() { window.close(); }, 300);
+  var targetOrigin = window.location.origin;
+  var sent = false;
+
+  function sendToken() {
+    if (sent || !window.opener) return;
+    sent = true;
+    window.opener.postMessage(${JSON.stringify(message)}, targetOrigin);
   }
+
+  function receiveMessage(e) {
+    if (e.origin !== targetOrigin) return;
+    sendToken();
+    window.removeEventListener("message", receiveMessage, false);
+  }
+
   window.addEventListener("message", receiveMessage, false);
+
   if (window.opener) {
-    window.opener.postMessage("authorizing:github", "*");
+    window.opener.postMessage("authorizing:github", targetOrigin);
   }
 })();
 </script>
