@@ -2,187 +2,187 @@
   "dresses": [
     {
       "active": true,
-      "id": "new-mrl05901",
-      "group": "ballgown",
       "name": "White Rose Couture — Back Lace Ballgown",
-      "categoryLabel": "New Collection • Công chúa",
-      "categoryLabel_en": "New Collection • Ballgown",
-      "silhouette": "Cúp ngực ren đính đá tùng bồng (Studio Lookbook)",
-      "silhouette_en": "Strapless beaded lace ballgown (Studio Lookbook)",
-      "image": "images/new2027/MRL05901.jpg",
-      "description": "Thiết kế mới nhất trong bộ ảnh Studio Lookbook của White Rose với đường cắt tôn lưng và tùng váy bồng bềnh đính kết tinh xảo.",
       "description_en": "From White Rose's latest Studio Lookbook collection featuring a sculpted lace back and voluminous hand-beaded ballgown skirt.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Princess Ballgown",
+        "Service: Private 1:1 Fitting & made-to-measure"
+      ],
+      "silhouette_en": "Strapless beaded lace ballgown (Studio Lookbook)",
+      "categoryLabel_en": "New Collection • Ballgown",
+      "categoryLabel": "New Collection • Công chúa",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Dáng Công Chúa (Ballgown)",
         "Dịch vụ: Private 1:1 Fitting & may đo theo số đo"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Princess Ballgown",
-        "Service: Private 1:1 Fitting & made-to-measure"
-      ]
+      "silhouette": "Cúp ngực ren đính đá tùng bồng (Studio Lookbook)",
+      "id": "new-mrl05901",
+      "image": "images/new2027/MRL05901.jpg",
+      "description": "Thiết kế mới nhất trong bộ ảnh Studio Lookbook của White Rose với đường cắt tôn lưng và tùng váy bồng bềnh đính kết tinh xảo.",
+      "group": "ballgown"
     },
     {
       "active": true,
-      "id": "new-mrl05885",
-      "group": "ballgown",
       "name": "White Rose Couture — Beaded Corset Gown",
-      "categoryLabel": "New Collection • Công chúa",
-      "categoryLabel_en": "New Collection • Ballgown",
-      "silhouette": "Cúp ngực corset đính kết đá thủ công",
-      "silhouette_en": "Hand-beaded corset ballgown",
-      "image": "images/new2027/MRL05885.jpg",
-      "description": "Thân corset ôm sát dựng gọng chuẩn xác kết hợp tùng váy xòe lớn sang trọng, nổi bật trong bộ sưu tập mới nhất.",
       "description_en": "Precision-boned beaded corset bodice paired with a grand voluminous skirt from our newest studio collection.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Princess Ballgown",
+        "Fabric: Hand-beaded lace & imported fine tulle"
+      ],
+      "silhouette_en": "Hand-beaded corset ballgown",
+      "categoryLabel_en": "New Collection • Ballgown",
+      "categoryLabel": "New Collection • Công chúa",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Dáng Công Chúa (Ballgown)",
         "Chất liệu: Ren đính đá thủ công & tulle cao cấp"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Princess Ballgown",
-        "Fabric: Hand-beaded lace & imported fine tulle"
-      ]
+      "silhouette": "Cúp ngực corset đính kết đá thủ công",
+      "id": "new-mrl05885",
+      "image": "images/new2027/MRL05885.jpg",
+      "description": "Thân corset ôm sát dựng gọng chuẩn xác kết hợp tùng váy xòe lớn sang trọng, nổi bật trong bộ sưu tập mới nhất.",
+      "group": "ballgown"
     },
     {
       "active": true,
-      "id": "new-mrl05561",
-      "group": "aline",
       "name": "White Rose Couture — Pearl Veil A-Line",
-      "categoryLabel": "New Collection • Chữ A",
-      "categoryLabel_en": "New Collection • A-Line",
-      "silhouette": "Cúp ngực dáng chữ A phối voan cài đầu",
-      "silhouette_en": "Structured strapless A-line with sheer tulle veil",
-      "image": "images/new2027/MRL05561.jpg",
-      "description": "Vẻ đẹp thanh lịch, kiêu sa với phom dáng chữ A rủ mềm kết hợp voan cài đầu xuyên thấu và vòng cổ ngọc trai.",
       "description_en": "Graceful structured A-line gown paired with a sheer tulle veil and pearl choker for timeless bridal elegance.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Classic A-Line",
+        "Styling: Sheer tulle veil & pearl choker"
+      ],
+      "silhouette_en": "Structured strapless A-line with sheer tulle veil",
+      "categoryLabel_en": "New Collection • A-Line",
+      "categoryLabel": "New Collection • Chữ A",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Dáng Chữ A (A-Line)",
         "Phụ kiện gợi ý: Khăn voan tulle & vòng cổ ngọc trai"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Classic A-Line",
-        "Styling: Sheer tulle veil & pearl choker"
-      ]
+      "silhouette": "Cúp ngực dáng chữ A phối voan cài đầu",
+      "id": "new-mrl05561",
+      "image": "images/new2027/MRL05561.jpg",
+      "description": "Vẻ đẹp thanh lịch, kiêu sa với phom dáng chữ A rủ mềm kết hợp voan cài đầu xuyên thấu và vòng cổ ngọc trai.",
+      "group": "aline"
     },
     {
       "active": true,
-      "id": "new-mrl05558",
-      "group": "minimalist",
       "name": "White Rose Couture — Structured Ivory",
-      "categoryLabel": "New Collection • Tối giản",
-      "categoryLabel_en": "New Collection • Minimalist",
-      "silhouette": "Cúp ngực phom đứng hiện đại",
-      "silhouette_en": "Modern structured strapless ivory gown",
-      "image": "images/new2027/MRL05558.jpg",
-      "description": "Thiết kế tối giản hiện đại với đường cắt cúp ngực tinh tế, tôn nét kiêu kỳ khi kết hợp cùng bó hoa cưới tone trầm.",
       "description_en": "Contemporary minimalist strapless ivory silhouette with clean architectural lines for an effortless editorial look.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Modern Minimalist",
+        "Service: Luxury rental & bespoke tailoring"
+      ],
+      "silhouette_en": "Modern structured strapless ivory gown",
+      "categoryLabel_en": "New Collection • Minimalist",
+      "categoryLabel": "New Collection • Tối giản",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Tối giản hiện đại",
         "Dịch vụ: Thuê váy cao cấp & may đo riêng"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Modern Minimalist",
-        "Service: Luxury rental & bespoke tailoring"
-      ]
+      "silhouette": "Cúp ngực phom đứng hiện đại",
+      "id": "new-mrl05558",
+      "image": "images/new2027/MRL05558.jpg",
+      "description": "Thiết kế tối giản hiện đại với đường cắt cúp ngực tinh tế, tôn nét kiêu kỳ khi kết hợp cùng bó hoa cưới tone trầm.",
+      "group": "minimalist"
     },
     {
       "active": true,
-      "id": "new-mrl05281",
-      "group": "strapless",
       "name": "White Rose Couture — Heavy Beaded Corset",
-      "categoryLabel": "New Collection • Cúp ngực",
-      "categoryLabel_en": "New Collection • Strapless",
-      "silhouette": "Cúp ngực đính kết pha lê toàn thân",
-      "silhouette_en": "Heavily beaded crystal corset strapless gown",
-      "image": "images/new2027/MRL05281.jpg",
-      "description": "Mẫu váy cúp ngực đính kết pha lê công phu bắt sáng tuyệt đẹp dưới ánh đèn studio và sảnh tiệc cưới.",
       "description_en": "Intricately hand-beaded crystal corset strapless gown engineered to shimmer under ballroom lighting.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Strapless Corset",
+        "Craftsmanship: Full-bodice hand-beaded crystals"
+      ],
+      "silhouette_en": "Heavily beaded crystal corset strapless gown",
+      "categoryLabel_en": "New Collection • Strapless",
+      "categoryLabel": "New Collection • Cúp ngực",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Cúp ngực (Strapless)",
         "Kỹ thuật: Đính kết thủ công toàn thân váy"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Strapless Corset",
-        "Craftsmanship: Full-bodice hand-beaded crystals"
-      ]
+      "silhouette": "Cúp ngực đính kết pha lê toàn thân",
+      "id": "new-mrl05281",
+      "image": "images/new2027/MRL05281.jpg",
+      "description": "Mẫu váy cúp ngực đính kết pha lê công phu bắt sáng tuyệt đẹp dưới ánh đèn studio và sảnh tiệc cưới.",
+      "group": "strapless"
     },
     {
       "active": true,
-      "id": "new-mrl05006",
-      "group": "ballgown",
       "name": "White Rose Couture — Embroidered Veil Gown",
-      "categoryLabel": "New Collection • Công chúa",
-      "categoryLabel_en": "New Collection • Ballgown",
-      "silhouette": "Váy bồng thêu hoa cổ điển & voan lửng",
-      "silhouette_en": "Classic embroidered ballgown with fingertip veil",
-      "image": "images/new2027/MRL05006.jpg",
-      "description": "Sự hòa quyện giữa họa tiết thêu hoa tinh tế trên nền váy bồng cổ điển và khăn voan lửng thanh thoát.",
       "description_en": "Classic full-skirted embroidered ballgown styled with a delicate sheer fingertip veil.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Princess Ballgown",
+        "Service: Private 1:1 Fitting"
+      ],
+      "silhouette_en": "Classic embroidered ballgown with fingertip veil",
+      "categoryLabel_en": "New Collection • Ballgown",
+      "categoryLabel": "New Collection • Công chúa",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Dáng Công Chúa (Ballgown)",
         "Dịch vụ: Private 1:1 Fitting"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Princess Ballgown",
-        "Service: Private 1:1 Fitting"
-      ]
+      "silhouette": "Váy bồng thêu hoa cổ điển & voan lửng",
+      "id": "new-mrl05006",
+      "image": "images/new2027/MRL05006.jpg",
+      "description": "Sự hòa quyện giữa họa tiết thêu hoa tinh tế trên nền váy bồng cổ điển và khăn voan lửng thanh thoát.",
+      "group": "ballgown"
     },
     {
       "active": true,
-      "id": "new-mrl04611",
-      "group": "aline",
       "name": "White Rose Couture — Square Neck Ribbon Veil",
-      "categoryLabel": "New Collection • Chữ A",
-      "categoryLabel_en": "New Collection • A-Line",
-      "silhouette": "Cổ vuông thêu hoa & voan viền ruy-băng",
-      "silhouette_en": "Square-neckline embroidered gown & ribbon-edged veil",
-      "image": "images/new2027/MRL04611.jpg",
-      "description": "Thiết kế cổ vuông thanh nhã thêu hoa nổi bật cùng khăn voan hai tầng viền ruy-băng độc đáo.",
       "description_en": "Refined square-neckline embroidered gown paired with a structured ribbon-edged double-tier veil.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Classic A-Line",
+        "Styling: Ribbon-edged double-tier veil"
+      ],
+      "silhouette_en": "Square-neckline embroidered gown & ribbon-edged veil",
+      "categoryLabel_en": "New Collection • A-Line",
+      "categoryLabel": "New Collection • Chữ A",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Dáng Chữ A (A-Line)",
         "Phụ kiện gợi ý: Voan hai tầng viền ruy-băng"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Classic A-Line",
-        "Styling: Ribbon-edged double-tier veil"
-      ]
+      "silhouette": "Cổ vuông thêu hoa & voan viền ruy-băng",
+      "id": "new-mrl04611",
+      "image": "images/new2027/MRL04611.jpg",
+      "description": "Thiết kế cổ vuông thanh nhã thêu hoa nổi bật cùng khăn voan hai tầng viền ruy-băng độc đáo.",
+      "group": "aline"
     },
     {
       "active": true,
-      "id": "new-mrl05299",
-      "group": "strapless",
       "name": "White Rose Couture — Editorial Strapless",
-      "categoryLabel": "New Collection • Cúp ngực",
-      "categoryLabel_en": "New Collection • Strapless",
-      "silhouette": "Cúp ngực thanh thoát tôn bờ vai",
-      "silhouette_en": "Editorial strapless gown highlighting collarbones",
-      "image": "images/new2027/MRL05299.jpg",
-      "description": "Thiết kế cúp ngực tối giản tôn trọn bờ vai và xương quai xanh thanh mảnh trong bộ ảnh mới của White Rose.",
       "description_en": "Graceful strapless bridal silhouette designed to highlight delicate shoulders and collarbones.",
+      "specs_en": [
+        "Collection: White Rose New Collection",
+        "Silhouette: Strapless",
+        "Service: Luxury rental & made-to-measure"
+      ],
+      "silhouette_en": "Editorial strapless gown highlighting collarbones",
+      "categoryLabel_en": "New Collection • Strapless",
+      "categoryLabel": "New Collection • Cúp ngực",
       "specs": [
         "Bộ sưu tập: White Rose New Collection",
         "Phom dáng: Cúp ngực (Strapless)",
         "Dịch vụ: Cho thuê & may đo theo số đo"
       ],
-      "specs_en": [
-        "Collection: White Rose New Collection",
-        "Silhouette: Strapless",
-        "Service: Luxury rental & made-to-measure"
-      ]
+      "silhouette": "Cúp ngực thanh thoát tôn bờ vai",
+      "id": "new-mrl05299",
+      "image": "images/new2027/MRL05299.jpg",
+      "description": "Thiết kế cúp ngực tối giản tôn trọn bờ vai và xương quai xanh thanh mảnh trong bộ ảnh mới của White Rose.",
+      "group": "strapless"
     },
     {
       "active": true,
@@ -551,16 +551,6 @@
       "image": "images/styles/minimalist-2.webp",
       "description": "Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.",
       "group": "minimalist"
-    },
-    {
-      "categoryLabel": "White Rose Collection",
-      "active": true,
-      "id": "test",
-      "group": "test",
-      "name": "qaaaaa",
-      "image": "images/styles/1.jpg",
-      "silhouette": "A",
-      "description": "assss"
     }
   ],
   "styleGroups": [
@@ -605,11 +595,6 @@
       "title_en": "Minimalist & Bridal Áo Dài",
       "subtitle": "Nét đẹp tinh giản hiện đại cùng thiết kế áo dài cưới truyền thống chỉn chu cho lễ ăn hỏi và rước dâu.",
       "subtitle_en": "Clean contemporary bridal lines alongside traditional Vietnamese bridal Áo Dài for engagement ceremonies."
-    },
-    {
-      "id": "test",
-      "title": "thử xem",
-      "subtitle": "test"
     }
   ],
   "videos": [
