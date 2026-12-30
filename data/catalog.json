@@ -553,7 +553,7 @@
       "group": "minimalist"
     },
     {
-      "active": true,
+      "active": false,
       "name": "Thử",
       "categoryLabel": "White Rose Collection",
       "specs": [],
