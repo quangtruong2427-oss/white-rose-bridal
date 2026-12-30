@@ -551,6 +551,17 @@
       "image": "images/styles/minimalist-2.webp",
       "description": "Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.",
       "group": "minimalist"
+    },
+    {
+      "active": true,
+      "name": "Thử",
+      "categoryLabel": "White Rose Collection",
+      "specs": [],
+      "silhouette": "Tất",
+      "id": "ballgown-14",
+      "image": "images/styles/untitled_artwork-1.png",
+      "description": "Thhshhj",
+      "group": "ballgown"
     }
   ],
   "styleGroups": [
