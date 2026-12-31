@@ -377,6 +377,7 @@ function applyLanguage(lang) {
   updateWishlistUI();
   if (activeModalDressId) openDressModal(activeModalDressId, true);
   requestAnimationFrame(updateGlassSliderPosition);
+  requestAnimationFrame(updateFilterGlassSlider);
 }
 
 // =========================================================================
@@ -504,12 +505,14 @@ function renderStyleNavigation() {
   const filterBar = document.getElementById('styleFilterBar');
   if (filterBar) {
     filterBar.innerHTML = [
+      `<span class="filter-glass-slider" aria-hidden="true"></span>`,
       `<button type="button" class="filter-pill ${currentStyleGroup === 'all' ? 'active' : ''}" data-style-filter="all">${t('dropdown.all')}</button>`,
       ...STYLE_GROUPS.map(
         (g) =>
           `<button type="button" class="filter-pill ${currentStyleGroup === g.id ? 'active' : ''}" data-style-filter="${g.id}">${localized(g, 'title').toUpperCase()}</button>`
       ),
     ].join('');
+    requestAnimationFrame(updateFilterGlassSlider);
   }
 }
 
@@ -762,6 +765,7 @@ function selectStyleGroup(groupId, updateUrl = true) {
     history.replaceState(null, '', nextUrl);
   }
   renderDresses();
+  requestAnimationFrame(() => updateFilterGlassSlider(updateUrl));
 }
 
 document.getElementById('styleFilterBar')?.addEventListener('click', (e) => {
@@ -1461,6 +1465,79 @@ document.querySelectorAll('[data-track-contact]').forEach((el) => {
 // THANH TAB TRƯỢT KÍNH (LIQUID GLASS SLIDING PILL)
 // =========================================================================
 let updateGlassSliderPosition = () => {};
+let updateFilterGlassSlider = () => {};
+
+function initFilterGlassSlider() {
+  const filterBar = document.getElementById('styleFilterBar');
+  if (!filterBar) return;
+  let ignoreHoverUntil = 0;
+
+  const getSlider = () => {
+    let s = filterBar.querySelector('.filter-glass-slider');
+    if (!s) {
+      s = document.createElement('span');
+      s.className = 'filter-glass-slider';
+      s.setAttribute('aria-hidden', 'true');
+      filterBar.prepend(s);
+    }
+    return s;
+  };
+
+  const moveTo = (pillEl) => {
+    const slider = getSlider();
+    if (!pillEl || !pillEl.offsetWidth) {
+      slider.style.opacity = '0';
+      return;
+    }
+    slider.style.width = `${pillEl.offsetWidth}px`;
+    slider.style.height = `${pillEl.offsetHeight}px`;
+    slider.style.transform = `translate3d(${pillEl.offsetLeft}px, ${pillEl.offsetTop}px, 0)`;
+    slider.style.opacity = '1';
+  };
+
+  updateFilterGlassSlider = (scrollIntoView = false) => {
+    const activePill = filterBar.querySelector('.filter-pill.active');
+    moveTo(activePill);
+    if (scrollIntoView && activePill && filterBar.scrollWidth > filterBar.clientWidth + 4) {
+      ignoreHoverUntil = Date.now() + 700;
+      activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+
+  filterBar.addEventListener('pointerover', (e) => {
+    if (
+      e.pointerType !== 'mouse' ||
+      Date.now() < ignoreHoverUntil ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
+    const pill = e.target.closest('.filter-pill');
+    if (pill) moveTo(pill);
+  });
+
+  filterBar.addEventListener('focusin', (e) => {
+    if (Date.now() < ignoreHoverUntil) return;
+    const pill = e.target.closest('.filter-pill');
+    if (pill) moveTo(pill);
+  });
+
+  filterBar.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') updateFilterGlassSlider(false);
+  });
+
+  filterBar.addEventListener('focusout', () => {
+    requestAnimationFrame(() => {
+      if (!filterBar.contains(document.activeElement)) {
+        updateFilterGlassSlider(false);
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => requestAnimationFrame(() => updateFilterGlassSlider(false)));
+  document.fonts?.ready?.then(() => requestAnimationFrame(() => updateFilterGlassSlider(false)));
+  requestAnimationFrame(() => updateFilterGlassSlider(false));
+}
 
 function initGlassNavSlider() {
   const nav = document.getElementById('mainNav');
@@ -1552,6 +1629,7 @@ function initGlassNavSlider() {
 async function bootstrap() {
   initAnalytics();
   initGlassNavSlider();
+  initFilterGlassSlider();
   await loadCatalog();
 
   const params = new URLSearchParams(window.location.search);
