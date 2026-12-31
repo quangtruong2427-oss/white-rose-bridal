@@ -852,12 +852,12 @@ function startHomeAutoScroll() {
   autoScrollRaf = requestAnimationFrame(step);
 }
 
-homeSliderWrap?.addEventListener('mouseenter', () => {
-  isSliderHovered = true;
+homeSliderWrap?.addEventListener('pointerenter', (e) => {
+  if (e.pointerType === 'mouse') isSliderHovered = true;
 });
 
-homeSliderWrap?.addEventListener('mouseleave', () => {
-  isSliderHovered = false;
+homeSliderWrap?.addEventListener('pointerleave', (e) => {
+  if (e.pointerType === 'mouse') isSliderHovered = false;
 });
 
 homeTrack?.addEventListener('touchstart', () => {
