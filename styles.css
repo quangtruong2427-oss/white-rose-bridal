@@ -727,11 +727,12 @@ section.tab-panel.active {
 .calla-slider-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 32px) / 3);
-  gap: 16px;
+  grid-auto-columns: calc((100% - 44px) / 3);
+  gap: 22px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  padding: 40px 22px 48px;
   scroll-behavior: auto;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -749,31 +750,76 @@ section.tab-panel.active {
   display: none;
 }
 
-.lookbook-slide {
+/* Shared Spotlight Elevation ("Nhô lên") for both Collection & Real Brides carousels */
+.lookbook-slide,
+.bride-slide {
   cursor: pointer;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 1;
+  transform: translate3d(0, 0, 0) scale(0.95);
+  opacity: 0.94;
+  transform-origin: center center;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease;
+  will-change: transform;
 }
 
-.lookbook-slide img {
+.calla-slider-track.has-spotlight .lookbook-slide:not(.is-spotlight),
+.calla-slider-track.has-spotlight .bride-slide:not(.is-spotlight) {
+  transform: translate3d(0, 8px, 0) scale(0.91);
+  opacity: 0.78;
+}
+
+.lookbook-slide.is-spotlight,
+.bride-slide.is-spotlight {
+  transform: translate3d(0, -12px, 0) scale(1.11);
+  opacity: 1;
+  z-index: 12;
+}
+
+.lookbook-media,
+.bride-slide-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 4px;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  box-shadow: 0 8px 22px rgba(24, 21, 18, 0.08);
+  transition: box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lookbook-slide:hover img {
-  transform: scale(1.04);
+.lookbook-slide.is-spotlight .lookbook-media,
+.bride-slide.is-spotlight .bride-slide-media {
+  box-shadow:
+    0 26px 56px rgba(24, 21, 18, 0.24),
+    0 8px 20px rgba(166, 124, 70, 0.16);
+}
+
+.lookbook-slide img,
+.bride-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lookbook-slide.is-spotlight img,
+.bride-slide.is-spotlight img {
+  transform: scale(1.03);
 }
 
 .lookbook-caption {
-  padding-top: 12px;
+  padding-top: 14px;
   font-family: var(--font-serif);
   font-size: 18px;
   font-weight: 600;
   letter-spacing: 0.03em;
+  transition: color 0.35s ease;
 }
 
 .lookbook-caption span {
@@ -787,12 +833,59 @@ section.tab-panel.active {
   margin-top: 2px;
 }
 
+.bride-slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 18px 16px;
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0) 0%, rgba(18, 16, 14, 0.68) 100%);
+  color: #ffffff;
+  text-align: center;
+  opacity: 0.88;
+  transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bride-slide.is-spotlight .bride-slide-caption {
+  opacity: 1;
+}
+
+.bride-slide-caption span {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(246, 232, 206, 0.92);
+  margin-bottom: 3px;
+}
+
+.bride-slide-caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.brides-slider-wrap {
+  margin-top: -20px;
+}
+
+.brides-slider-track {
+  padding: 54px 26px 56px;
+}
+
+.brides-slider-wrap .slider-arrow {
+  top: 49%;
+}
+
 .slider-arrow {
   position: absolute;
-  top: 42%;
+  top: 44%;
   transform: translateY(-50%);
   width: 54px;
   height: 54px;
+  z-index: 20;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(17, 17, 17, 0.18);
@@ -2290,7 +2383,8 @@ section.tab-panel.active {
     grid-template-columns: minmax(0, 1fr);
   }
   .calla-slider-track {
-    grid-auto-columns: calc((100% - 16px) / 2);
+    grid-auto-columns: calc((100% - 22px) / 2);
+    padding: 34px 18px 40px;
   }
   .story-grid,
   .booking-grid,
@@ -2361,7 +2455,18 @@ section.tab-panel.active {
     grid-template-columns: 1fr;
   }
   .calla-slider-track {
-    grid-auto-columns: 78%;
+    grid-auto-columns: 72%;
+    gap: 16px;
+    padding: 28px 18px 34px;
+  }
+  .lookbook-slide.is-spotlight,
+  .bride-slide.is-spotlight {
+    transform: translate3d(0, -8px, 0) scale(1.07);
+  }
+  .calla-slider-track.has-spotlight .lookbook-slide:not(.is-spotlight),
+  .calla-slider-track.has-spotlight .bride-slide:not(.is-spotlight) {
+    transform: translate3d(0, 6px, 0) scale(0.93);
+    opacity: 0.8;
   }
   .bride-photos-grid {
     grid-template-columns: repeat(2, 1fr);

@@ -458,7 +458,9 @@ function renderHomeLookbook() {
   track.innerHTML = loopList.map(
     (d) => `
     <div class="lookbook-slide" data-home-detail="${d.id}" role="button" tabindex="0">
-      <img src="${d.image}" alt="${d.name}" loading="lazy" />
+      <div class="lookbook-media">
+        <img src="${d.image}" alt="${d.name}" loading="lazy" />
+      </div>
       <div class="lookbook-caption">
         ${d.name}
         <span>${localized(d, 'categoryLabel')}</span>
@@ -466,7 +468,21 @@ function renderHomeLookbook() {
     </div>
   `
   ).join('');
-  startHomeAutoScroll();
+  if (homeCarouselController) {
+    homeCarouselController.refresh();
+  } else {
+    homeCarouselController = createSpotlightCarousel({
+      track,
+      prevBtn: document.getElementById('homeSliderPrev'),
+      nextBtn: document.getElementById('homeSliderNext'),
+      itemSelector: '.lookbook-slide',
+      speedPxPerSec: 42,
+      isModalOpen: () => Boolean(dressModal?.classList.contains('open')),
+      onSelect: (slide) => {
+        if (slide.dataset.homeDetail) openDressModal(slide.dataset.homeDetail);
+      },
+    });
+  }
 }
 
 function renderStyleNavigation() {
@@ -816,141 +832,267 @@ document.getElementById('bookWishlistBtn')?.addEventListener('click', () => {
   goToBookingWithNote(savedNames.join(', '));
 });
 
-// Home Lookbook Slider Drag, Arrows & Gentle Auto-Scroll
-const homeTrack = document.getElementById('homeCollectionTrack');
-const homeSliderWrap = homeTrack?.closest('.calla-slider-wrap');
-let isDraggingSlider = false;
-let isTouchingSlider = false;
-let isSliderHovered = false;
-let autoScrollPausedUntil = 0;
-let autoScrollRaf = null;
-let virtualScrollX = 0;
-let wasAutoScrollPaused = false;
-let touchStartX = 0;
-let touchSwipedHorizontally = false;
-let dragStartX = 0;
-let dragStartScroll = 0;
-let dragMoved = false;
+// =========================================================================
+// SPOTLIGHT AUTO-GLIDE CAROUSEL (COLLECTION 2027 & REAL BRIDES)
+// =========================================================================
+let homeCarouselController = null;
+let bridesCarouselController = null;
 
-function startHomeAutoScroll() {
-  if (!homeTrack) return;
-  virtualScrollX = homeTrack.scrollLeft || 0;
-  if (autoScrollRaf) return;
+function createSpotlightCarousel({
+  track,
+  prevBtn,
+  nextBtn,
+  itemSelector,
+  speedPxPerSec = 42,
+  isModalOpen = () => false,
+  onSelect = () => {},
+}) {
+  if (!track) return null;
+  const wrap = track.closest('.calla-slider-wrap');
+  const isTouchEnv = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-  let lastTime = performance.now();
-  const SPEED_PX_PER_SEC = 44;
+  let isDragging = false;
+  let isTouching = false;
+  let isHovered = false;
+  let autoScrollPausedUntil = 0;
+  let rafId = null;
+  let virtualScrollX = track.scrollLeft || 0;
+  let wasPaused = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchSwipedHorizontally = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let dragMoved = false;
+  let activeSpotlight = null;
+  let centerSyncTimer = null;
+  let manualSpotlightUntil = 0;
 
-  const step = (now) => {
-    const dt = Math.min(Math.max(now - lastTime, 0), 250);
-    lastTime = now;
-
-    const isModalOpen = Boolean(dressModal?.classList.contains('open'));
-    const isPaused =
-      isDraggingSlider ||
-      isTouchingSlider ||
-      isSliderHovered ||
-      isModalOpen ||
-      Date.now() < autoScrollPausedUntil;
-
-    if (isPaused) {
-      wasAutoScrollPaused = true;
+  function setSpotlight(el) {
+    if (activeSpotlight === el) return;
+    if (activeSpotlight) activeSpotlight.classList.remove('is-spotlight');
+    activeSpotlight = el || null;
+    if (activeSpotlight) {
+      activeSpotlight.classList.add('is-spotlight');
+      track.classList.add('has-spotlight');
     } else {
-      if (wasAutoScrollPaused) {
-        virtualScrollX = homeTrack.scrollLeft;
-        wasAutoScrollPaused = false;
-      }
-      const maxScroll = homeTrack.scrollWidth - homeTrack.clientWidth;
-      if (maxScroll > 4) {
-        virtualScrollX += (dt / 1000) * SPEED_PX_PER_SEC;
-        const half = homeTrack.scrollWidth / 2;
-        if (half > 0 && virtualScrollX >= half) {
-          virtualScrollX -= half;
-        }
-        homeTrack.scrollLeft = virtualScrollX;
-      }
+      track.classList.remove('has-spotlight');
     }
-    autoScrollRaf = requestAnimationFrame(step);
-  };
-  autoScrollRaf = requestAnimationFrame(step);
-}
-
-homeSliderWrap?.addEventListener('pointerenter', (e) => {
-  if (e.pointerType === 'mouse') isSliderHovered = true;
-});
-
-homeSliderWrap?.addEventListener('pointerleave', (e) => {
-  if (e.pointerType === 'mouse') isSliderHovered = false;
-});
-
-homeTrack?.addEventListener('touchstart', (e) => {
-  isTouchingSlider = true;
-  touchSwipedHorizontally = false;
-  touchStartX = e.touches[0]?.clientX || 0;
-}, { passive: true });
-
-homeTrack?.addEventListener('touchmove', (e) => {
-  const cx = e.touches[0]?.clientX || 0;
-  if (Math.abs(cx - touchStartX) > 10) {
-    touchSwipedHorizontally = true;
   }
-}, { passive: true });
 
-const onSliderTouchEnd = () => {
-  isTouchingSlider = false;
-  if (touchSwipedHorizontally) {
-    autoScrollPausedUntil = Date.now() + 900;
+  function spotlightCenterSlide() {
+    const slides = track.querySelectorAll(itemSelector);
+    if (!slides.length) return;
+    const trackRect = track.getBoundingClientRect();
+    if (!trackRect.width) return;
+    const centerX = trackRect.left + trackRect.width / 2;
+    let best = null;
+    let bestDist = Infinity;
+    slides.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      if (r.right < trackRect.left - 40 || r.left > trackRect.right + 40) return;
+      const dist = Math.abs(r.left + r.width / 2 - centerX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = s;
+      }
+    });
+    if (best) setSpotlight(best);
+  }
+
+  function startLoop() {
+    if (rafId) return;
+    let lastTime = performance.now();
+
+    const step = (now) => {
+      const dt = Math.min(Math.max(now - lastTime, 0), 250);
+      lastTime = now;
+
+      const paused =
+        isDragging ||
+        isTouching ||
+        isHovered ||
+        isModalOpen() ||
+        Date.now() < autoScrollPausedUntil;
+
+      if (paused) {
+        wasPaused = true;
+      } else {
+        if (wasPaused) {
+          virtualScrollX = track.scrollLeft;
+          wasPaused = false;
+        }
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll > 4) {
+          virtualScrollX += (dt / 1000) * speedPxPerSec;
+          const half = track.scrollWidth / 2;
+          if (half > 0 && virtualScrollX >= half) {
+            virtualScrollX -= half;
+          }
+          track.scrollLeft = virtualScrollX;
+        }
+        if (isTouchEnv() && Date.now() >= manualSpotlightUntil) {
+          spotlightCenterSlide();
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  }
+
+  // Desktop hover: lift exact hovered card & pause glide
+  track.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const slide = e.target.closest(itemSelector);
+    if (slide) {
+      isHovered = true;
+      setSpotlight(slide);
+    }
+  });
+
+  track.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || isDragging) return;
+    const slide = e.target.closest(itemSelector);
+    if (slide && slide !== activeSpotlight) {
+      isHovered = true;
+      setSpotlight(slide);
+    }
+  });
+
+  wrap?.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') isHovered = true;
+  });
+
+  wrap?.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') {
+      isHovered = false;
+      setSpotlight(null);
+    }
+  });
+
+  // Mobile / Touch: immediately lift touched card, and update center card during swipe
+  track.addEventListener('touchstart', (e) => {
+    isTouching = true;
     touchSwipedHorizontally = false;
-  }
-};
+    touchStartX = e.touches[0]?.clientX || 0;
+    touchStartY = e.touches[0]?.clientY || 0;
+    const touchedSlide = e.target.closest(itemSelector);
+    if (touchedSlide) {
+      setSpotlight(touchedSlide);
+      manualSpotlightUntil = Date.now() + 1800;
+    }
+  }, { passive: true });
 
-homeTrack?.addEventListener('touchend', onSliderTouchEnd, { passive: true });
-homeTrack?.addEventListener('touchcancel', onSliderTouchEnd, { passive: true });
+  track.addEventListener('touchmove', (e) => {
+    const cx = e.touches[0]?.clientX || 0;
+    const cy = e.touches[0]?.clientY || 0;
+    if (Math.abs(cx - touchStartX) > 10 && Math.abs(cx - touchStartX) >= Math.abs(cy - touchStartY) * 0.7) {
+      touchSwipedHorizontally = true;
+      manualSpotlightUntil = 0;
+      spotlightCenterSlide();
+    }
+  }, { passive: true });
 
-homeTrack?.addEventListener('mousedown', (e) => {
-  isDraggingSlider = true;
-  dragMoved = false;
-  dragStartX = e.pageX;
-  dragStartScroll = homeTrack.scrollLeft;
-  homeTrack.classList.add('dragging');
-});
+  const onTouchEnd = () => {
+    isTouching = false;
+    if (touchSwipedHorizontally) {
+      autoScrollPausedUntil = Date.now() + 1400;
+      touchSwipedHorizontally = false;
+      clearTimeout(centerSyncTimer);
+      centerSyncTimer = setTimeout(spotlightCenterSlide, 180);
+    } else {
+      autoScrollPausedUntil = Date.now() + 1200;
+    }
+  };
 
-window.addEventListener('mousemove', (e) => {
-  if (!isDraggingSlider || !homeTrack) return;
-  const dx = e.pageX - dragStartX;
-  if (Math.abs(dx) > 5) dragMoved = true;
-  homeTrack.scrollLeft = dragStartScroll - dx;
-});
+  track.addEventListener('touchend', onTouchEnd, { passive: true });
+  track.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
-window.addEventListener('mouseup', () => {
-  if (!isDraggingSlider || !homeTrack) return;
-  isDraggingSlider = false;
-  homeTrack.classList.remove('dragging');
-});
+  track.addEventListener('scroll', () => {
+    if ((isTouching || isTouchEnv() || Date.now() < autoScrollPausedUntil) && Date.now() >= manualSpotlightUntil) {
+      if (!isHovered) spotlightCenterSlide();
+    }
+  }, { passive: true });
 
-homeTrack?.addEventListener('click', (e) => {
-  if (dragMoved) {
+  // Desktop mouse drag
+  track.addEventListener('mousedown', (e) => {
+    isDragging = true;
     dragMoved = false;
-    return;
-  }
-  const slide = e.target.closest('[data-home-detail]');
-  if (slide) openDressModal(slide.dataset.homeDetail);
-});
+    dragStartX = e.pageX;
+    dragStartScroll = track.scrollLeft;
+    track.classList.add('dragging');
+  });
 
-document.getElementById('homeSliderPrev')?.addEventListener('click', () => {
-  if (!homeTrack) return;
-  autoScrollPausedUntil = Date.now() + 1200;
-  if (homeTrack.scrollLeft <= 10) {
-    const half = homeTrack.scrollWidth / 2;
-    if (half > 0) homeTrack.scrollLeft = half;
-  }
-  homeTrack.scrollBy({ left: -320, behavior: 'smooth' });
-});
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.pageX - dragStartX;
+    if (Math.abs(dx) > 5) dragMoved = true;
+    track.scrollLeft = dragStartScroll - dx;
+  });
 
-document.getElementById('homeSliderNext')?.addEventListener('click', () => {
-  if (!homeTrack) return;
-  autoScrollPausedUntil = Date.now() + 1200;
-  homeTrack.scrollBy({ left: 320, behavior: 'smooth' });
-});
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.classList.remove('dragging');
+  });
+
+  // Click & Keyboard activation
+  track.addEventListener('click', (e) => {
+    if (dragMoved) {
+      dragMoved = false;
+      return;
+    }
+    const slide = e.target.closest(itemSelector);
+    if (slide) {
+      setSpotlight(slide);
+      onSelect(slide);
+    }
+  });
+
+  track.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const slide = e.target.closest(itemSelector);
+    if (!slide) return;
+    e.preventDefault();
+    setSpotlight(slide);
+    onSelect(slide);
+  });
+
+  // Prev / Next arrow buttons
+  prevBtn?.addEventListener('click', () => {
+    autoScrollPausedUntil = Date.now() + 1500;
+    manualSpotlightUntil = 0;
+    if (track.scrollLeft <= 10) {
+      const half = track.scrollWidth / 2;
+      if (half > 0) track.scrollLeft = half;
+    }
+    const stepPx = Math.max(260, Math.round(track.clientWidth * 0.36));
+    track.scrollBy({ left: -stepPx, behavior: 'smooth' });
+    clearTimeout(centerSyncTimer);
+    centerSyncTimer = setTimeout(spotlightCenterSlide, 380);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    autoScrollPausedUntil = Date.now() + 1500;
+    manualSpotlightUntil = 0;
+    const stepPx = Math.max(260, Math.round(track.clientWidth * 0.36));
+    track.scrollBy({ left: stepPx, behavior: 'smooth' });
+    clearTimeout(centerSyncTimer);
+    centerSyncTimer = setTimeout(spotlightCenterSlide, 380);
+  });
+
+  function refresh() {
+    setSpotlight(null);
+    virtualScrollX = track.scrollLeft || 0;
+    if (isTouchEnv()) {
+      requestAnimationFrame(spotlightCenterSlide);
+    }
+    startLoop();
+  }
+
+  refresh();
+  return { refresh, setSpotlight, spotlightCenterSlide };
+}
 
 // Video Grid Events
 document.getElementById('videoGrid')?.addEventListener('click', (e) => {
@@ -967,7 +1109,7 @@ document.getElementById('videoGrid')?.addEventListener('click', (e) => {
   }
 });
 
-// Real Brides Photo Lightbox
+// Real Brides Photo Lightbox & Spotlight Carousel
 const photoLightbox = document.getElementById('photoLightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
@@ -988,15 +1130,37 @@ function openLightboxAt(items, index) {
   photoLightbox.setAttribute('aria-hidden', 'false');
 }
 
-document.querySelectorAll('.bride-photos-grid').forEach((grid) => {
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-lightbox]');
-    if (!btn) return;
-    const allBtns = Array.from(document.querySelectorAll('.bride-photos-grid [data-lightbox]'));
-    const items = allBtns.map((b) => ({ src: b.dataset.lightbox, caption: b.dataset.caption || '' }));
-    openLightboxAt(items, allBtns.indexOf(btn));
+(function initBridesCarousel() {
+  const track = document.getElementById('bridePhotosTrack');
+  if (!track) return;
+  const originals = Array.from(track.querySelectorAll('.bride-slide'));
+  if (!originals.length) return;
+
+  const uniqueItems = originals.map((el) => ({
+    src: el.dataset.lightbox,
+    caption: el.dataset.caption || '',
+  }));
+
+  // Duplicate slides once for seamless infinite horizontal glide
+  originals.forEach((el) => {
+    const clone = el.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
   });
-});
+
+  bridesCarouselController = createSpotlightCarousel({
+    track,
+    prevBtn: document.getElementById('bridesSliderPrev'),
+    nextBtn: document.getElementById('bridesSliderNext'),
+    itemSelector: '.bride-slide',
+    speedPxPerSec: 38,
+    isModalOpen: () => Boolean(photoLightbox?.classList.contains('open')),
+    onSelect: (slide) => {
+      const idx = Number(slide.dataset.brideIndex || 0);
+      openLightboxAt(uniqueItems, idx);
+    },
+  });
+})();
 
 document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => openLightboxAt(lightboxGallery, lightboxIndex - 1));
 document.getElementById('lightboxNextBtn')?.addEventListener('click', () => openLightboxAt(lightboxGallery, lightboxIndex + 1));
