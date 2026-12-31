@@ -726,7 +726,7 @@ section.tab-panel.active {
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 32px) / 3);
   gap: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;

@@ -454,7 +454,8 @@ async function loadCatalog() {
 function renderHomeLookbook() {
   const track = document.getElementById('homeCollectionTrack');
   if (!track || !DRESSES.length) return;
-  track.innerHTML = DRESSES.map(
+  const loopList = [...DRESSES, ...DRESSES];
+  track.innerHTML = loopList.map(
     (d) => `
     <div class="lookbook-slide" data-home-detail="${d.id}" role="button" tabindex="0">
       <img src="${d.image}" alt="${d.name}" loading="lazy" />
@@ -465,6 +466,7 @@ function renderHomeLookbook() {
     </div>
   `
   ).join('');
+  startHomeAutoScroll();
 }
 
 function renderStyleNavigation() {
@@ -814,12 +816,57 @@ document.getElementById('bookWishlistBtn')?.addEventListener('click', () => {
   goToBookingWithNote(savedNames.join(', '));
 });
 
-// Home Lookbook Slider Drag & Arrows
+// Home Lookbook Slider Drag, Arrows & Gentle Auto-Scroll
 const homeTrack = document.getElementById('homeCollectionTrack');
+const homeSliderWrap = homeTrack?.closest('.calla-slider-wrap');
 let isDraggingSlider = false;
+let isSliderHovered = false;
+let autoScrollPausedUntil = 0;
+let autoScrollRaf = null;
+let autoScrollAcc = 0;
 let dragStartX = 0;
 let dragStartScroll = 0;
 let dragMoved = false;
+
+function startHomeAutoScroll() {
+  if (!homeTrack || autoScrollRaf) return;
+  let lastTime = performance.now();
+  const step = (now) => {
+    const dt = Math.min(now - lastTime, 64);
+    lastTime = now;
+    const isModalOpen = dressModal?.classList.contains('open');
+    if (!isDraggingSlider && !isSliderHovered && !isModalOpen && Date.now() > autoScrollPausedUntil) {
+      autoScrollAcc += dt * 0.042;
+      if (autoScrollAcc >= 1) {
+        const px = Math.floor(autoScrollAcc);
+        autoScrollAcc -= px;
+        homeTrack.scrollLeft += px;
+        const half = homeTrack.scrollWidth / 2;
+        if (half > 0 && homeTrack.scrollLeft >= half) {
+          homeTrack.scrollLeft -= half;
+        }
+      }
+    }
+    autoScrollRaf = requestAnimationFrame(step);
+  };
+  autoScrollRaf = requestAnimationFrame(step);
+}
+
+homeSliderWrap?.addEventListener('mouseenter', () => {
+  isSliderHovered = true;
+});
+
+homeSliderWrap?.addEventListener('mouseleave', () => {
+  isSliderHovered = false;
+});
+
+homeTrack?.addEventListener('touchstart', () => {
+  autoScrollPausedUntil = Date.now() + 2500;
+}, { passive: true });
+
+homeTrack?.addEventListener('touchend', () => {
+  autoScrollPausedUntil = Date.now() + 1800;
+}, { passive: true });
 
 homeTrack?.addEventListener('mousedown', (e) => {
   isDraggingSlider = true;
@@ -852,11 +899,19 @@ homeTrack?.addEventListener('click', (e) => {
 });
 
 document.getElementById('homeSliderPrev')?.addEventListener('click', () => {
-  homeTrack?.scrollBy({ left: -320, behavior: 'smooth' });
+  if (!homeTrack) return;
+  autoScrollPausedUntil = Date.now() + 1200;
+  if (homeTrack.scrollLeft <= 10) {
+    const half = homeTrack.scrollWidth / 2;
+    if (half > 0) homeTrack.scrollLeft = half;
+  }
+  homeTrack.scrollBy({ left: -320, behavior: 'smooth' });
 });
 
 document.getElementById('homeSliderNext')?.addEventListener('click', () => {
-  homeTrack?.scrollBy({ left: 320, behavior: 'smooth' });
+  if (!homeTrack) return;
+  autoScrollPausedUntil = Date.now() + 1200;
+  homeTrack.scrollBy({ left: 320, behavior: 'smooth' });
 });
 
 // Video Grid Events
