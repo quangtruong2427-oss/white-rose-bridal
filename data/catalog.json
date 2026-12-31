@@ -567,43 +567,43 @@
   "styleGroups": [
     {
       "id": "ballgown",
-      "title": "Dáng Công Chúa (Ballgown)",
-      "title_en": "Princess Silhouette (Ballgown)",
+      "title": "Dáng Công Chúa",
+      "title_en": "Ballgown",
       "subtitle": "Thiết kế thân corset ôm sát kết hợp tùng váy xòe bồng bềnh lộng lẫy, tôn vòng eo và che khuyết điểm hông đùi.",
       "subtitle_en": "Sculpted corset bodice paired with a voluminous fairytale skirt, accentuating the waist with timeless grandeur."
     },
     {
       "id": "aline",
-      "title": "Dáng Chữ A (A-Line)",
-      "title_en": "Classic A-Line",
+      "title": "Dáng Chữ A",
+      "title_en": "A-Line",
       "subtitle": "Phom dáng xòe nhẹ tự nhiên từ eo xuống chân, tôn chiều cao và mang lại sự thanh thoát, dễ di chuyển.",
       "subtitle_en": "Gracefully flared from the waist down, elongating the silhouette for effortless movement all day."
     },
     {
       "id": "mermaid",
-      "title": "Dáng Đuôi Cá / Ôm Dáng (Mermaid & Sheath)",
+      "title": "Dáng Đuôi Cá",
       "title_en": "Mermaid & Sheath",
       "subtitle": "Ôm sát đường cong cơ thể quyến rũ với chất liệu lụa satin cao cấp và kỹ thuật xếp ly tinh xảo.",
       "subtitle_en": "Figure-hugging contours crafted in luminous silk satin with couture draping and hand-pleated corsetry."
     },
     {
       "id": "strapless",
-      "title": "Cúp Ngực & Trễ Vai (Strapless & Off-Shoulder)",
+      "title": "Cúp Ngực & Trễ Vai",
       "title_en": "Strapless & Off-Shoulder",
       "subtitle": "Khoe trọn bờ vai thanh mảnh và xương quai xanh gợi cảm với phần corset dựng gọng chuẩn xác.",
       "subtitle_en": "Highlights delicate collarbones and shoulders with precision-boned corsetry for secure, romantic elegance."
     },
     {
       "id": "highneck",
-      "title": "Cổ Cao & Tay Dài Ren (Royal High-Neck)",
-      "title_en": "Royal High-Neck & Lace Sleeves",
+      "title": "Cổ Cao & Tay Dài",
+      "title_en": "High-Neck & Lace",
       "subtitle": "Vẻ đẹp kín đáo, quyền quý với ren hoa nổi trên nền lưới tàng hình, phù hợp lễ gia tiên và tiệc sang trọng.",
       "subtitle_en": "Regal modesty featuring botanical French lace over illusion tulle, ideal for formal ceremonies."
     },
     {
       "id": "minimalist",
-      "title": "Tối Giản & Áo Dài Cưới (Minimalist & Áo Dài)",
-      "title_en": "Minimalist & Bridal Áo Dài",
+      "title": "Tối Giản & Áo Dài",
+      "title_en": "Minimalist & Áo Dài",
       "subtitle": "Nét đẹp tinh giản hiện đại cùng thiết kế áo dài cưới truyền thống chỉn chu cho lễ ăn hỏi và rước dâu.",
       "subtitle_en": "Clean contemporary bridal lines alongside traditional Vietnamese bridal Áo Dài for engagement ceremonies."
     }
