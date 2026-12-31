@@ -1347,6 +1347,10 @@ section.tab-panel.active {
   gap: 16px;
 }
 
+.bride-photos-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .bride-photo-item {
   border: 1px solid var(--border);
   padding: 0;
@@ -2363,7 +2367,8 @@ section.tab-panel.active {
   .calla-slider-track {
     grid-auto-columns: 78%;
   }
-  .bride-photos-grid {
+  .bride-photos-grid,
+  .bride-photos-grid.cols-3 {
     grid-template-columns: repeat(2, 1fr);
   }
   .bride-photo-item.featured {

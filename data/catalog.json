@@ -436,6 +436,328 @@
       "image": "images/styles/minimalist-2.webp",
       "description": "Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.",
       "group": "minimalist"
+    },
+    {
+      "active": true,
+      "id": "mermaid-3",
+      "group": "mermaid",
+      "name": "Moon Whisper — Đuôi Cá Phủ Ren",
+      "categoryLabel": "White Rose Couture • Đuôi cá",
+      "categoryLabel_en": "White Rose Couture • Mermaid",
+      "silhouette": "Đuôi cá phủ ren cúp ngực tim & voan dài",
+      "silhouette_en": "Sweetheart French lace mermaid gown with cathedral veil",
+      "image": "images/styles/mermaid-3.jpg",
+      "description": "Thiết kế váy cưới đuôi cá phủ ren mềm mại ôm khéo đường cong, cúp ngực tim tôn dáng kết hợp voan dài điểm ren tinh xảo buông rơi dịu dàng, sang trọng.",
+      "description_en": "A romantic fine-lace mermaid gown featuring a sculpted sweetheart bodice and a sweeping lace-trimmed cathedral veil.",
+      "specs": [
+        "Phom dáng: Dáng Đuôi Cá",
+        "Chất liệu: Ren cao cấp & voan tulle viền ren",
+        "Dịch vụ: Private 1:1 Fitting & may đo theo số đo"
+      ],
+      "specs_en": [
+        "Silhouette: Mermaid",
+        "Fabric: Fine French lace & lace-trimmed veil",
+        "Service: Private 1:1 Fitting & made-to-measure"
+      ]
+    },
+    {
+      "active": true,
+      "id": "mermaid-4",
+      "group": "mermaid",
+      "name": "Trumpet Ren Xuyên Thấu Đính Đá",
+      "categoryLabel": "White Rose Couture • Đuôi cá",
+      "categoryLabel_en": "White Rose Couture • Mermaid",
+      "silhouette": "Đuôi cá trumpet xẻ tà ren đính pha lê",
+      "silhouette_en": "Sculpted trumpet silhouette with crystal sheer lace slit",
+      "image": "images/styles/mermaid-4.jpg",
+      "description": "Váy cưới dáng trumpet ôm sát tôn đường cong quyến rũ, điểm xuyết tà ren xuyên thấu đính đá một bên chân cùng thân ngực và tay áo lưới đính kết tinh xảo.",
+      "description_en": "A dramatic trumpet silhouette accented with a crystal-beaded illusion leg slit and matching sheer beaded sleeves.",
+      "specs": [
+        "Phom dáng: Dáng Đuôi Cá",
+        "Chất liệu: Lụa satin cao cấp & lưới pha lê",
+        "Dịch vụ: Private 1:1 Fitting & may đo riêng"
+      ],
+      "specs_en": [
+        "Silhouette: Trumpet / Mermaid",
+        "Fabric: Structured satin & crystal illusion tulle",
+        "Service: Private 1:1 Fitting & bespoke tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "mermaid-5",
+      "group": "mermaid",
+      "name": "Mikado Đuôi Cá Xẻ Tà Nơ Lưng",
+      "categoryLabel": "White Rose Elegant • Đuôi cá",
+      "categoryLabel_en": "White Rose Elegant • Mermaid",
+      "silhouette": "Cúp ngực Mikado dựng khung corset xẻ tà",
+      "silhouette_en": "Architectural Mikado corset mermaid with high slit & back bow",
+      "image": "images/styles/mermaid-5.jpg",
+      "description": "Chất liệu Mikado cao cấp dựng khung xương thân trên ôm sát sắc sảo, kết hợp đường xẻ tà khoe đôi chân thon dài và điểm nhấn nơ lưng thanh lịch.",
+      "description_en": "Crafted in luminous Mikado with precision boned corsetry, an elongated front slit, and a sculptural back bow.",
+      "specs": [
+        "Phom dáng: Dáng Đuôi Cá",
+        "Chất liệu: Lụa Mikado cao cấp đứng phom",
+        "Dịch vụ: Thuê váy cao cấp & may đo theo số đo"
+      ],
+      "specs_en": [
+        "Silhouette: Mermaid",
+        "Fabric: Structured luxury Mikado silk",
+        "Service: Luxury rental & made-to-measure"
+      ]
+    },
+    {
+      "active": true,
+      "id": "mermaid-6",
+      "group": "mermaid",
+      "name": "Đuôi Cá Trễ Vai Đính Đá Cổ Điển",
+      "categoryLabel": "White Rose Couture • Đuôi cá",
+      "categoryLabel_en": "White Rose Couture • Mermaid",
+      "silhouette": "Đuôi cá trễ vai đính kết pha lê toàn thân",
+      "silhouette_en": "Off-shoulder crystal-embellished couture mermaid gown",
+      "image": "images/styles/mermaid-6.jpg",
+      "description": "Mẫu váy cưới đuôi cá trễ vai đính đá lấp lánh toàn thân, tôn trọn ba vòng chuẩn mực và bờ vai thanh mảnh theo phong cách quý tộc Pháp.",
+      "description_en": "An off-shoulder French couture mermaid gown shimmering with all-over hand-sewn crystal beadwork.",
+      "specs": [
+        "Phom dáng: Dáng Đuôi Cá",
+        "Kỹ thuật: Đính kết pha lê thủ công bắt sáng",
+        "Dịch vụ: Private 1:1 Fitting tại 398 Xã Đàn"
+      ],
+      "specs_en": [
+        "Silhouette: Off-Shoulder Mermaid",
+        "Craftsmanship: Hand-beaded shimmering crystals",
+        "Service: Private 1:1 Fitting in Hanoi"
+      ]
+    },
+    {
+      "active": true,
+      "id": "mermaid-7",
+      "group": "mermaid",
+      "name": "Đuôi Cá Lụa Trễ Vai Xếp Ly Eo",
+      "categoryLabel": "White Rose Elegant • Đuôi cá",
+      "categoryLabel_en": "White Rose Elegant • Mermaid",
+      "silhouette": "Đuôi cá lụa trễ vai xếp ly chéo eo xẻ tà",
+      "silhouette_en": "Draped off-shoulder silk mermaid with sculpted waist pleats",
+      "image": "images/styles/mermaid-7.jpg",
+      "description": "Phom dáng đuôi cá cách tân với phần cúp ngực kèm trễ vai mềm mại, chi tiết xếp ly chéo tinh tế ở eo tôn vòng eo con kiến cùng đường xẻ tà quyến rũ.",
+      "description_en": "Modern sculpted silk mermaid featuring softly draped off-shoulder sleeves, waist-cinching pleats, and a refined slit.",
+      "specs": [
+        "Phom dáng: Dáng Đuôi Cá",
+        "Chất liệu: Lụa satin nhập khẩu rủ mềm",
+        "Dịch vụ: Cho thuê & may đo theo số đo"
+      ],
+      "specs_en": [
+        "Silhouette: Mermaid",
+        "Fabric: Imported fluid silk satin",
+        "Service: Luxury rental & custom tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "aodai-2",
+      "group": "minimalist",
+      "name": "Áo Dài Cưới Haute Couture Hoa 3D",
+      "categoryLabel": "White Rose Bridal • Áo Dài Cưới",
+      "categoryLabel_en": "White Rose Bridal • Bridal Áo Dài",
+      "silhouette": "Áo dài cưới trắng cổ V tay dài đính hoa 3D",
+      "silhouette_en": "Ivory V-neck couture bridal Áo Dài with 3D floral appliqués",
+      "image": "images/styles/aodai-2.jpg",
+      "description": "Thiết kế áo dài cưới sắc trắng tinh khôi cổ V thanh thoát, đính kết hoa nổi 3D và ngọc trai thủ công mang lại vẻ đẹp dịu dàng, sang trọng trong lễ ăn hỏi.",
+      "description_en": "An ethereal white Haute Couture Vietnamese bridal Áo Dài featuring a flattering V-neckline and handcrafted 3D floral embellishments.",
+      "specs": [
+        "Dòng thiết kế: Áo Dài Cưới White Rose",
+        "Kỹ thuật: Đính kết hoa 3D thủ công tinh xảo",
+        "Dịch vụ: Cho thuê & may đo theo số đo"
+      ],
+      "specs_en": [
+        "Line: White Rose Bridal Áo Dài",
+        "Craftsmanship: Hand-applied 3D botanical florals",
+        "Service: Rental & custom made-to-measure"
+      ]
+    },
+    {
+      "active": true,
+      "id": "aline-4",
+      "group": "aline",
+      "name": "Chữ A Cúp Ngực Ren Hoa Nổi 3D",
+      "categoryLabel": "White Rose Couture • Chữ A",
+      "categoryLabel_en": "White Rose Couture • A-Line",
+      "silhouette": "Chữ A cúp ngực đính ren hoa nổi 3D toàn thân",
+      "silhouette_en": "Strapless 3D botanical floral lace A-line gown",
+      "image": "images/styles/aline-4.jpg",
+      "description": "Thiết kế dáng chữ A cúp ngực nhẹ nhàng phủ ren hoa nổi 3D lãng mạn, phối cùng khăn voan cài đầu thanh thoát cho nét đẹp thuần khiết và bay bổng.",
+      "description_en": "A dreamy strapless A-line gown veiled in delicate 3D botanical lace petals, styled with an airy tulle veil.",
+      "specs": [
+        "Phom dáng: Dáng Chữ A",
+        "Chất liệu: Ren hoa nổi 3D & voan tulle cao cấp",
+        "Dịch vụ: Private 1:1 Fitting & may đo riêng"
+      ],
+      "specs_en": [
+        "Silhouette: A-Line",
+        "Fabric: 3D floral lace & fine tulle",
+        "Service: Private 1:1 Fitting & bespoke tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "aline-5",
+      "group": "aline",
+      "name": "Chữ A Đính Ngọc Trai & Găng Voan",
+      "categoryLabel": "White Rose Runway • Chữ A",
+      "categoryLabel_en": "White Rose Runway • A-Line",
+      "silhouette": "Chữ A cúp ngực đính ngọc trai phối găng voan",
+      "silhouette_en": "Pearl-and-crystal strapless A-line with sheer tulle gloves",
+      "image": "images/styles/aline-5.jpg",
+      "description": "Thiết kế trình diễn nổi bật với phom chữ A cúp ngực đính ngọc trai và pha lê bắt sáng, kết hợp găng tay voan lưới xuyên thấu mềm mại.",
+      "description_en": "A runway highlight featuring a pearl-and-crystal embellished strapless A-line skirt paired with delicate sheer gloves.",
+      "specs": [
+        "Phom dáng: Dáng Chữ A",
+        "Kỹ thuật: Đính kết ngọc trai & pha lê thủ công",
+        "Dịch vụ: Thuê váy cao cấp & may đo riêng"
+      ],
+      "specs_en": [
+        "Silhouette: A-Line",
+        "Craftsmanship: Hand-sewn pearls & crystals",
+        "Service: Luxury rental & bespoke tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "ballgown-4",
+      "group": "ballgown",
+      "name": "Công Chúa Corset Pha Lê Bồng Bềnh",
+      "categoryLabel": "White Rose Runway • Công chúa",
+      "categoryLabel_en": "White Rose Runway • Ballgown",
+      "silhouette": "Cúp ngực tim corset pha lê & tùng voan nhiều tầng",
+      "silhouette_en": "Sweetheart crystal corset ballgown with multi-tier tulle skirt",
+      "image": "images/styles/ballgown-4.jpg",
+      "description": "Mẫu váy công chúa cúp ngực trái tim dựng thân corset đính đá bạc lấp lánh cùng chân váy voan nhiều tầng bồng bềnh tỏa sáng trên lễ đường.",
+      "description_en": "A radiant sweetheart corset ballgown encrusted with silver crystals above a cloud-like layered tulle skirt.",
+      "specs": [
+        "Phom dáng: Dáng Công Chúa",
+        "Chất liệu: Voan tulle cao cấp & pha lê ánh bạc",
+        "Dịch vụ: Private 1:1 Fitting & may đo theo số đo"
+      ],
+      "specs_en": [
+        "Silhouette: Princess Ballgown",
+        "Fabric: Layered fine tulle & silver crystals",
+        "Service: Private 1:1 Fitting & made-to-measure"
+      ]
+    },
+    {
+      "active": true,
+      "id": "ballgown-5",
+      "group": "ballgown",
+      "name": "Công Chúa Ren Hoa Trắng & Găng Ren",
+      "categoryLabel": "White Rose Runway • Công chúa",
+      "categoryLabel_en": "White Rose Runway • Ballgown",
+      "silhouette": "Công chúa cúp ngực phủ ren hoa phối găng ren",
+      "silhouette_en": "Floral lace couture ballgown with matching sheer lace gloves",
+      "image": "images/styles/ballgown-5.jpg",
+      "description": "Váy công chúa cúp ngực phủ họa tiết ren hoa trắng nổi bật trên tùng xòe lớn, hoàn thiện cùng đôi găng tay ren xuyên thấu đồng bộ đầy kiêu sa.",
+      "description_en": "An opulent strapless ballgown patterned in white botanical lace, paired with matching sheer opera lace gloves.",
+      "specs": [
+        "Phom dáng: Dáng Công Chúa",
+        "Phụ kiện đồng bộ: Găng tay ren xuyên thấu",
+        "Dịch vụ: Thuê váy cao cấp & may đo riêng"
+      ],
+      "specs_en": [
+        "Silhouette: Princess Ballgown",
+        "Styling: Matching sheer floral lace gloves",
+        "Service: Luxury rental & custom tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "ballgown-6",
+      "group": "ballgown",
+      "name": "Công Chúa Hoàng Gia Áo Choàng Pha Lê",
+      "categoryLabel": "White Rose Limited • Công chúa",
+      "categoryLabel_en": "White Rose Limited • Ballgown",
+      "silhouette": "Công chúa tùng rộng phối áo choàng lưới đính đá",
+      "silhouette_en": "Royal crystal-embellished ballgown with shimmering tulle cape",
+      "image": "images/styles/ballgown-6.jpg",
+      "description": "Thiết kế hoàng gia dáng xòe rộng đính đá cầu kỳ toàn thân, tạo dấu ấn vương giả với phần áo choàng voan lưới đính pha lê lộng lẫy.",
+      "description_en": "A regal full-skirted couture ballgown elevated by a sweeping crystal-dusted illusion bridal cape.",
+      "specs": [
+        "Phom dáng: Dáng Công Chúa",
+        "Điểm nhấn: Áo choàng lưới đính pha lê tháo rời",
+        "Dịch vụ: Private 1:1 Fitting & may đo cao cấp"
+      ],
+      "specs_en": [
+        "Silhouette: Royal Ballgown",
+        "Detail: Detachable crystal-beaded bridal cape",
+        "Service: Private 1:1 Fitting & haute couture tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "strapless-4",
+      "group": "strapless",
+      "name": "Cúp Ngực Mắt Mèo Thêu Ren Bạc",
+      "categoryLabel": "White Rose Runway • Cúp ngực",
+      "categoryLabel_en": "White Rose Runway • Strapless",
+      "silhouette": "Cúp ngực mắt mèo thêu ren ánh bạc & voan dài",
+      "silhouette_en": "Cat-eye strapless silhouette with metallic silver lace embroidery",
+      "image": "images/styles/strapless-4.jpg",
+      "description": "Thiết kế cúp ngực mắt mèo dựng phom sắc nét, thêu ren ánh bạc bắt sáng tinh tế toàn thân váy kết hợp khăn voan dài thanh lịch.",
+      "description_en": "A refined cat-eye strapless gown lavished with metallic silver lace embroidery and a graceful sheer veil.",
+      "specs": [
+        "Phom dáng: Cúp Ngực & Trễ Vai",
+        "Kỹ thuật: Dựng phom corset mắt mèo & thêu ren bạc",
+        "Dịch vụ: Thuê váy cao cấp & may đo theo số đo"
+      ],
+      "specs_en": [
+        "Silhouette: Cat-Eye Strapless",
+        "Craftsmanship: Sculpted boning & silver lace embroidery",
+        "Service: Luxury rental & made-to-measure"
+      ]
+    },
+    {
+      "active": true,
+      "id": "strapless-5",
+      "group": "strapless",
+      "name": "Trễ Vai Ren Hoa Dáng Bồng Cổ Điển",
+      "categoryLabel": "White Rose Runway • Trễ vai",
+      "categoryLabel_en": "White Rose Runway • Off-Shoulder",
+      "silhouette": "Trễ vai cúp ngực corset dựng gọng tùng ren hoa",
+      "silhouette_en": "Classic off-shoulder corseted ballgown in white floral lace",
+      "image": "images/styles/strapless-5.jpg",
+      "description": "Váy cưới trễ vai cúp ngực corset dựng gọng tôn vòng eo thon gọn, kết hợp chân váy voan trắng bồng bềnh phủ ren hoa cổ điển ngọt ngào.",
+      "description_en": "A romantic off-shoulder gown combining precision corset boning with a voluminous white floral-lace skirt.",
+      "specs": [
+        "Phom dáng: Cúp Ngực & Trễ Vai",
+        "Chất liệu: Ren hoa trắng & tulle bồng nhập khẩu",
+        "Dịch vụ: Private 1:1 Fitting & may đo riêng"
+      ],
+      "specs_en": [
+        "Silhouette: Off-Shoulder",
+        "Fabric: White floral lace & airy imported tulle",
+        "Service: Private 1:1 Fitting & custom tailoring"
+      ]
+    },
+    {
+      "active": true,
+      "id": "highneck-4",
+      "group": "highneck",
+      "name": "Tay Dài Ren Pha Lê Tầng Peplum",
+      "categoryLabel": "White Rose Limited • Tay dài",
+      "categoryLabel_en": "White Rose Limited • Long Sleeves",
+      "silhouette": "Tay dài xuyên thấu đính pha lê xếp tầng peplum",
+      "silhouette_en": "Sheer crystal-beaded long-sleeve gown with sculptural peplum",
+      "image": "images/styles/highneck-4.jpg",
+      "description": "Thiết kế tay dài xuyên thấu đính kết ren pha lê cầu kỳ, nổi bật với chi tiết xếp tầng peplum cổ điển mang khí chất hoàng gia sang trọng.",
+      "description_en": "An aristocratic long-sleeve illusion gown heavily beaded with couture lace and accented with a structured peplum waist.",
+      "specs": [
+        "Phom dáng: Cổ Cao & Tay Dài",
+        "Kỹ thuật: Tay lưới tàng hình & xếp tầng peplum",
+        "Dịch vụ: Private 1:1 Fitting & may đo cao cấp"
+      ],
+      "specs_en": [
+        "Silhouette: Illusion Long Sleeves",
+        "Detail: Sheer beaded sleeves & royal peplum skirt",
+        "Service: Private 1:1 Fitting & bespoke couture"
+      ]
     }
   ],
   "styleGroups": [

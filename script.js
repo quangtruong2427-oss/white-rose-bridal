@@ -78,6 +78,8 @@ const TRANSLATIONS = {
     'brides.q3Author': 'Khách hàng Quốc tế',
     'brides.galleryTag': 'KHOẢNH KHẮC NGÀY TRỌNG ĐẠI',
     'brides.galleryTitle': 'Cô dâu Việt Hà trong thiết kế Signature Dress',
+    'brides.gallery2Tag': 'ALBUM CÔ DÂU THỰC TẾ',
+    'brides.gallery2Title': 'Khoảnh khắc hạnh phúc của các nàng dâu White Rose',
     'brides.seeMoreFb': 'Xem thêm trên Facebook ↗',
     'booking.tag': 'ĐẶT LỊCH HẸN THỬ VÁY',
     'booking.title': 'Bắt đầu hành trình tìm kiếm chiếc váy trong mơ',
@@ -234,6 +236,8 @@ const TRANSLATIONS = {
     'brides.q3Author': 'International Bride',
     'brides.galleryTag': 'WEDDING DAY MOMENTS',
     'brides.galleryTitle': 'Bride Việt Hà in our Signature Dress',
+    'brides.gallery2Tag': 'REAL BRIDES ALBUM',
+    'brides.gallery2Title': 'Cherished Wedding Moments of White Rose Brides',
     'brides.seeMoreFb': 'See more on Facebook ↗',
     'booking.tag': 'PRIVATE FITTING APPOINTMENT',
     'booking.title': 'Begin the journey to your dream wedding dress',
@@ -988,12 +992,14 @@ function openLightboxAt(items, index) {
   photoLightbox.setAttribute('aria-hidden', 'false');
 }
 
-document.getElementById('bridePhotosGrid')?.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-lightbox]');
-  if (!btn) return;
-  const allBtns = Array.from(document.querySelectorAll('#bridePhotosGrid [data-lightbox]'));
-  const items = allBtns.map((b) => ({ src: b.dataset.lightbox, caption: b.dataset.caption || '' }));
-  openLightboxAt(items, allBtns.indexOf(btn));
+document.querySelectorAll('.bride-photos-grid').forEach((grid) => {
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-lightbox]');
+    if (!btn) return;
+    const allBtns = Array.from(document.querySelectorAll('.bride-photos-grid [data-lightbox]'));
+    const items = allBtns.map((b) => ({ src: b.dataset.lightbox, caption: b.dataset.caption || '' }));
+    openLightboxAt(items, allBtns.indexOf(btn));
+  });
 });
 
 document.getElementById('lightboxPrevBtn')?.addEventListener('click', () => openLightboxAt(lightboxGallery, lightboxIndex - 1));
