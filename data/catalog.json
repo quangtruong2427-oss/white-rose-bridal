@@ -186,29 +186,6 @@
     },
     {
       "active": true,
-      "name": "Ballgown Crystal Off-Shoulder",
-      "description_en": "An off-shoulder fairytale ballgown hand-embellished with sparkling crystals to flatter the shoulders and waist.",
-      "specs_en": [
-        "Silhouette: Ballgown",
-        "Fabric: Imported fine tulle & hand-beaded crystals",
-        "Service: Luxury rental or bespoke made-to-measure"
-      ],
-      "silhouette_en": "Off-shoulder crystal-embellished voluminous gown",
-      "categoryLabel_en": "Ballgown • Princess",
-      "categoryLabel": "Ballgown • Công chúa",
-      "specs": [
-        "Phom dáng: Dáng Công Chúa (Ballgown)",
-        "Chất liệu: Voan tulle cao cấp & pha lê đính tay",
-        "Dịch vụ: Thuê váy hoặc may đo theo số đo"
-      ],
-      "silhouette": "Tùng bồng đính đá lấp lánh trễ vai",
-      "id": "ballgown-1",
-      "image": "images/styles/ballgown-1.webp",
-      "description": "Váy cưới công chúa tùng bồng đính đá pha lê lấp lánh trễ vai, tôn lên bờ vai thanh mảnh và vòng eo thon gọn.",
-      "group": "ballgown"
-    },
-    {
-      "active": true,
       "name": "Ballgown 3D Floral Lace",
       "description_en": "A romantic fairytale ballgown adorned with delicate 3D floral lace appliqués for a dreamy bridal presence.",
       "specs_en": [
@@ -228,29 +205,6 @@
       "id": "ballgown-2",
       "image": "images/styles/ballgown-2.webp",
       "description": "Thiết kế tùng bồng cổ tích với họa tiết hoa ren nổi 3D tinh xảo, mang lại vẻ đẹp ngọt ngào và lãng mạn.",
-      "group": "ballgown"
-    },
-    {
-      "active": true,
-      "name": "Signature Pastel Ballgown",
-      "description_en": "A signature luminous ballgown designed to shimmer effortlessly under grand ballroom lighting.",
-      "specs_en": [
-        "Silhouette: Ballgown",
-        "Craftsmanship: Intricate hand-beaded couture bodice",
-        "Service: Luxury rental & bespoke tailoring"
-      ],
-      "silhouette_en": "Radiant stage-ready pastel ballgown",
-      "categoryLabel_en": "Signature Dress • Ballgown",
-      "categoryLabel": "Signature Dress • Ballgown",
-      "specs": [
-        "Phom dáng: Dáng Công Chúa (Ballgown)",
-        "Kỹ thuật: Đính kết thủ công tỉ mỉ nơi thân váy",
-        "Dịch vụ: Thuê váy cao cấp & may đo riêng"
-      ],
-      "silhouette": "Tùng bồng lộng lẫy sân khấu tiệc cưới",
-      "id": "ballgown-3",
-      "image": "images/styles/ballgown-3.webp",
-      "description": "Thiết kế tùng bồng bắt sáng rực rỡ trên sân khấu tiệc cưới, được các cô dâu White Rose yêu thích.",
       "group": "ballgown"
     },
     {
@@ -346,30 +300,7 @@
       "group": "mermaid"
     },
     {
-      "active": true,
-      "name": "Sheath Satin Bow Split",
-      "description_en": "Modern silk sheath featuring a graceful high slit and sculptural sweetheart bow for chic sophistication.",
-      "specs_en": [
-        "Silhouette: Fitted Sheath with Slit",
-        "Fabric: Luminous fluid silk satin",
-        "Ideal for: Reception & editorial pre-wedding shoots"
-      ],
-      "silhouette_en": "Sleek slit silk sheath with architectural bow bodice",
-      "categoryLabel_en": "Mermaid & Sheath",
-      "categoryLabel": "Mermaid & Sheath",
-      "specs": [
-        "Phom dáng: Ôm Dáng / Xẻ tà",
-        "Chất liệu: Lụa mềm cao cấp",
-        "Phù hợp: Tiệc chính & chụp ảnh cưới"
-      ],
-      "silhouette": "Lụa ôm dáng xẻ tà cúp ngực đính nơ",
-      "id": "mermaid-2",
-      "image": "images/styles/mermaid-2.webp",
-      "description": "Váy cưới lụa ôm dáng xẻ tà tinh tế kết hợp cúp ngực đính nơ hiện đại, vừa quyến rũ vừa thanh lịch.",
-      "group": "mermaid"
-    },
-    {
-      "active": true,
+      "active": false,
       "name": "Off-Shoulder Lace Dream",
       "description_en": "A dreamy off-shoulder princess gown draped in French lace and cloud-soft tulle.",
       "specs_en": [
@@ -389,29 +320,6 @@
       "id": "strapless-1",
       "image": "images/styles/strapless-1.webp",
       "description": "Thiết kế trễ vai công chúa đính ren bồng bềnh trong bộ ảnh Có hẹn với Thanh Xuân của White Rose Bridal.",
-      "group": "strapless"
-    },
-    {
-      "active": true,
-      "name": "Off-Shoulder Tiered Satin",
-      "description_en": "Statement off-shoulder satin design with cascading tiered skirt layers that sway gracefully with every step.",
-      "specs_en": [
-        "Silhouette: Tiered Off-Shoulder",
-        "Fabric: Imported luxury satin",
-        "Service: Private 1:1 Fitting & Worldwide Shipping"
-      ],
-      "silhouette_en": "Tiered off-shoulder couture satin gown",
-      "categoryLabel_en": "Strapless & Off-Shoulder",
-      "categoryLabel": "Strapless & Off-Shoulder",
-      "specs": [
-        "Phom dáng: Trễ vai xếp tầng",
-        "Chất liệu: Satin nhập khẩu cao cấp",
-        "Dịch vụ: Private 1:1 Fitting"
-      ],
-      "silhouette": "Lụa satin trễ vai xếp tầng bồng bềnh",
-      "id": "strapless-2",
-      "image": "images/styles/strapless-2.webp",
-      "description": "Váy cưới lụa satin trễ vai với phần chân váy xếp tầng bồng bềnh tạo chuyển động mềm mại theo từng bước đi.",
       "group": "strapless"
     },
     {
@@ -485,29 +393,6 @@
     },
     {
       "active": true,
-      "name": "Royal Lace Pleated Skirt",
-      "description_en": "An aristocratic union of high-neck couture lace and a classic box-pleated silk skirt.",
-      "specs_en": [
-        "Silhouette: Royal High-Neck",
-        "Fabric: Couture lace & pleated silk",
-        "Service: Private 1:1 Fitting & Bespoke"
-      ],
-      "silhouette_en": "Royal lace high-neck bodice with pleated silk skirt",
-      "categoryLabel_en": "High-Neck & Lace Sleeves",
-      "categoryLabel": "High-Neck & Lace Sleeves",
-      "specs": [
-        "Phom dáng: Cổ cao tay dài",
-        "Chất liệu: Ren cao cấp & lụa xếp ly",
-        "Dịch vụ: Private 1:1 Fitting"
-      ],
-      "silhouette": "Cổ cao tay dài ren phối tùng lụa xếp ly",
-      "id": "highneck-3",
-      "image": "images/styles/highneck-3.webp",
-      "description": "Sự kết hợp sang trọng giữa phần thân ren cổ cao tay dài và tùng lụa xếp ly bồng bềnh cổ điển.",
-      "group": "highneck"
-    },
-    {
-      "active": true,
       "name": "Áo Dài Cưới Truyền Thống",
       "description_en": "A refined crimson silk bridal Áo Dài tailored to honor Vietnamese engagement and tea ceremonies.",
       "specs_en": [
@@ -551,17 +436,6 @@
       "image": "images/styles/minimalist-2.webp",
       "description": "Váy cưới lụa tối giản hai dây dáng chữ A thanh lịch, tôn khí chất hiện đại và vẻ đẹp tự nhiên của cô dâu.",
       "group": "minimalist"
-    },
-    {
-      "active": false,
-      "name": "Thử",
-      "categoryLabel": "White Rose Collection",
-      "specs": [],
-      "silhouette": "Tất",
-      "id": "ballgown-14",
-      "image": "images/styles/untitled_artwork-1.png",
-      "description": "Thhshhj",
-      "group": "ballgown"
     }
   ],
   "styleGroups": [
