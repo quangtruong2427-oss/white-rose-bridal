@@ -376,6 +376,7 @@ function applyLanguage(lang) {
   renderVideos();
   updateWishlistUI();
   if (activeModalDressId) openDressModal(activeModalDressId, true);
+  requestAnimationFrame(updateGlassSliderPosition);
 }
 
 // =========================================================================
@@ -1198,10 +1199,100 @@ document.querySelectorAll('[data-track-contact]').forEach((el) => {
 });
 
 // =========================================================================
+// THANH TAB TRƯỢT KÍNH (LIQUID GLASS SLIDING PILL)
+// =========================================================================
+let updateGlassSliderPosition = () => {};
+
+function initGlassNavSlider() {
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+
+  let slider = nav.querySelector('.nav-glass-slider');
+  if (!slider) {
+    slider = document.createElement('span');
+    slider.className = 'nav-glass-slider';
+    slider.setAttribute('aria-hidden', 'true');
+    nav.prepend(slider);
+  }
+
+  function moveTo(tabEl) {
+    if (!tabEl || window.innerWidth <= 1060) {
+      slider.style.opacity = '0';
+      return;
+    }
+    const navRect = nav.getBoundingClientRect();
+    const tabRect = tabEl.getBoundingClientRect();
+    if (!tabRect.width) return;
+    slider.style.width = `${tabRect.width}px`;
+    slider.style.transform = `translateX(${tabRect.left - navRect.left}px)`;
+    slider.style.opacity = '1';
+  }
+
+  updateGlassSliderPosition = () => {
+    const activeTab = nav.querySelector('.nav-tab.active');
+    moveTo(activeTab);
+  };
+
+  nav.querySelectorAll('.nav-tab').forEach((tab) => {
+    tab.addEventListener('mouseenter', () => moveTo(tab));
+    tab.addEventListener('focus', () => moveTo(tab));
+  });
+
+  nav.addEventListener('mouseleave', () => updateGlassSliderPosition());
+  window.addEventListener('resize', () => requestAnimationFrame(updateGlassSliderPosition));
+
+  // Vertical glass slider inside dropdown menu
+  const dropdownMenu = nav.querySelector('.dropdown-menu');
+  if (dropdownMenu) {
+    const getDropSlider = () => {
+      let s = dropdownMenu.querySelector('.dropdown-glass-slider');
+      if (!s) {
+        s = document.createElement('span');
+        s.className = 'dropdown-glass-slider';
+        s.setAttribute('aria-hidden', 'true');
+        dropdownMenu.prepend(s);
+      }
+      return s;
+    };
+
+    const moveDropTo = (itemEl) => {
+      const dropSlider = getDropSlider();
+      if (!itemEl || window.innerWidth <= 1060) {
+        dropSlider.style.opacity = '0';
+        return;
+      }
+      const menuRect = dropdownMenu.getBoundingClientRect();
+      const itemRect = itemEl.getBoundingClientRect();
+      if (!itemRect.height) return;
+      dropSlider.style.height = `${itemRect.height}px`;
+      dropSlider.style.transform = `translateY(${itemRect.top - menuRect.top}px)`;
+      dropSlider.style.opacity = '1';
+    };
+
+    const resetDropToActive = () => {
+      const activeItem = dropdownMenu.querySelector('.dropdown-item.active') || dropdownMenu.querySelector('.dropdown-item');
+      moveDropTo(activeItem);
+    };
+
+    dropdownMenu.addEventListener('mouseover', (e) => {
+      const item = e.target.closest('.dropdown-item');
+      if (item) moveDropTo(item);
+    });
+    dropdownMenu.addEventListener('mouseleave', resetDropToActive);
+    nav.querySelector('.nav-dropdown')?.addEventListener('mouseenter', () => {
+      requestAnimationFrame(resetDropToActive);
+    });
+  }
+
+  requestAnimationFrame(updateGlassSliderPosition);
+}
+
+// =========================================================================
 // KHỞI CHẠY ỨNG DỤNG
 // =========================================================================
 async function bootstrap() {
   initAnalytics();
+  initGlassNavSlider();
   await loadCatalog();
 
   const params = new URLSearchParams(window.location.search);
@@ -1211,6 +1302,7 @@ async function bootstrap() {
   }
 
   applyLanguage(currentLang);
+  requestAnimationFrame(updateGlassSliderPosition);
 
   if (document.body.dataset.page === 'collection') {
     selectStyleGroup(currentStyleGroup, false);
