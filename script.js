@@ -820,31 +820,53 @@ document.getElementById('bookWishlistBtn')?.addEventListener('click', () => {
 const homeTrack = document.getElementById('homeCollectionTrack');
 const homeSliderWrap = homeTrack?.closest('.calla-slider-wrap');
 let isDraggingSlider = false;
+let isTouchingSlider = false;
 let isSliderHovered = false;
 let autoScrollPausedUntil = 0;
 let autoScrollRaf = null;
-let autoScrollAcc = 0;
+let virtualScrollX = 0;
+let wasAutoScrollPaused = false;
+let touchStartX = 0;
+let touchSwipedHorizontally = false;
 let dragStartX = 0;
 let dragStartScroll = 0;
 let dragMoved = false;
 
 function startHomeAutoScroll() {
-  if (!homeTrack || autoScrollRaf) return;
+  if (!homeTrack) return;
+  virtualScrollX = homeTrack.scrollLeft || 0;
+  if (autoScrollRaf) return;
+
   let lastTime = performance.now();
+  const SPEED_PX_PER_SEC = 44;
+
   const step = (now) => {
-    const dt = Math.min(now - lastTime, 64);
+    const dt = Math.min(Math.max(now - lastTime, 0), 250);
     lastTime = now;
-    const isModalOpen = dressModal?.classList.contains('open');
-    if (!isDraggingSlider && !isSliderHovered && !isModalOpen && Date.now() > autoScrollPausedUntil) {
-      autoScrollAcc += dt * 0.042;
-      if (autoScrollAcc >= 1) {
-        const px = Math.floor(autoScrollAcc);
-        autoScrollAcc -= px;
-        homeTrack.scrollLeft += px;
+
+    const isModalOpen = Boolean(dressModal?.classList.contains('open'));
+    const isPaused =
+      isDraggingSlider ||
+      isTouchingSlider ||
+      isSliderHovered ||
+      isModalOpen ||
+      Date.now() < autoScrollPausedUntil;
+
+    if (isPaused) {
+      wasAutoScrollPaused = true;
+    } else {
+      if (wasAutoScrollPaused) {
+        virtualScrollX = homeTrack.scrollLeft;
+        wasAutoScrollPaused = false;
+      }
+      const maxScroll = homeTrack.scrollWidth - homeTrack.clientWidth;
+      if (maxScroll > 4) {
+        virtualScrollX += (dt / 1000) * SPEED_PX_PER_SEC;
         const half = homeTrack.scrollWidth / 2;
-        if (half > 0 && homeTrack.scrollLeft >= half) {
-          homeTrack.scrollLeft -= half;
+        if (half > 0 && virtualScrollX >= half) {
+          virtualScrollX -= half;
         }
+        homeTrack.scrollLeft = virtualScrollX;
       }
     }
     autoScrollRaf = requestAnimationFrame(step);
@@ -860,13 +882,29 @@ homeSliderWrap?.addEventListener('pointerleave', (e) => {
   if (e.pointerType === 'mouse') isSliderHovered = false;
 });
 
-homeTrack?.addEventListener('touchstart', () => {
-  autoScrollPausedUntil = Date.now() + 2500;
+homeTrack?.addEventListener('touchstart', (e) => {
+  isTouchingSlider = true;
+  touchSwipedHorizontally = false;
+  touchStartX = e.touches[0]?.clientX || 0;
 }, { passive: true });
 
-homeTrack?.addEventListener('touchend', () => {
-  autoScrollPausedUntil = Date.now() + 1800;
+homeTrack?.addEventListener('touchmove', (e) => {
+  const cx = e.touches[0]?.clientX || 0;
+  if (Math.abs(cx - touchStartX) > 10) {
+    touchSwipedHorizontally = true;
+  }
 }, { passive: true });
+
+const onSliderTouchEnd = () => {
+  isTouchingSlider = false;
+  if (touchSwipedHorizontally) {
+    autoScrollPausedUntil = Date.now() + 900;
+    touchSwipedHorizontally = false;
+  }
+};
+
+homeTrack?.addEventListener('touchend', onSliderTouchEnd, { passive: true });
+homeTrack?.addEventListener('touchcancel', onSliderTouchEnd, { passive: true });
 
 homeTrack?.addEventListener('mousedown', (e) => {
   isDraggingSlider = true;
